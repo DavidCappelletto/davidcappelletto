@@ -18,8 +18,8 @@
 .hp-accent{color:#6fdccc}
 .hp-desc{margin:22px 0 0;max-width:470px;color:#d3e0ea;font-size:17px;line-height:1.6}
 .hp-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:30px}
-.hp-primary{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:12px;padding:16px 22px;background:#2BA89A;color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(43,168,154,.35);transition:transform .2s ease,background .2s ease}
-.hp-primary:hover{transform:translateY(-2px);background:#249688}
+.hp-primary{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:12px;padding:16px 22px;background:#1E7E73;color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(43,168,154,.35);transition:transform .2s ease,background .2s ease}
+.hp-primary:hover{transform:translateY(-2px);background:#186B62}
 .hp-secondary{color:#e6f3f5;font-size:15px;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(230,243,245,.4)}
 .hp-primary:focus-visible,.hp-secondary:focus-visible,.hp-work a:focus-visible{outline:2px solid #6fdccc;outline-offset:4px}
 .hp-note{margin:14px 0 0;color:#9fbcc4;font-size:13px}

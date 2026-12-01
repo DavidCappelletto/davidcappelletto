@@ -11,6 +11,9 @@ const statusNotes = {
   idea: { it: "Prototipo", en: "Prototype" },
 };
 
+// Miniature leggere (760px) generate per le card; le immagini originali restano per le pagine progetto
+const cardThumbs = new Set(["azienda-hvac", "maybe-design", "infermiera-althea", "tre-tasti", "forma-allenamento", "forma", "geofire", "palestra-white-label", "mappa-ikigai"]);
+
 const readMoreLabels = { it: "Leggi il progetto →", en: "Read the case study →" };
 
 // Unica fonte dei dati della card: _data.js. Il blocco `card` di ogni lingua
@@ -25,7 +28,8 @@ export function getCardData(project, lang = "it") {
     tag: card.tag || item.tag,
     place: card.place || item.place,
     facts: (card.facts || item.facts || []).slice(0, 3),
-    image: item.cardImage || item.imageSrc,
+    image: cardThumbs.has(item.slug) ? `/cards/${item.slug}.webp` : item.cardImage || item.imageSrc,
+    imageSet: cardThumbs.has(item.slug) ? `/cards/${item.slug}-380.webp 380w, /cards/${item.slug}.webp 760w` : undefined,
     statusLabel: card.status || status.label,
     statusNote: card.note || (statusNotes[project.status] || statusNotes.idea)[lang] || "",
     statusColor: status.color,
@@ -44,9 +48,12 @@ export default function ProjectCard({ project, lang = "it", variant = "full", re
       <div className="pcard-media">
         <img
           src={c.image}
+          srcSet={c.imageSet}
+          sizes={full ? "(max-width: 767px) 46vw, (max-width: 1099px) 45vw, 300px" : "(max-width: 767px) 46vw, 380px"}
           alt={c.title}
-          width={1200}
-          height={800}
+          width={760}
+          height={475}
+          decoding="async"
           loading="lazy"
           onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
         />

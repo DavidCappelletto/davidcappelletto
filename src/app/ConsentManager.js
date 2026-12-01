@@ -95,7 +95,7 @@ export default function ConsentManager() {
           style={{
             border: "none",
             borderRadius: 999,
-            background: "#2BA89A",
+            background: "#1E7E73",
             color: "#fff",
             padding: "10px 16px",
             fontSize: 14,

@@ -146,13 +146,19 @@ const copy = {
     contacts: "Contatti",
     talk: "Parliamoci.",
     talkSub: "Raccontami obiettivo, contesto e priorità.",
+    contactPromises: ["Primo confronto gratuito, 20 minuti", "Rispondo entro 24 ore", "Parli sempre con me"],
+    contactWaNote: "La via più rapida",
+    contactFormTitle: "Raccontami cosa ti serve",
+    contactActivityHint: "Es. studio dentistico, ristorante, palestra",
+    contactMsgHint: "Cosa vorresti migliorare? Anche due righe vanno bene.",
+    contactPrivacy: "Uso i tuoi dati solo per risponderti.",
     form: {
-      name: "Nome e Cognome",
+      name: "Nome e cognome",
       email: "Email",
       activity: "Tipo di attività",
-      budget: "Seleziona budget",
+      budget: "Budget indicativo",
       budgetOptions: ["Fino a €500", "€500-1.500", "Oltre €1.500", "Non lo so ancora"],
-      msg: "Scrivi qui il tuo messaggio",
+      msg: "Messaggio",
       submit: "Invia richiesta",
       success: "Messaggio inviato! Ti rispondo entro 24 ore.",
       error: "Qualcosa è andato storto. Riprova o scrivimi su WhatsApp.",
@@ -295,13 +301,19 @@ const copy = {
     contacts: "Contacts",
     talk: "Let's talk.",
     talkSub: "Tell me your objective, context and priorities.",
+    contactPromises: ["First call is free, 20 minutes", "I reply within 24 hours", "You always talk to me"],
+    contactWaNote: "The fastest way",
+    contactFormTitle: "Tell me what you need",
+    contactActivityHint: "E.g. dental practice, restaurant, gym",
+    contactMsgHint: "What would you like to improve? Two lines are enough.",
+    contactPrivacy: "I only use your data to reply to you.",
     form: {
-      name: "Full Name",
+      name: "Full name",
       email: "Email",
       activity: "Type of business",
-      budget: "Select budget",
+      budget: "Indicative budget",
       budgetOptions: ["Up to €500", "€500-1,500", "Over €1,500", "Not sure yet"],
-      msg: "Write your message here",
+      msg: "Message",
       submit: "Send request",
       success: "Message sent! I'll get back to you within 24 hours.",
       error: "Something went wrong. Try again or message me on WhatsApp.",
@@ -831,131 +843,77 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        id="contatti"
-        style={{
-          backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.78)), url(/opt/contact-bg.webp)`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          padding: "96px 0",
-        }}
-      >
-        <div style={{ width: "min(1200px, 89vw)", margin: "0 auto" }}>
-          <div style={{ marginTop: 24, maxWidth: 640, margin: "24px auto 0", background: "#fff", border: `1px solid ${colors.line}`, borderRadius: 18, padding: 28 }}>
-            <span style={{ display: "inline-block", background: "#fff", color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.contacts}</span>
-            <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34 }}>{t.talk}</h2>
-            <p style={{ marginTop: 10, color: colors.inkMuted }}>{t.talkSub}</p>
-
-            <div style={{ display: "flex", marginTop: 24, justifyContent: "center", gap: 32, paddingBottom: 22, marginBottom: 22, borderBottom: `1px solid ${colors.line}` }}>
-              <a
-                href="https://wa.me/393481151160"
-                onClick={() => trackEvent("click_whatsapp")}
-                aria-label="WhatsApp"
-                style={{ color: "#25D366", display: "inline-flex", opacity: 0.85, transition: "opacity .2s ease" }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.85")}
-              >
-                <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.845L.057 23.886a.5.5 0 0 0 .619.608l6.188-1.615A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.428l-.36-.214-3.733.974.999-3.648-.235-.374A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      <section id="contatti" className="contact-section">
+        <div className="contact-shell">
+          <div className="contact-aside">
+            <span className="contact-tag">{t.contacts}</span>
+            <h2 className="section-title">{t.talk}</h2>
+            <p className="contact-lead">{t.talkSub}</p>
+            <ul className="contact-promises">
+              {t.contactPromises.map((item) => (
+                <li key={item}><span aria-hidden="true">✓</span>{item}</li>
+              ))}
+            </ul>
+            <div className="contact-channels">
+              <a href="https://wa.me/393481151160" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("click_whatsapp")} className="contact-channel">
+                <span className="contact-channel-icon is-wa" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.43 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg></span>
+                <span><strong>WhatsApp</strong><small>{t.contactWaNote}</small></span>
               </a>
-              <a
-                href="mailto:contact@davidcappelletto.it"
-                aria-label="Email"
-                style={{ color: colors.navy, display: "inline-flex", opacity: 0.85, transition: "opacity .2s ease" }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.85")}
-              >
-                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
+              <a href="mailto:contact@davidcappelletto.it" className="contact-channel">
+                <span className="contact-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m2 7 10 6 10-6" /></svg></span>
+                <span><strong>Email</strong><small>contact@davidcappelletto.it</small></span>
               </a>
-              <a
-                href="https://www.linkedin.com/in/david-cappelletto-703832306/"
-                aria-label="LinkedIn"
-                style={{ color: "#0A66C2", display: "inline-flex", opacity: 0.85, transition: "opacity .2s ease" }}
-                onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
-                onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.85")}
-              >
-                <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.94v5.666H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              <a href="https://www.linkedin.com/in/david-cappelletto-703832306/" target="_blank" rel="noopener noreferrer" className="contact-channel">
+                <span className="contact-channel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
+                <span><strong>LinkedIn</strong><small>David Cappelletto</small></span>
               </a>
             </div>
+          </div>
 
-            <form
-              className="contact-form"
-              onSubmit={handleTrackedFormSubmit}
-            >
+          <div className="contact-card">
+            <form className="contact-form" onSubmit={handleTrackedFormSubmit}>
               {formState.succeeded ? (
-                <p style={{ margin: 0, color: colors.tealText, fontSize: 16, fontWeight: 600, lineHeight: 1.5 }}>
-                  {t.form.success}
-                </p>
+                <div className="contact-success">
+                  <span aria-hidden="true">✓</span>
+                  <p>{t.form.success}</p>
+                </div>
               ) : (
                 <>
-                  <div className="contact-grid" style={{ display: "grid", gridTemplateColumns: "1fr", gap: 14 }}>
-                    <input
-                      name="nome"
-                      type="text"
-                      required
-                      style={{ border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box" }}
-                      placeholder={t.form.name}
-                    />
-                    <input
-                      name="email"
-                      type="email"
-                      required
-                      style={{ border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box" }}
-                      placeholder={t.form.email}
-                    />
-                    <input
-                      className="contact-span-full"
-                      name="tipo_attivita"
-                      type="text"
-                      style={{ border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box", gridColumn: "auto" }}
-                      placeholder={t.form.activity}
-                    />
-                    <select
-                      className="contact-span-full"
-                      name="budget"
-                      aria-label={t.form.budget}
-                      required
-                      style={{ border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box", gridColumn: "auto" }}
-                      defaultValue=""
-                    >
-                      <option value="" disabled>
-                        {t.form.budget}
-                      </option>
-                      {t.form.budgetOptions.map((opt) => (
-                        <option key={opt} value={opt}>{opt}</option>
-                      ))}
-                    </select>
-                    <textarea
-                      className="contact-span-full"
-                      name="messaggio"
-                      required
-                      style={{ minHeight: 144, border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box", gridColumn: "auto" }}
-                      placeholder={t.form.msg}
-                    />
+                  <p className="contact-form-title">{t.contactFormTitle}</p>
+                  <div className="contact-grid">
+                    <label className="contact-field">
+                      <span>{t.form.name}</span>
+                      <input name="nome" type="text" required autoComplete="name" />
+                    </label>
+                    <label className="contact-field">
+                      <span>{t.form.email}</span>
+                      <input name="email" type="email" required autoComplete="email" />
+                    </label>
+                    <label className="contact-field contact-span-full">
+                      <span>{t.form.activity}</span>
+                      <input name="tipo_attivita" type="text" placeholder={t.contactActivityHint} />
+                    </label>
+                    <fieldset className="contact-field contact-span-full contact-budget">
+                      <legend>{t.form.budget}</legend>
+                      <div>
+                        {t.form.budgetOptions.map((opt, i) => (
+                          <label key={opt} className="contact-chip">
+                            <input type="radio" name="budget" value={opt} required={i === 0} />
+                            <span>{opt}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </fieldset>
+                    <label className="contact-field contact-span-full">
+                      <span>{t.form.msg}</span>
+                      <textarea name="messaggio" required placeholder={t.contactMsgHint} />
+                    </label>
                   </div>
-                  {formState.error && (
-                    <p style={{ margin: "14px 0 0", color: "#c0392b", fontSize: 14, lineHeight: 1.5 }}>
-                      {t.form.error}
-                    </p>
-                  )}
-                  <button
-                    type="submit"
-                    disabled={formState.submitting}
-                    className="cta-hover-lift"
-                    style={{
-                      marginTop: 16,
-                      border: "none",
-                      borderRadius: 999,
-                      background: colors.navy,
-                      color: "#fff",
-                      padding: "12px 24px",
-                      fontWeight: 700,
-                      cursor: formState.submitting ? "not-allowed" : "pointer",
-                      opacity: formState.submitting ? 0.65 : 1,
-                    }}
-                  >
-                    {t.form.submit}
+                  {formState.error && <p className="contact-error">{t.form.error}</p>}
+                  <button type="submit" disabled={formState.submitting} className="contact-submit">
+                    {formState.submitting ? "…" : t.form.submit} <span aria-hidden="true">→</span>
                   </button>
+                  <p className="contact-privacy">{t.contactPrivacy} <a href="/privacy">Privacy Policy</a>.</p>
                 </>
               )}
             </form>
@@ -1062,9 +1020,6 @@ export default function Home() {
           .services-section {
             padding: 48px 0 !important;
           }
-          #contatti {
-            padding: 48px 0 !important;
-          }
           .problem-section {
             padding: 40px 0 48px !important;
           }
@@ -1146,18 +1101,12 @@ export default function Home() {
           .services-cards-grid {
             grid-template-columns: 1fr 1fr !important;
           }
-          .contact-grid {
-            grid-template-columns: 1fr 1fr !important;
-          }
           .footer-grid {
             grid-template-columns: 1fr auto 1fr !important;
             align-items: center !important;
           }
           .section-title {
             font-size: 46px !important;
-          }
-          .contact-span-full {
-            grid-column: 1 / 3 !important;
           }
           .footer-right {
             justify-self: end !important;

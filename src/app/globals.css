@@ -131,22 +131,24 @@ body {
   .work-head{text-align:left}
   .work-section{padding:44px 0 52px !important}
   .work-intro{font-size:14.5px;margin-top:10px}
-  .work-diagnosis{margin-top:24px;padding:20px 18px;text-align:left;border-top:1px solid #D8DFDF;border-left:3px solid #229C8F}
+  .work-diagnosis{margin-top:24px;padding:20px 18px}
   .work-diagnosis h3{font-size:21px}
   .work-diagnosis p:last-child{font-size:14px}
   .work-fork{height:22px}
-  .work-fork::before{left:24px}
-  .work-fork-label{margin:0 0 0 0;font-size:10px}
-  .work-fork-label::after{left:24px;bottom:-23px;height:22px}
-  .work-paths{grid-template-columns:1fr;gap:12px;margin-top:22px;margin-left:23px;padding:0 0 0 20px;border-left:2px solid #229C8F}
-  .work-paths::before{display:none}
-  .work-path{padding:18px 18px 16px}
-  .work-path::before{top:30px;left:-22px;width:20px;height:2px;margin-left:0}
-  .work-path-icon{width:38px;height:38px;border-radius:10px}
-  .work-path h3{margin-top:12px;font-size:19px}
-  .work-path p{font-size:14px}
-  .work-path p:nth-of-type(1){margin-bottom:12px}
-  .work-path .work-path-for{padding-top:12px;font-size:13px}
+  .work-fork-label{font-size:10px;padding:5px 12px}
+  .work-fork-label::after{bottom:-21px;height:20px}
+  .work-paths{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:20px -2.5vw 0;padding-top:20px}
+  .work-paths::before{left:calc((100% - 14px) / 6);right:calc((100% - 14px) / 6)}
+  .work-path{padding:12px 9px 11px;border-radius:11px}
+  .work-path::before{top:-21px;height:20px}
+  .work-path:hover{transform:none;border-color:#D8DFDF;box-shadow:none}
+  .work-path-icon{width:32px;height:32px;border-radius:9px}
+  .work-path-icon svg{width:18px;height:18px}
+  .work-path h3{margin-top:10px;font-size:14.5px;line-height:1.2;letter-spacing:-.01em}
+  .work-path p{margin-top:6px;font-size:11.5px;line-height:1.4}
+  .work-path p:nth-of-type(1){margin-bottom:10px}
+  .work-path .work-path-for{padding-top:9px;font-size:11.5px;line-height:1.35}
+  .work-path-for strong{font-size:9px;margin-bottom:2px}
   .about-section{padding:0 0 44px}
   .about-bg{position:relative;inset:auto;height:280px;background:linear-gradient(180deg,rgba(15,29,48,0) 55%,#0f1d30 100%),url(/case-studies/chi-sono-bg.jpg) 42% center/cover no-repeat}
   .about-shell{width:92vw;margin-top:-56px}

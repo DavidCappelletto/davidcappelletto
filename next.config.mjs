@@ -20,7 +20,12 @@ const nextConfig = {
       },
       {
         source: "/progetti/automazione-promemoria-appuntamenti",
-        destination: "/progetti/dentista-automazione",
+        destination: "/progetti/tre-tasti",
+        permanent: true,
+      },
+      {
+        source: "/progetti/dentista-automazione",
+        destination: "/progetti/tre-tasti",
         permanent: true,
       },
       {

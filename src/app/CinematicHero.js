@@ -4,8 +4,7 @@
  * Hero della home: persona in primo piano e lavori veri accanto.
  * Usa /hero-bg.jpg (foto) e gli screenshot reali in /hero/.
  */
-export default function CinematicHero({ t, onWhatsAppClick }) {
-  const work = (t.caseCards || []).slice(0, 3);
+export default function CinematicHero({ t, work = [], onWhatsAppClick }) {
 
   return (
     <section id="top" aria-labelledby="hero-title" className="hp-hero">

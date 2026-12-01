@@ -3,6 +3,13 @@
 import { useEffect, useState } from "react";
 import { trackEvent } from "./analytics";
 import CinematicHero from "./CinematicHero";
+import ProjectCard from "./progetti/_project-card";
+import { getCaseStudy } from "./progetti/_data";
+
+// Progetti mostrati in home, nell'ordine. I dati stanno in progetti/_data.js.
+const HOME_PROJECTS = ["azienda-hvac", "maybe-design", "tre-tasti", "forma-allenamento"];
+const homeProjects = HOME_PROJECTS.map(getCaseStudy).filter(Boolean);
+
 import "./cinematic-hero.css";
 
 const WEB3FORMS_ACCESS_KEY = "a13ea1d8-0f49-4205-82d6-c1edfb444186";
@@ -48,89 +55,26 @@ const copy = {
         a: "Senza dati chiari su cosa genera contatti reali, ogni decisione è una scommessa. Imposto un tracciamento essenziale, senza dashboard inutili, per capire cosa portare avanti e cosa tagliare.",
       },
     ],
-    workTag: "Come Lavoro",
-    workTitle: "Non ho soluzioni standard. Ho un metodo.",
-    workIntro:
-      "Ogni realtà è diversa. Prima di proporre qualsiasi cosa, analizzo la situazione: strumenti, target, processi, concorrenza. Solo allora ha senso parlare di soluzioni.",
-    steps: [
-      ["01", "Capisco prima", "Analizzo target, struttura, processi e segnali di mercato prima di qualsiasi proposta."],
-      ["02", "Ti dico cosa serve davvero", "Definisco priorità operative chiare: cosa fare, perché, e con quale impatto atteso."],
-      ["03", "Lo costruiamo insieme", "Implemento io o ti affianco passo passo, mantenendo il progetto coerente con gli obiettivi."],
+    workTag: "Come lavoro",
+    workTitle: "Prima capisco il problema. Poi scegli tu come risolverlo.",
+    workIntro: "La diagnosi è uguale per tutti. Dopo, decidi tu quanto vuoi fare da solo.",
+    workDiagnosis: {
+      step: "01 · Diagnosi",
+      title: "Capisco dove si inceppa",
+      text: "Guardo come lavori, chi sono i tuoi clienti e dove si perdono tempo o contatti. Ne esce una lista di priorità: cosa fare, in che ordine e cosa invece non serve.",
+    },
+    workForkLabel: "02 · Poi scegli la strada",
+    workForWho: "Per chi",
+    workPaths: [
+      { iconSrc: "/icon-lo-faccio-io.svg", title: "Lo faccio io", text: "Progetto, costruisco e metto online. Ricevi il risultato pronto.", forWho: "Non ha tempo e vuole il risultato." },
+      { iconSrc: "/icon-insieme.svg", title: "Lo facciamo insieme", text: "Lo costruisco io e ti insegno a gestirlo: contenuti, dati, automazioni.", forWho: "Vuole il risultato subito e poi gestirlo da solo." },
+      { iconSrc: "/icon-affiancamento.svg", title: "Ti insegno", text: "Ti affianco mentre lo costruisci tu, con gli strumenti AI che uso io.", forWho: "Vuole diventare autonomo." },
     ],
+    workCta: "Parliamo del tuo progetto →",
     casesTag: "Progetti",
-    casesTitle: "Cinque progetti. Problemi diversi, stesso metodo.",
+    casesTitle: "Quattro progetti. Problemi diversi, stesso metodo.",
     casesReadMore: "Leggi il progetto →",
     casesAllBtn: "Tutti i progetti →",
-    caseCards: [
-      {
-        slug: "azienda-hvac",
-        tag: "Cliente · Online",
-        title: "DIAMA Service",
-        place: "Sviluppo web · CMS · tracking",
-        imageSrc: "/projects/diama/card.webp",
-        status: "Online", statusNote: "Live", statusColor: "#28A978", statusProgress: "100%",
-        results: [
-          "Circa 30 pagine responsive",
-          "CMS per blog e landing",
-          "SEO tecnico e tracking",
-        ],
-      },
-      {
-        "slug": "maybe-design",
-        "tag": "Prodotto · Beta privata",
-        "title": "Maybe Design",
-        "place": "UX/UI · AI · web app",
-        "imageSrc": "/projects/maybe-design/cover.webp",
-        "status": "In fase di test",
-        "statusNote": "Beta privata",
-        "statusColor": "#EFB652",
-        "statusProgress": "64%",
-        "results": [
-          "Re-design da fotografie",
-          "Versioni e confronto",
-          "Stime indicative dei costi"
-        ]
-      },
-      {
-        slug: "infermiera-althea",
-        tag: "Cliente · Anteprima",
-        title: "Infermiera Althea",
-        place: "Sito professionale · SEO locale",
-        imageSrc: "/projects/althea/cover.webp",
-        status: "In anteprima", statusNote: "Pronto", statusColor: "#2BA89A", statusProgress: "90%",
-        results: [
-          "12 pagine in Astro",
-          "Form e WhatsApp",
-          "Testi a norma sanitaria",
-        ],
-      },
-      {
-        slug: "dentista-automazione",
-        tag: "Cliente · In costruzione",
-        title: "Studio dentistico",
-        place: "Automazione · promemoria WhatsApp",
-        imageSrc: "/projects/dentista/cover.svg",
-        status: "In costruzione", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "30%",
-        results: [
-          "Promemoria automatici",
-          "Conferma, annulla, rinvia",
-          "Parte dal gestionale esistente",
-        ],
-      },
-      {
-        slug: "forma-allenamento",
-        tag: "Prodotto · In uso",
-        title: "FORMA Allenamento",
-        place: "Web app · allenamento in palestra",
-        imageSrc: "/projects/forma-app/card.webp",
-        status: "In costruzione", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "70%",
-        results: [
-          "60 esercizi illustrati",
-          "Circuiti guidati",
-          "Calendario sessioni",
-        ],
-      },
-    ],
     aboutTag: "Chi sono",
     aboutTitle: "David Cappelletto",
     aboutSubtitle: "Consulente Digitale Freelance · Friuli-Venezia Giulia",
@@ -249,89 +193,26 @@ const copy = {
         a: "Without clear data on what actually generates real contacts, every decision is a bet. I set up essential tracking, no useless dashboards, so you know what to keep doing and what to cut.",
       },
     ],
-    workTag: "How I Work",
-    workTitle: "I do not offer standard packages. I use a method.",
-    workIntro:
-      "Every business is different. Before proposing anything, I analyze your current situation: tools, target, processes and competition. Only then does it make sense to discuss solutions.",
-    steps: [
-      ["01", "I understand first", "I analyze target, structure, processes and market signals before any proposal."],
-      ["02", "I tell you what you really need", "I define clear operational priorities: what to do, why, and expected impact."],
-      ["03", "We build it together", "I implement directly or support you step by step, keeping the project aligned with your goals."],
+    workTag: "How I work",
+    workTitle: "First I understand the problem. Then you choose how to solve it.",
+    workIntro: "The diagnosis is the same for everyone. After that, you decide how much you want to do yourself.",
+    workDiagnosis: {
+      step: "01 · Diagnosis",
+      title: "I find where things get stuck",
+      text: "I look at how you work, who your clients are and where time or leads get lost. The result is a list of priorities: what to do, in what order and what you don't need.",
+    },
+    workForkLabel: "02 · Then pick your path",
+    workForWho: "For",
+    workPaths: [
+      { iconSrc: "/icon-lo-faccio-io.svg", title: "I build it", text: "I design, build and launch it. You get the finished result.", forWho: "Those with no time who want the result." },
+      { iconSrc: "/icon-insieme.svg", title: "We do it together", text: "I build it and teach you to run it: content, data, automations.", forWho: "Those who want the result now and to run it themselves later." },
+      { iconSrc: "/icon-affiancamento.svg", title: "I teach you", text: "I coach you while you build it yourself, with the AI tools I use.", forWho: "Those who want to become independent." },
     ],
+    workCta: "Let's talk about your project →",
     casesTag: "Projects",
-    casesTitle: "Five projects. Different problems, same method.",
+    casesTitle: "Four projects. Different problems, same method.",
     casesReadMore: "Read the case study →",
     casesAllBtn: "All case studies →",
-    caseCards: [
-      {
-        slug: "azienda-hvac",
-        tag: "Client · Online",
-        title: "DIAMA Service",
-        place: "Web development · CMS · tracking",
-        imageSrc: "/projects/diama/card.webp",
-        status: "Online", statusNote: "Live", statusColor: "#28A978", statusProgress: "100%",
-        results: [
-          "About 30 responsive pages",
-          "CMS for blog and landing pages",
-          "Technical SEO and tracking",
-        ],
-      },
-      {
-        "slug": "maybe-design",
-        "tag": "Product · Private beta",
-        "title": "Maybe Design",
-        "place": "UX/UI · AI · web app",
-        "imageSrc": "/projects/maybe-design/cover.webp",
-        "status": "In testing",
-        "statusNote": "Private beta",
-        "statusColor": "#EFB652",
-        "statusProgress": "64%",
-        "results": [
-          "Photo-based redesign",
-          "Versions and comparison",
-          "Indicative cost estimates"
-        ]
-      },
-      {
-        slug: "infermiera-althea",
-        tag: "Client · Preview",
-        title: "Infermiera Althea",
-        place: "Professional website · local SEO",
-        imageSrc: "/projects/althea/cover.webp",
-        status: "In preview", statusNote: "Ready", statusColor: "#2BA89A", statusProgress: "90%",
-        results: [
-          "12 pages in Astro",
-          "Forms and WhatsApp",
-          "Healthcare-compliant copy",
-        ],
-      },
-      {
-        slug: "dentista-automazione",
-        tag: "Client · In progress",
-        title: "Dental practice",
-        place: "Automation · WhatsApp reminders",
-        imageSrc: "/projects/dentista/cover.svg",
-        status: "In progress", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "30%",
-        results: [
-          "Automatic reminders",
-          "Confirm, cancel, reschedule",
-          "Built on the existing software",
-        ],
-      },
-      {
-        slug: "forma-allenamento",
-        tag: "Product · In use",
-        title: "FORMA Training",
-        place: "Web app · gym training",
-        imageSrc: "/projects/forma-app/card.webp",
-        status: "In progress", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "70%",
-        results: [
-          "60 illustrated exercises",
-          "Guided circuits",
-          "Session calendar",
-        ],
-      },
-    ],
     aboutTag: "About",
     aboutTitle: "David Cappelletto",
     aboutSubtitle: "Freelance Digital Consultant · Friuli-Venezia Giulia",
@@ -430,7 +311,6 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState(0);
   const [openServiceAccordion, setOpenServiceAccordion] = useState(0);
-  const [hoveredStep, setHoveredStep] = useState(null);
   const [hoveredContact, setHoveredContact] = useState(null);
 
   const t = copy[lang];
@@ -460,6 +340,28 @@ export default function Home() {
       setFormState({ succeeded: false, submitting: false, error: true });
     }
   };
+
+  // Come lavoro: anima il bivio quando entra nello schermo
+  useEffect(() => {
+    const section = document.getElementById("come-lavoro");
+    if (!section) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    section.classList.add("work-anim");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add("work-in");
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    const target = section.querySelector(".work-diagnosis") || section;
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -680,6 +582,7 @@ export default function Home() {
       <CinematicHero
         t={t}
         lang={lang}
+        work={homeProjects.slice(0, 3).map((project) => ({ slug: project.slug, title: (project[lang] || project.it).shortTitle }))}
         onWhatsAppClick={() => {
           trackEvent("click_whatsapp");
           trackEvent("click_audit_gratuito");
@@ -687,7 +590,7 @@ export default function Home() {
         }}
       />
 
-      <section style={{ background: colors.navyDeep, color: "#fff", padding: "96px 0" }}>
+      <section className="problem-section" style={{ background: colors.navyDeep, color: "#fff", padding: "96px 0" }}>
         <div className="problem-grid" style={{ width: "min(1200px, 89vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr", gap: 36 }}>
           <div>
             <span style={{ display: "inline-block", background: "rgba(43,168,154,.2)", color: colors.tealLight, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.problemTag}</span>
@@ -736,109 +639,8 @@ export default function Home() {
           <span style={{ display: "inline-block", background: "#fff", color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.casesTag}</span>
           <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15 }}>{t.casesTitle}</h2>
           <div className="cases-grid" style={{ marginTop: 40, display: "grid", gap: 20, gridTemplateColumns: "1fr" }}>
-            {t.caseCards.map((card, cardIdx) => (
-              <article
-                key={card.slug}
-                className="case-card"
-                style={{
-                  position: "relative",
-                  borderRadius: 12,
-                  border: `1px solid ${colors.line}`,
-                  background: "#fff",
-                  overflow: "hidden",
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <a
-                  href={`/progetti/${card.slug}`}
-                  aria-label={card.title}
-                  style={{ position: "absolute", inset: 0, zIndex: 1 }}
-                />
-
-                <div
-                  className="case-card-image"
-                  style={{
-                    position: "relative",
-                    minHeight: 180,
-                    background: `linear-gradient(135deg, ${colors.navy}, ${colors.teal})`,
-                    flexShrink: 0,
-                  }}
-                >
-                  <img
-                    src={card.imageSrc}
-                    alt={card.title}
-                    width={1200}
-                    height={800}
-                    loading="lazy"
-                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                      const ph = e.currentTarget.nextSibling;
-                      if (ph) ph.style.display = "flex";
-                    }}
-                  />
-                  <div
-                    style={{
-                      display: "none",
-                      position: "absolute",
-                      inset: 0,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexDirection: "column",
-                      gap: 6,
-                      color: "rgba(255,255,255,.85)",
-                      textAlign: "center",
-                      padding: 16,
-                    }}
-                  >
-                    <span style={{ fontSize: 32, fontWeight: 800, opacity: 0.5 }}>{String(cardIdx + 1).padStart(2, "0")}</span>
-                    <span style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".06em" }}>{card.place}</span>
-                  </div>
-                </div>
-
-                <div className="case-card-body" style={{ padding: 24, display: "flex", flexDirection: "column", flex: 1 }}>
-                  <div className="home-project-status" style={{ "--home-status": card.statusColor, "--home-progress": card.statusProgress }}>
-                    <div><span>{card.status}</span><span>{card.statusNote}</span></div>
-                    <i />
-                  </div>
-                  <p className="case-card-tag" style={{ margin: 0, color: colors.inkMuted, fontSize: 12, letterSpacing: ".04em", textTransform: "uppercase", fontWeight: 700 }}>
-                    {card.tag}
-                  </p>
-                  <h3 className="case-card-title" style={{ margin: "10px 0 0", fontSize: 24, lineHeight: 1.25 }}>{card.title}</h3>
-                  <p className="case-card-place" style={{ margin: "6px 0 0", color: colors.inkMuted }}>{card.place}</p>
-                  <ul className="case-card-facts" style={{ margin: "16px 0 0", paddingLeft: 0, listStyle: "none", display: "grid", gap: 8 }}>
-                    {card.results.slice(0, 3).map((result) => (
-                      <li key={result} style={{ fontSize: 14 }}><span style={{ color: colors.tealText, marginRight: 8 }}>✓</span>{result}</li>
-                    ))}
-                  </ul>
-
-                  <div className="case-card-actions" style={{ marginTop: 18, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 }}>
-                    <span style={{ color: colors.tealText, fontWeight: 700 }}>{t.casesReadMore}</span>
-                    {card.appLink && (
-                      <a
-                        href={card.appLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          position: "relative",
-                          zIndex: 2,
-                          background: colors.navy,
-                          color: "#fff",
-                          borderRadius: 999,
-                          textDecoration: "none",
-                          padding: "8px 16px",
-                          fontSize: 13,
-                          fontWeight: 700,
-                        }}
-                      >
-                        {card.appLinkLabel}
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
+            {homeProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} lang={lang} readMore={t.casesReadMore} />
             ))}
           </div>
           <div style={{ marginTop: 32, textAlign: "center" }}>
@@ -861,91 +663,37 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        id="come-lavoro"
-        style={{
-          backgroundImage: `linear-gradient(135deg, rgba(28,46,74,0.45), rgba(43,168,154,0.22)), url(/case-studies/chi-sono-bg.jpg)`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundAttachment: "fixed",
-          padding: "96px 0 56px",
-        }}
-      >
+      <section id="come-lavoro" className="work-section" style={{ background: "#fff", padding: "96px 0" }}>
         <div style={{ width: "min(1200px, 89vw)", margin: "0 auto" }}>
-          <div className="method-combined-wrap" style={{ position: "relative" }}>
-            <div className="method-combined" style={{ position: "relative", zIndex: 1, display: "grid", gridTemplateColumns: "1fr", gap: 32 }}>
-              <div
-                className="method-photo-col"
-                style={{
-                  background: "#fff",
-                  borderRadius: 16,
-                  padding: 32,
-                  boxShadow: "0 14px 34px rgba(17,30,48,.16)",
-                }}
-              >
-                <div className="method-photo-text" style={{ textAlign: "center" }}>
-                  <span style={{ display: "inline-block", background: colors.bg, color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.workTag}</span>
-                  <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15, textAlign: "left" }}>{t.workTitle}</h2>
-                  <p style={{ marginTop: 16, color: colors.inkMuted, lineHeight: 1.6, textAlign: "left" }}>
-                    {t.workIntro}
-                  </p>
-
-                  <span
-                    style={{
-                      display: "inline-block",
-                      marginTop: 32,
-                      borderLeft: `3px solid ${colors.teal}`,
-                      paddingLeft: 10,
-                      color: colors.tealText,
-                      textTransform: "uppercase",
-                      letterSpacing: ".08em",
-                      fontSize: 12,
-                      fontWeight: 700,
-                    }}
-                  >
-                    {t.aboutTag}
-                  </span>
-                  <h2 className="section-title" style={{ margin: "14px 0 0", fontSize: 28, lineHeight: 1.2 }}>
-                    {t.aboutTitle}
-                  </h2>
-                  <p style={{ margin: "8px 0 0", color: colors.inkMuted, fontWeight: 600 }}>
-                    {t.aboutSubtitle}
-                  </p>
-                  <p style={{ margin: "14px 0 0", color: colors.inkMuted, lineHeight: 1.7, whiteSpace: "pre-line", textAlign: "left" }}>
-                    {t.aboutText}
-                  </p>
-                </div>
-              </div>
-
-              <div className="method-steps-col" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                {t.steps.map((step, idx) => (
-                  <article
-                    key={step[0]}
-                    onMouseEnter={() => setHoveredStep(idx)}
-                    onMouseLeave={() => setHoveredStep(null)}
-                    style={{
-                      border: `1px solid ${colors.line}`,
-                      borderRadius: 12,
-                      padding: 22,
-                      background: colors.bg,
-                      flex: 1,
-                      borderLeft:
-                        hoveredStep === idx
-                          ? `3px solid ${colors.teal}`
-                          : "3px solid transparent",
-                      transform:
-                        hoveredStep === idx ? "translateY(-3px)" : "translateY(0)",
-                      transition: "transform .2s ease, border-left-color .2s ease",
-                    }}
-                  >
-                    <p style={{ margin: 0, fontSize: 48, fontWeight: 800, color: colors.tealText }}>{step[0]}</p>
-                    <h3 style={{ margin: "14px 0 0", fontSize: 24 }}>{step[1]}</h3>
-                    <p style={{ margin: "10px 0 0", color: colors.inkMuted, lineHeight: 1.6 }}>{step[2]}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
+          <div className="work-head">
+            <span style={{ display: "inline-block", background: colors.bg, color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.workTag}</span>
+            <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15 }}>{t.workTitle}</h2>
+            <p className="work-intro">{t.workIntro}</p>
           </div>
+
+          <div className="work-diagnosis">
+            <img className="work-diagnosis-icon" src="/icon-audit.svg" width="52" height="52" alt="" aria-hidden="true" />
+            <p className="work-step">{t.workDiagnosis.step}</p>
+            <h3>{t.workDiagnosis.title}</h3>
+            <p>{t.workDiagnosis.text}</p>
+          </div>
+
+          <div className="work-fork" aria-hidden="true" />
+          <p className="work-step work-fork-label">{t.workForkLabel}</p>
+
+          <div className="work-paths">
+            {t.workPaths.map((path) => (
+              <article key={path.title} className="work-path">
+                <span className="work-path-badge" aria-hidden="true">
+                  <img className="work-path-icon" src={path.iconSrc} width="48" height="48" alt="" />
+                </span>
+                <h3>{path.title}</h3>
+                <p>{path.text}</p>
+                <p className="work-path-for"><strong>{t.workForWho}</strong>{path.forWho}</p>
+              </article>
+            ))}
+          </div>
+
           <div style={{ marginTop: 48, textAlign: "center" }}>
             <a
               href="#contatti"
@@ -961,8 +709,20 @@ export default function Home() {
                 fontSize: 15,
               }}
             >
-              Parliamo del tuo progetto →
+              {t.workCta}
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="chi-sono" className="about-section">
+        <div className="about-bg" aria-hidden="true" />
+        <div className="about-shell">
+          <div className="about-card">
+            <span className="about-tag">{t.aboutTag}</span>
+            <h2 className="section-title" style={{ margin: "14px 0 0", fontSize: 30, lineHeight: 1.2 }}>{t.aboutTitle}</h2>
+            <p className="about-sub">{t.aboutSubtitle}</p>
+            <p className="about-text">{t.aboutText}</p>
           </div>
         </div>
       </section>
@@ -1286,122 +1046,21 @@ export default function Home() {
           transform: translateY(-3px);
           box-shadow: 0 10px 20px rgba(17, 30, 48, 0.18);
         }
-        .case-card-image {
-          aspect-ratio: 16 / 10;
-          min-height: 0 !important;
-        }
-        .case-card {
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .case-card:hover,
-        .case-card:focus-within {
-          transform: translateY(-4px);
-          box-shadow: 0 12px 28px rgba(17, 30, 48, 0.12);
-        }
-        .case-card a[aria-label]:focus-visible {
-          outline: 2px solid ${colors.teal};
-          outline-offset: 2px;
-        }
-        .home-project-status {
-          margin-bottom: 16px;
-          color: var(--home-status);
-        }
-        .home-project-status > div {
-          display: flex;
-          justify-content: space-between;
-          margin-bottom: 6px;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: .09em;
-          text-transform: uppercase;
-        }
-        .home-project-status i {
-          display: block;
-          height: 4px;
-          overflow: hidden;
-          border-radius: 999px;
-          background: #e5e9ea;
-        }
-        .home-project-status i::after {
-          content: "";
-          display: block;
-          width: var(--home-progress);
-          height: 100%;
-          border-radius: inherit;
-          background: var(--home-status);
-        }
-
         @media (max-width: 767px) {
           #casi-reali {
             padding: 34px 0 !important;
+          }
+          .problem-section {
+            padding: 40px 0 56px !important;
+            border-top: 1px solid rgba(255,255,255,.08);
           }
           #casi-reali .section-title {
             margin-top: 10px !important;
             font-size: 25px !important;
           }
           .cases-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 9px !important;
+            gap: 12px !important;
             margin-top: 16px !important;
-          }
-          .case-card {
-            border-radius: 9px !important;
-          }
-          .case-card-image {
-            aspect-ratio: 2 / 1 !important;
-          }
-          .case-card-body {
-            padding: 9px 10px 10px !important;
-          }
-          .home-project-status {
-            margin-bottom: 7px;
-          }
-          .home-project-status > div {
-            margin-bottom: 3px;
-            font-size: 6.5px;
-          }
-          .home-project-status i {
-            height: 3px;
-          }
-          .case-card-tag,
-          .case-card-place {
-            display: none;
-          }
-          .case-card-title {
-            margin-top: 3px !important;
-            font-size: 17px !important;
-          }
-          .case-card-facts {
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            gap: 3px !important;
-            margin-top: 7px !important;
-          }
-          .case-card-facts li {
-            min-height: 43px;
-            padding: 4px 2px 3px;
-            border: 1px solid ${colors.line};
-            border-radius: 7px;
-            font-size: 6.5px !important;
-            line-height: 1.2;
-            overflow-wrap: anywhere;
-          }
-          .case-card-facts li span {
-            display: grid;
-            place-items: center;
-            width: 14px;
-            height: 14px;
-            margin: 0 0 3px !important;
-            border-radius: 50%;
-            background: rgba(43,168,154,.12);
-            font-size: 8px;
-          }
-          .case-card-actions {
-            margin-top: 6px !important;
-            gap: 5px !important;
-            font-size: 8px;
-          }
-          .case-card-actions a {
-            display: none;
           }
         }
 
@@ -1460,7 +1119,7 @@ export default function Home() {
           }
           .cases-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            max-width: 1000px !important;
+            max-width: 1200px !important;
             margin-left: auto !important;
             margin-right: auto !important;
           }
@@ -1490,15 +1149,10 @@ export default function Home() {
             justify-self: end !important;
             text-align: right !important;
           }
-          .method-combined {
-            grid-template-columns: 1fr 1fr !important;
-            align-items: stretch !important;
-          }
-          .method-photo-text {
-            text-align: left !important;
-          }
-          .method-connector-svg {
-            display: block !important;
+        }
+        @media (min-width: 1100px) {
+          .cases-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
           }
         }
         @media (min-width: 1024px) {

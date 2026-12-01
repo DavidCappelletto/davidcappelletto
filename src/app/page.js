@@ -133,7 +133,12 @@ const copy = {
     priceValue: "€250",
     priceItems: ["Mini Audit gratuito di 20 minuti", "Preventivo chiaro prima di iniziare", "Parli sempre con me"],
     priceBtn: "Prenota il Mini Audit →",
-    firstStep: "Primo Passo",
+    firstStep: "Primo passo",
+    auditSteps: [
+      { title: "Mini Audit gratuito", text: "20 minuti, senza impegno. Capisco il problema e ti dico se e come posso aiutarti." },
+      { title: "Preventivo chiaro", text: "Su misura, basato su quello che serve davvero. Lo vedi prima di iniziare." },
+      { title: "Interventi da €250", text: "Scegli tu la strada: lo faccio io, lo facciamo insieme o ti insegno." },
+    ],
     miniTitle: "Inizia dal Mini Audit gratuito",
     miniText:
       "20 minuti. Nessun impegno. Raccontami la tua situazione: capisco il contesto e ti dico onestamente se e come posso aiutarti.",
@@ -277,8 +282,13 @@ const copy = {
     priceValue: "€250",
     priceItems: ["Free 20-minute Mini Audit", "Clear quote before we start", "You always talk to me"],
     priceBtn: "Book the Mini Audit →",
-    firstStep: "First Step",
-    miniTitle: "Start with the Free Mini Audit",
+    firstStep: "First step",
+    auditSteps: [
+      { title: "Free Mini Audit", text: "20 minutes, no commitment. I understand the problem and tell you whether and how I can help." },
+      { title: "Clear quote", text: "Tailored to what you actually need. You see it before we start." },
+      { title: "Projects from €250", text: "You choose the path: I build it, we do it together or I teach you." },
+    ],
+    miniTitle: "Start with the free Mini Audit",
     miniText:
       "20 minutes. No commitment. Tell me your situation: I understand the context and honestly tell you if and how I can help.",
     miniBtn2: "Or fill in the form →",
@@ -751,40 +761,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        id="mini-audit"
-        style={{
-          backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.88)), url(/case-studies/header-case.jpg)`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          color: "#fff",
-          textAlign: "center",
-          padding: "56px 0 96px",
-        }}
-      >
-        <div style={{ width: "min(1200px, 89vw)", margin: "0 auto" }}>
-          <span style={{ display: "inline-block", background: "rgba(255,255,255,.14)", color: colors.tealLight, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.firstStep}</span>
-          <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15 }}>{t.miniTitle}</h2>
-          <div style={{ marginTop: 30, display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
-            <a
-              href="https://wa.me/393481151160"
-              onClick={() => trackEvent("click_whatsapp")}
-              className="cta-hover-lift"
-              style={{ background: "#fff", color: colors.ink, borderRadius: 999, padding: "14px 26px", textDecoration: "none", fontWeight: 700 }}
-            >
-              {t.heroBtn1}
-            </a>
-            <a href="#contatti" className="cta-hover-lift" style={{ border: "1px solid rgba(255,255,255,.6)", color: "#fff", borderRadius: 999, padding: "14px 26px", textDecoration: "none", fontWeight: 700 }}>
-              {t.miniBtn2}
-            </a>
-          </div>
-          <p style={{ margin: "22px auto 0", maxWidth: 560, color: "rgba(255,255,255,.7)", fontSize: 14, lineHeight: 1.6 }}>
-            {t.miniText}
-          </p>
-        </div>
-      </section>
-
       <section id="servizi" className="services-section" style={{ background: "#fff", padding: "96px 0" }}>
         <div style={{ width: "min(1200px, 89vw)", margin: "0 auto" }}>
           <span style={{ display: "inline-block", background: colors.bg, color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.servicesTag}</span>
@@ -827,23 +803,31 @@ export default function Home() {
             })}
           </div>
 
-          <a href="#contatti" className="cta-hover-lift price-card" style={{ marginTop: 40, display: "grid", gap: 24, gridTemplateColumns: "1fr", alignItems: "center", textDecoration: "none", color: "#fff", background: colors.navy, borderRadius: 16, padding: 32 }}>
-            <div>
-              <p style={{ margin: 0, textTransform: "uppercase", letterSpacing: ".08em", fontSize: 12, color: colors.tealLight, fontWeight: 700 }}>{t.priceTag}</p>
-              <h3 style={{ margin: "10px 0 0", fontSize: 28, lineHeight: 1.2 }}>{t.priceTitle}</h3>
-              <p style={{ margin: "12px 0 0", fontSize: 16, lineHeight: 1.6, color: "rgba(255,255,255,.85)", maxWidth: 560 }}>{t.priceText}</p>
-              <ul style={{ margin: "18px 0 0", paddingLeft: 0, listStyle: "none", display: "grid", gap: 8 }}>
-                {t.priceItems.map((item) => (
-                  <li key={item} style={{ fontSize: 15 }}><span style={{ color: colors.tealLight, marginRight: 8 }}>✓</span>{item}</li>
-                ))}
-              </ul>
+        </div>
+      </section>
+
+      <section id="mini-audit" className="audit-section">
+        <div className="audit-shell">
+          <div className="audit-copy">
+            <span className="audit-tag">{t.firstStep}</span>
+            <h2 className="section-title">{t.miniTitle}</h2>
+            <p className="audit-text">{t.miniText}</p>
+            <div className="audit-actions">
+              <a href="https://wa.me/393481151160" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("click_whatsapp")} className="cta-hover-lift audit-btn-main">{t.heroBtn1}</a>
+              <a href="#contatti" className="cta-hover-lift audit-btn-alt">{t.miniBtn2}</a>
             </div>
-            <div className="price-card-side">
-              <p style={{ margin: 0, fontSize: 14, color: "rgba(255,255,255,.75)" }}>{t.priceFrom}</p>
-              <p style={{ margin: "2px 0 0", fontSize: 56, fontWeight: 800, lineHeight: 1 }}>{t.priceValue}</p>
-              <span style={{ display: "inline-block", marginTop: 18, background: colors.teal, color: "#fff", borderRadius: 999, padding: "12px 22px", fontWeight: 700, fontSize: 15 }}>{t.priceBtn}</span>
-            </div>
-          </a>
+          </div>
+          <ol className="audit-steps">
+            {t.auditSteps.map((step, idx) => (
+              <li key={step.title} className={idx === t.auditSteps.length - 1 ? "audit-step-price" : undefined}>
+                <span className="audit-step-n">{idx + 1}</span>
+                <div>
+                  <strong>{step.title}</strong>
+                  <p>{step.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -1074,9 +1058,6 @@ export default function Home() {
         @media (max-width: 767px) {
           #casi-reali {
             padding: 34px 0 !important;
-          }
-          #mini-audit {
-            padding: 44px 0 48px !important;
           }
           .services-section {
             padding: 48px 0 !important;

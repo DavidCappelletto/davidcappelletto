@@ -77,9 +77,16 @@ const copy = {
     casesAllBtn: "Tutti i progetti →",
     aboutTag: "Chi sono",
     aboutTitle: "David Cappelletto",
-    aboutSubtitle: "Consulente Digitale Freelance · Friuli-Venezia Giulia",
+    aboutSubtitle: "Consulente digitale · Aviano (PN)",
     aboutText:
-      "Mi chiamo David, sono un consulente digitale freelance con base in Friuli-Venezia Giulia. Ho un background in design industriale che mi ha insegnato una cosa: la forma segue la funzione, non il contrario.\n\nLavoro con professionisti e PMI che hanno già un sito ma non vedono risultati. Prima di toccare qualsiasi strumento, analizzo la situazione reale: target, struttura, processi. Solo dopo propongo cosa fare.\n\nNon gestisco decine di clienti in parallelo. Lavoro con pochi progetti alla volta e parli sempre direttamente con me, senza intermediari.",
+      "Prima di toccare qualsiasi strumento faccio domande, tante. Mi interessa capire come lavori davvero, non come dovresti lavorare in teoria. Solo dopo propongo cosa fare, e a volte la risposta è \"per ora niente\".\n\nLavoro con pochi clienti alla volta e parli sempre con me.",
+    aboutPoints: [
+      { title: "Prima il problema", text: "poi lo strumento" },
+      { title: "Domande precise", text: "risposte utili" },
+      { title: "Attenzione al dettaglio", text: "anche dove non si vede" },
+      { title: "Dentro i tuoi vincoli", text: "budget, tempo, strumenti che hai già" },
+    ],
+    aboutCta: "Scrivimi su WhatsApp",
     servicesTag: "Cosa Puoi Chiedermi",
     servicesTitle: "Le competenze che porto. Applicate dove servono.",
     serviceAccordions: [
@@ -215,9 +222,16 @@ const copy = {
     casesAllBtn: "All case studies →",
     aboutTag: "About",
     aboutTitle: "David Cappelletto",
-    aboutSubtitle: "Freelance Digital Consultant · Friuli-Venezia Giulia",
+    aboutSubtitle: "Digital consultant · Aviano (PN), Italy",
     aboutText:
-      "I'm David, a freelance digital consultant based in Friuli-Venezia Giulia. I come from an industrial design background that taught me one key principle: form follows function, never the other way around.\n\nI work with professionals and SMEs that already have a website but are not getting results. Before touching any tool, I analyze the real situation: target, structure and processes. Only then do I define what to do.\n\nI do not handle dozens of clients in parallel. I work with a limited number of projects at a time and you always speak directly with me, with no middle layers.",
+      "Before touching any tool I ask questions, a lot of them. I want to understand how you really work, not how you should work in theory. Only then do I suggest what to do, and sometimes the answer is \"nothing for now\".\n\nI work with a few clients at a time and you always talk to me.",
+    aboutPoints: [
+      { title: "Problem first", text: "then the tool" },
+      { title: "Precise questions", text: "useful answers" },
+      { title: "Attention to detail", text: "even where it doesn't show" },
+      { title: "Within your limits", text: "budget, time, tools you already have" },
+    ],
+    aboutCta: "Message me on WhatsApp",
     servicesTag: "What You Can Ask For",
     servicesTitle: "The skills I bring. Applied where they matter.",
     serviceAccordions: [
@@ -341,26 +355,30 @@ export default function Home() {
     }
   };
 
-  // Come lavoro: anima il bivio quando entra nello schermo
+  // Come lavoro e Chi sono: animazione d'ingresso quando entrano nello schermo
   useEffect(() => {
-    const section = document.getElementById("come-lavoro");
-    if (!section) return;
     if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    section.classList.add("work-anim");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            section.classList.add("work-in");
+    const targets = [
+      ["come-lavoro", ".work-diagnosis", "work"],
+      ["chi-sono", ".about-card", "about"],
+    ];
+    const observers = targets.map(([id, selector, prefix]) => {
+      const section = document.getElementById(id);
+      if (!section) return null;
+      section.classList.add(`${prefix}-anim`);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            section.classList.add(`${prefix}-in`);
             observer.disconnect();
           }
-        });
-      },
-      { threshold: 0.25 }
-    );
-    const target = section.querySelector(".work-diagnosis") || section;
-    observer.observe(target);
-    return () => observer.disconnect();
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(section.querySelector(selector) || section);
+      return observer;
+    });
+    return () => observers.forEach((observer) => observer && observer.disconnect());
   }, []);
 
   useEffect(() => {
@@ -723,6 +741,15 @@ export default function Home() {
             <h2 className="section-title" style={{ margin: "14px 0 0", fontSize: 30, lineHeight: 1.2 }}>{t.aboutTitle}</h2>
             <p className="about-sub">{t.aboutSubtitle}</p>
             <p className="about-text">{t.aboutText}</p>
+            <ul className="about-points">
+              {t.aboutPoints.map((point) => (
+                <li key={point.title}><strong>{point.title}</strong><span>{point.text}</span></li>
+              ))}
+            </ul>
+            <div className="about-actions">
+              <a href="https://wa.me/393481151160" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("click_whatsapp")} className="about-cta">{t.aboutCta}</a>
+              <a href="https://www.linkedin.com/in/david-cappelletto-703832306/" target="_blank" rel="noopener noreferrer" className="about-link">LinkedIn →</a>
+            </div>
           </div>
         </div>
       </section>

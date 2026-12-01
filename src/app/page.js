@@ -341,6 +341,28 @@ export default function Home() {
     }
   };
 
+  // Come lavoro: anima il bivio quando entra nello schermo
+  useEffect(() => {
+    const section = document.getElementById("come-lavoro");
+    if (!section) return;
+    if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    section.classList.add("work-anim");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            section.classList.add("work-in");
+            observer.disconnect();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    const target = section.querySelector(".work-diagnosis") || section;
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
@@ -662,7 +684,9 @@ export default function Home() {
           <div className="work-paths">
             {t.workPaths.map((path) => (
               <article key={path.title} className="work-path">
-                <img className="work-path-icon" src={path.iconSrc} width="48" height="48" alt="" aria-hidden="true" />
+                <span className="work-path-badge" aria-hidden="true">
+                  <img className="work-path-icon" src={path.iconSrc} width="48" height="48" alt="" />
+                </span>
                 <h3>{path.title}</h3>
                 <p>{path.text}</p>
                 <p className="work-path-for"><strong>{t.workForWho}</strong>{path.forWho}</p>

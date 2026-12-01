@@ -10,18 +10,6 @@ import { getCaseStudy } from "./progetti/_data";
 const HOME_PROJECTS = ["azienda-hvac", "maybe-design", "tre-tasti"];
 const homeProjects = HOME_PROJECTS.map(getCaseStudy).filter(Boolean);
 
-const iconProps = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
-const workIcons = {
-  build: (
-    <svg {...iconProps}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /></svg>
-  ),
-  together: (
-    <svg {...iconProps}><circle cx="8" cy="8" r="3" /><circle cx="16.5" cy="9" r="2.5" /><path d="M2.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><path d="M14 14.4c.8-.3 1.6-.4 2.5-.4 2.3 0 4.2 1.5 4.8 4.5" /></svg>
-  ),
-  teach: (
-    <svg {...iconProps}><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" /><path d="M22 9v6" /></svg>
-  ),
-};
 import "./cinematic-hero.css";
 
 const WEB3FORMS_ACCESS_KEY = "a13ea1d8-0f49-4205-82d6-c1edfb444186";
@@ -78,9 +66,9 @@ const copy = {
     workForkLabel: "02 · Poi scegli la strada",
     workForWho: "Per chi",
     workPaths: [
-      { icon: "build", title: "Lo faccio io", text: "Progetto, costruisco e metto online. Ricevi il risultato pronto.", forWho: "Non ha tempo e vuole il risultato." },
-      { icon: "together", title: "Lo facciamo insieme", text: "Lo costruisco io e ti insegno a gestirlo: contenuti, dati, automazioni.", forWho: "Vuole il risultato subito e poi gestirlo da solo." },
-      { icon: "teach", title: "Ti insegno", text: "Ti affianco mentre lo costruisci tu, con gli strumenti AI che uso io.", forWho: "Vuole diventare autonomo." },
+      { iconSrc: "/icon-lo-faccio-io.svg", title: "Lo faccio io", text: "Progetto, costruisco e metto online. Ricevi il risultato pronto.", forWho: "Non ha tempo e vuole il risultato." },
+      { iconSrc: "/icon-insieme.svg", title: "Lo facciamo insieme", text: "Lo costruisco io e ti insegno a gestirlo: contenuti, dati, automazioni.", forWho: "Vuole il risultato subito e poi gestirlo da solo." },
+      { iconSrc: "/icon-affiancamento.svg", title: "Ti insegno", text: "Ti affianco mentre lo costruisci tu, con gli strumenti AI che uso io.", forWho: "Vuole diventare autonomo." },
     ],
     workCta: "Parliamo del tuo progetto →",
     casesTag: "Progetti",
@@ -216,9 +204,9 @@ const copy = {
     workForkLabel: "02 · Then pick your path",
     workForWho: "For",
     workPaths: [
-      { icon: "build", title: "I build it", text: "I design, build and launch it. You get the finished result.", forWho: "Those with no time who want the result." },
-      { icon: "together", title: "We do it together", text: "I build it and teach you to run it: content, data, automations.", forWho: "Those who want the result now and to run it themselves later." },
-      { icon: "teach", title: "I teach you", text: "I coach you while you build it yourself, with the AI tools I use.", forWho: "Those who want to become independent." },
+      { iconSrc: "/icon-lo-faccio-io.svg", title: "I build it", text: "I design, build and launch it. You get the finished result.", forWho: "Those with no time who want the result." },
+      { iconSrc: "/icon-insieme.svg", title: "We do it together", text: "I build it and teach you to run it: content, data, automations.", forWho: "Those who want the result now and to run it themselves later." },
+      { iconSrc: "/icon-affiancamento.svg", title: "I teach you", text: "I coach you while you build it yourself, with the AI tools I use.", forWho: "Those who want to become independent." },
     ],
     workCta: "Let's talk about your project →",
     casesTag: "Projects",
@@ -662,6 +650,7 @@ export default function Home() {
           </div>
 
           <div className="work-diagnosis">
+            <img className="work-diagnosis-icon" src="/icon-audit.svg" width="52" height="52" alt="" aria-hidden="true" />
             <p className="work-step">{t.workDiagnosis.step}</p>
             <h3>{t.workDiagnosis.title}</h3>
             <p>{t.workDiagnosis.text}</p>
@@ -673,7 +662,7 @@ export default function Home() {
           <div className="work-paths">
             {t.workPaths.map((path) => (
               <article key={path.title} className="work-path">
-                <span className="work-path-icon" aria-hidden="true">{workIcons[path.icon]}</span>
+                <img className="work-path-icon" src={path.iconSrc} width="48" height="48" alt="" aria-hidden="true" />
                 <h3>{path.title}</h3>
                 <p>{path.text}</p>
                 <p className="work-path-for"><strong>{t.workForWho}</strong>{path.forWho}</p>

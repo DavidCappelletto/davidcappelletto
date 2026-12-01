@@ -9,6 +9,19 @@ import { getCaseStudy } from "./progetti/_data";
 // Progetti mostrati in home, nell'ordine. I dati stanno in progetti/_data.js.
 const HOME_PROJECTS = ["azienda-hvac", "maybe-design", "tre-tasti"];
 const homeProjects = HOME_PROJECTS.map(getCaseStudy).filter(Boolean);
+
+const iconProps = { width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
+const workIcons = {
+  build: (
+    <svg {...iconProps}><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" /></svg>
+  ),
+  together: (
+    <svg {...iconProps}><circle cx="8" cy="8" r="3" /><circle cx="16.5" cy="9" r="2.5" /><path d="M2.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" /><path d="M14 14.4c.8-.3 1.6-.4 2.5-.4 2.3 0 4.2 1.5 4.8 4.5" /></svg>
+  ),
+  teach: (
+    <svg {...iconProps}><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" /><path d="M22 9v6" /></svg>
+  ),
+};
 import "./cinematic-hero.css";
 
 const WEB3FORMS_ACCESS_KEY = "a13ea1d8-0f49-4205-82d6-c1edfb444186";
@@ -54,15 +67,22 @@ const copy = {
         a: "Senza dati chiari su cosa genera contatti reali, ogni decisione è una scommessa. Imposto un tracciamento essenziale, senza dashboard inutili, per capire cosa portare avanti e cosa tagliare.",
       },
     ],
-    workTag: "Come Lavoro",
-    workTitle: "Non ho soluzioni standard. Ho un metodo.",
-    workIntro:
-      "Ogni realtà è diversa. Prima di proporre qualsiasi cosa, analizzo la situazione: strumenti, target, processi, concorrenza. Solo allora ha senso parlare di soluzioni.",
-    steps: [
-      ["01", "Capisco prima", "Analizzo target, struttura, processi e segnali di mercato prima di qualsiasi proposta."],
-      ["02", "Ti dico cosa serve davvero", "Definisco priorità operative chiare: cosa fare, perché, e con quale impatto atteso."],
-      ["03", "Lo costruiamo insieme", "Implemento io o ti affianco passo passo, mantenendo il progetto coerente con gli obiettivi."],
+    workTag: "Come lavoro",
+    workTitle: "Prima capisco il problema. Poi scegli tu come risolverlo.",
+    workIntro: "La diagnosi è uguale per tutti. Dopo, decidi tu quanto vuoi fare da solo.",
+    workDiagnosis: {
+      step: "01 · Diagnosi",
+      title: "Capisco dove si inceppa",
+      text: "Guardo come lavori, chi sono i tuoi clienti e dove si perdono tempo o contatti. Ne esce una lista di priorità: cosa fare, in che ordine e cosa invece non serve.",
+    },
+    workForkLabel: "02 · Poi scegli la strada",
+    workForWho: "Per chi",
+    workPaths: [
+      { icon: "build", title: "Lo faccio io", text: "Progetto, costruisco e metto online. Ricevi il risultato pronto.", forWho: "Non ha tempo e vuole il risultato." },
+      { icon: "together", title: "Lo facciamo insieme", text: "Lo costruisco io e ti insegno a gestirlo: contenuti, dati, automazioni.", forWho: "Vuole il risultato subito e poi gestirlo da solo." },
+      { icon: "teach", title: "Ti insegno", text: "Ti affianco mentre lo costruisci tu, con gli strumenti AI che uso io.", forWho: "Vuole diventare autonomo." },
     ],
+    workCta: "Parliamo del tuo progetto →",
     casesTag: "Progetti",
     casesTitle: "Tre progetti. Problemi diversi, stesso metodo.",
     casesReadMore: "Leggi il progetto →",
@@ -185,15 +205,22 @@ const copy = {
         a: "Without clear data on what actually generates real contacts, every decision is a bet. I set up essential tracking, no useless dashboards, so you know what to keep doing and what to cut.",
       },
     ],
-    workTag: "How I Work",
-    workTitle: "I do not offer standard packages. I use a method.",
-    workIntro:
-      "Every business is different. Before proposing anything, I analyze your current situation: tools, target, processes and competition. Only then does it make sense to discuss solutions.",
-    steps: [
-      ["01", "I understand first", "I analyze target, structure, processes and market signals before any proposal."],
-      ["02", "I tell you what you really need", "I define clear operational priorities: what to do, why, and expected impact."],
-      ["03", "We build it together", "I implement directly or support you step by step, keeping the project aligned with your goals."],
+    workTag: "How I work",
+    workTitle: "First I understand the problem. Then you choose how to solve it.",
+    workIntro: "The diagnosis is the same for everyone. After that, you decide how much you want to do yourself.",
+    workDiagnosis: {
+      step: "01 · Diagnosis",
+      title: "I find where things get stuck",
+      text: "I look at how you work, who your clients are and where time or leads get lost. The result is a list of priorities: what to do, in what order and what you don't need.",
+    },
+    workForkLabel: "02 · Then pick your path",
+    workForWho: "For",
+    workPaths: [
+      { icon: "build", title: "I build it", text: "I design, build and launch it. You get the finished result.", forWho: "Those with no time who want the result." },
+      { icon: "together", title: "We do it together", text: "I build it and teach you to run it: content, data, automations.", forWho: "Those who want the result now and to run it themselves later." },
+      { icon: "teach", title: "I teach you", text: "I coach you while you build it yourself, with the AI tools I use.", forWho: "Those who want to become independent." },
     ],
+    workCta: "Let's talk about your project →",
     casesTag: "Projects",
     casesTitle: "Three projects. Different problems, same method.",
     casesReadMore: "Read the case study →",
@@ -296,7 +323,6 @@ export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openAccordion, setOpenAccordion] = useState(0);
   const [openServiceAccordion, setOpenServiceAccordion] = useState(0);
-  const [hoveredStep, setHoveredStep] = useState(null);
   const [hoveredContact, setHoveredContact] = useState(null);
 
   const t = copy[lang];
@@ -627,91 +653,34 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        id="come-lavoro"
-        style={{
-          backgroundImage: `linear-gradient(135deg, rgba(28,46,74,0.45), rgba(43,168,154,0.22)), url(/case-studies/chi-sono-bg.jpg)`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundAttachment: "fixed",
-          padding: "96px 0 56px",
-        }}
-      >
+      <section id="come-lavoro" className="work-section" style={{ background: "#fff", padding: "96px 0" }}>
         <div style={{ width: "min(1200px, 89vw)", margin: "0 auto" }}>
-          <div className="method-combined-wrap" style={{ position: "relative" }}>
-            <div className="method-combined" style={{ position: "relative", zIndex: 1, display: "grid", gridTemplateColumns: "1fr", gap: 32 }}>
-              <div
-                className="method-photo-col"
-                style={{
-                  background: "#fff",
-                  borderRadius: 16,
-                  padding: 32,
-                  boxShadow: "0 14px 34px rgba(17,30,48,.16)",
-                }}
-              >
-                <div className="method-photo-text" style={{ textAlign: "center" }}>
-                  <span style={{ display: "inline-block", background: colors.bg, color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.workTag}</span>
-                  <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15, textAlign: "left" }}>{t.workTitle}</h2>
-                  <p style={{ marginTop: 16, color: colors.inkMuted, lineHeight: 1.6, textAlign: "left" }}>
-                    {t.workIntro}
-                  </p>
-
-                  <span
-                    style={{
-                      display: "inline-block",
-                      marginTop: 32,
-                      borderLeft: `3px solid ${colors.teal}`,
-                      paddingLeft: 10,
-                      color: colors.tealText,
-                      textTransform: "uppercase",
-                      letterSpacing: ".08em",
-                      fontSize: 12,
-                      fontWeight: 700,
-                    }}
-                  >
-                    {t.aboutTag}
-                  </span>
-                  <h2 className="section-title" style={{ margin: "14px 0 0", fontSize: 28, lineHeight: 1.2 }}>
-                    {t.aboutTitle}
-                  </h2>
-                  <p style={{ margin: "8px 0 0", color: colors.inkMuted, fontWeight: 600 }}>
-                    {t.aboutSubtitle}
-                  </p>
-                  <p style={{ margin: "14px 0 0", color: colors.inkMuted, lineHeight: 1.7, whiteSpace: "pre-line", textAlign: "left" }}>
-                    {t.aboutText}
-                  </p>
-                </div>
-              </div>
-
-              <div className="method-steps-col" style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-                {t.steps.map((step, idx) => (
-                  <article
-                    key={step[0]}
-                    onMouseEnter={() => setHoveredStep(idx)}
-                    onMouseLeave={() => setHoveredStep(null)}
-                    style={{
-                      border: `1px solid ${colors.line}`,
-                      borderRadius: 12,
-                      padding: 22,
-                      background: colors.bg,
-                      flex: 1,
-                      borderLeft:
-                        hoveredStep === idx
-                          ? `3px solid ${colors.teal}`
-                          : "3px solid transparent",
-                      transform:
-                        hoveredStep === idx ? "translateY(-3px)" : "translateY(0)",
-                      transition: "transform .2s ease, border-left-color .2s ease",
-                    }}
-                  >
-                    <p style={{ margin: 0, fontSize: 48, fontWeight: 800, color: colors.tealText }}>{step[0]}</p>
-                    <h3 style={{ margin: "14px 0 0", fontSize: 24 }}>{step[1]}</h3>
-                    <p style={{ margin: "10px 0 0", color: colors.inkMuted, lineHeight: 1.6 }}>{step[2]}</p>
-                  </article>
-                ))}
-              </div>
-            </div>
+          <div className="work-head">
+            <span style={{ display: "inline-block", background: colors.bg, color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.workTag}</span>
+            <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15 }}>{t.workTitle}</h2>
+            <p className="work-intro">{t.workIntro}</p>
           </div>
+
+          <div className="work-diagnosis">
+            <p className="work-step">{t.workDiagnosis.step}</p>
+            <h3>{t.workDiagnosis.title}</h3>
+            <p>{t.workDiagnosis.text}</p>
+          </div>
+
+          <div className="work-fork" aria-hidden="true" />
+          <p className="work-step work-fork-label">{t.workForkLabel}</p>
+
+          <div className="work-paths">
+            {t.workPaths.map((path) => (
+              <article key={path.title} className="work-path">
+                <span className="work-path-icon" aria-hidden="true">{workIcons[path.icon]}</span>
+                <h3>{path.title}</h3>
+                <p>{path.text}</p>
+                <p className="work-path-for"><strong>{t.workForWho}</strong>{path.forWho}</p>
+              </article>
+            ))}
+          </div>
+
           <div style={{ marginTop: 48, textAlign: "center" }}>
             <a
               href="#contatti"
@@ -727,8 +696,20 @@ export default function Home() {
                 fontSize: 15,
               }}
             >
-              Parliamo del tuo progetto →
+              {t.workCta}
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="chi-sono" className="about-section">
+        <div className="about-bg" aria-hidden="true" />
+        <div className="about-shell">
+          <div className="about-card">
+            <span className="about-tag">{t.aboutTag}</span>
+            <h2 className="section-title" style={{ margin: "14px 0 0", fontSize: 30, lineHeight: 1.2 }}>{t.aboutTitle}</h2>
+            <p className="about-sub">{t.aboutSubtitle}</p>
+            <p className="about-text">{t.aboutText}</p>
           </div>
         </div>
       </section>
@@ -1154,16 +1135,6 @@ export default function Home() {
           .footer-right {
             justify-self: end !important;
             text-align: right !important;
-          }
-          .method-combined {
-            grid-template-columns: 1fr 1fr !important;
-            align-items: stretch !important;
-          }
-          .method-photo-text {
-            text-align: left !important;
-          }
-          .method-connector-svg {
-            display: block !important;
           }
         }
         @media (min-width: 1024px) {

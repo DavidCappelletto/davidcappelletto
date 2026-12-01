@@ -460,12 +460,12 @@ export default function Home() {
               gap: 10,
             }}
           >
-            <img src="/logo.png" alt="Logo David Cappelletto" width={34} height={34} style={{ height: 34, width: "auto", filter: "invert(1)", transform: `rotate(${logoRotation}deg)`, transition: "transform 0.05s linear" }} />
+            <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={34} height={34} style={{ height: 34, width: "auto", filter: "invert(1)", transform: `rotate(${logoRotation}deg)`, transition: "transform 0.05s linear" }} />
             <span>David Cappelletto</span>
           </a>
 
           <div className="desktop-nav nav-links-desktop" style={{ display: "flex", alignItems: "center", gap: 28 }}>
-              <div className="nav-lang-desktop" style={{ border: "1px solid rgba(255,255,255,.4)", borderRadius: 999, padding: 4, fontSize: 13 }}>
+              <div className="nav-lang-desktop" style={{ border: "1px solid rgba(255,255,255,0.62)", borderRadius: 999, padding: 4, fontSize: 13 }}>
                 <button
                   style={{
                     border: "none",
@@ -506,7 +506,7 @@ export default function Home() {
                 href="#mini-audit"
                 className="cta-hover-lift"
                 style={{
-                  background: colors.teal,
+                  background: colors.tealText,
                   color: "#fff",
                   borderRadius: 999,
                   textDecoration: "none",
@@ -544,7 +544,7 @@ export default function Home() {
         {mobileMenuOpen && (
           <div className="mobile-menu-panel" style={{ borderTop: "1px solid rgba(255,255,255,.15)", background: "rgba(17,30,48,.97)", paddingBottom: 18 }}>
             <div style={{ width: "min(1200px, 89vw)", margin: "0 auto", display: "flex", flexDirection: "column", gap: 12, paddingTop: 14 }}>
-              <div style={{ border: "1px solid rgba(255,255,255,.4)", borderRadius: 999, padding: 4, fontSize: 13, width: "fit-content" }}>
+              <div style={{ border: "1px solid rgba(255,255,255,0.62)", borderRadius: 999, padding: 4, fontSize: 13, width: "fit-content" }}>
                 <button
                   style={{
                     border: "none",
@@ -588,7 +588,7 @@ export default function Home() {
                 className="cta-hover-lift"
                 style={{
                   marginTop: 6,
-                  background: colors.teal,
+                  background: colors.tealText,
                   color: "#fff",
                   borderRadius: 999,
                   textDecoration: "none",
@@ -834,7 +834,7 @@ export default function Home() {
       <section
         id="contatti"
         style={{
-          backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.78)), url(/contact-bg.jpg)`,
+          backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.78)), url(/opt/contact-bg.webp)`,
           backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
@@ -976,7 +976,7 @@ export default function Home() {
           }}
         >
           <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <img src="/logo.png" alt="Logo David Cappelletto" width={28} height={28} style={{ height: 28, width: "auto", filter: "invert(1)" }} />
+            <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={28} height={28} style={{ height: 28, width: "auto", filter: "invert(1)" }} />
             <span style={{ color: "#fff", fontWeight: 700 }}>David Cappelletto</span>
           </div>
 
@@ -998,15 +998,15 @@ export default function Home() {
           </div>
 
           <div className="footer-right" style={{ justifySelf: "start", textAlign: "left" }}>
-            <p style={{ margin: 0, color: "rgba(255,255,255,0.3)", fontSize: 12 }}>
+            <p style={{ margin: 0, color: "rgba(255,255,255,0.62)", fontSize: 12 }}>
               Aviano (PN) · Lavoro anche da remoto
             </p>
-            <p style={{ margin: "4px 0 0", color: "rgba(255,255,255,0.3)", fontSize: 12 }}>
+            <p style={{ margin: "4px 0 0", color: "rgba(255,255,255,0.62)", fontSize: 12 }}>
               UX · SEO Locale · Automazioni AI
             </p>
             <a
               href="/privacy"
-              style={{ display: "inline-block", marginTop: 6, color: "rgba(255,255,255,0.3)", fontSize: 12 }}
+              style={{ display: "inline-block", marginTop: 6, color: "rgba(255,255,255,0.62)", fontSize: 12 }}
             >
               Privacy Policy
             </a>
@@ -1014,7 +1014,7 @@ export default function Home() {
         </div>
 
         <div style={{ width: "min(1200px, 89vw)", margin: "14px auto 0", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12 }}>
-          <p style={{ margin: 0, color: "rgba(255,255,255,0.35)", fontSize: 12 }}>
+          <p style={{ margin: 0, color: "rgba(255,255,255,0.62)", fontSize: 12 }}>
             © 2026 David Cappelletto
           </p>
         </div>

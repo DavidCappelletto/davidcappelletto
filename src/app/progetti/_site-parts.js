@@ -92,12 +92,12 @@ export function SiteHeader() {
     >
       <div style={{ width: "min(1200px, 89vw)", margin: "0 auto", height: 80, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
         <Link href="/" style={{ fontSize: 19, fontWeight: 700, color: "#fff", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 10 }}>
-          <img src="/logo.png" alt="Logo David Cappelletto" width={34} height={34} style={{ height: 34, width: "auto", filter: "invert(1)", transform: `rotate(${logoRotation}deg)`, transition: "transform 0.05s linear" }} />
+          <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={34} height={34} style={{ height: 34, width: "auto", filter: "invert(1)", transform: `rotate(${logoRotation}deg)`, transition: "transform 0.05s linear" }} />
           <span>David Cappelletto</span>
         </Link>
 
         <div className="desktop-nav nav-links-desktop" style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <div className="nav-lang-desktop" style={{ border: "1px solid rgba(255,255,255,.4)", borderRadius: 999, padding: 4, fontSize: 13 }}>
+          <div className="nav-lang-desktop" style={{ border: "1px solid rgba(255,255,255,0.62)", borderRadius: 999, padding: 4, fontSize: 13 }}>
             <button style={{ border: "none", borderRadius: 999, padding: "6px 12px", background: lang === "it" ? "#fff" : "transparent", color: lang === "it" ? colors.ink : "#fff", cursor: "pointer" }} onClick={() => setLang("it")}>IT</button>
             <button style={{ border: "none", borderRadius: 999, padding: "6px 12px", background: lang === "en" ? "#fff" : "transparent", color: lang === "en" ? colors.ink : "#fff", cursor: "pointer" }} onClick={() => setLang("en")}>EN</button>
           </div>
@@ -120,7 +120,7 @@ export function SiteHeader() {
       {mobileMenuOpen && (
         <div className="mobile-menu-panel" style={{ borderTop: "1px solid rgba(255,255,255,.15)", background: "rgba(17,30,48,.97)", paddingBottom: 18 }}>
           <div style={{ width: "min(1200px, 89vw)", margin: "0 auto", display: "flex", flexDirection: "column", gap: 12, paddingTop: 14 }}>
-            <div style={{ border: "1px solid rgba(255,255,255,.4)", borderRadius: 999, padding: 4, fontSize: 13, width: "fit-content" }}>
+            <div style={{ border: "1px solid rgba(255,255,255,0.62)", borderRadius: 999, padding: 4, fontSize: 13, width: "fit-content" }}>
               <button style={{ border: "none", borderRadius: 999, padding: "6px 12px", background: lang === "it" ? "#fff" : "transparent", color: lang === "it" ? colors.ink : "#fff", cursor: "pointer" }} onClick={() => setLang("it")}>IT</button>
               <button style={{ border: "none", borderRadius: 999, padding: "6px 12px", background: lang === "en" ? "#fff" : "transparent", color: lang === "en" ? colors.ink : "#fff", cursor: "pointer" }} onClick={() => setLang("en")}>EN</button>
             </div>
@@ -158,26 +158,26 @@ export function SiteFooter() {
     <footer style={{ background: colors.navyDeep, color: "#fff", padding: "34px 0 16px" }}>
       <div className="footer-grid" style={{ width: "min(1200px, 89vw)", margin: "0 auto", display: "flex", flexWrap: "wrap", gap: 20, alignItems: "center", justifyContent: "space-between" }}>
         <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-          <img src="/logo.png" alt="Logo David Cappelletto" width={28} height={28} style={{ height: 28, width: "auto", filter: "invert(1)" }} />
+          <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={28} height={28} style={{ height: 28, width: "auto", filter: "invert(1)" }} />
           <span style={{ color: "#fff", fontWeight: 700 }}>David Cappelletto</span>
         </div>
 
-        <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 14, color: "rgba(255,255,255,0.4)", fontSize: 13 }}>
-          <Link href="/progetti" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.navLinks[0]}</Link>
-          <Link href="/#come-lavoro" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.navLinks[1]}</Link>
-          <Link href="/#servizi" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.navLinks[2]}</Link>
-          <Link href="/#contatti" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.contacts}</Link>
+        <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 14, color: "rgba(255,255,255,0.62)", fontSize: 13 }}>
+          <Link href="/progetti" style={{ color: "rgba(255,255,255,0.62)", textDecoration: "none" }}>{t.navLinks[0]}</Link>
+          <Link href="/#come-lavoro" style={{ color: "rgba(255,255,255,0.62)", textDecoration: "none" }}>{t.navLinks[1]}</Link>
+          <Link href="/#servizi" style={{ color: "rgba(255,255,255,0.62)", textDecoration: "none" }}>{t.navLinks[2]}</Link>
+          <Link href="/#contatti" style={{ color: "rgba(255,255,255,0.62)", textDecoration: "none" }}>{t.contacts}</Link>
         </div>
 
         <div style={{ textAlign: "left" }}>
-          <p style={{ margin: 0, color: "rgba(255,255,255,0.3)", fontSize: 12 }}>{lang === "en" ? "Aviano (PN), Italy · Also working remotely" : "Aviano (PN) · Lavoro anche da remoto"}</p>
-          <p style={{ margin: "4px 0 0", color: "rgba(255,255,255,0.3)", fontSize: 12 }}>{lang === "en" ? "UX · Local SEO · AI Automations" : "UX · SEO Locale · Automazioni AI"}</p>
-          <a href="/privacy" style={{ display: "inline-block", marginTop: 6, color: "rgba(255,255,255,0.3)", fontSize: 12 }}>Privacy Policy</a>
+          <p style={{ margin: 0, color: "rgba(255,255,255,0.62)", fontSize: 12 }}>{lang === "en" ? "Aviano (PN), Italy · Also working remotely" : "Aviano (PN) · Lavoro anche da remoto"}</p>
+          <p style={{ margin: "4px 0 0", color: "rgba(255,255,255,0.62)", fontSize: 12 }}>{lang === "en" ? "UX · Local SEO · AI Automations" : "UX · SEO Locale · Automazioni AI"}</p>
+          <a href="/privacy" style={{ display: "inline-block", marginTop: 6, color: "rgba(255,255,255,0.62)", fontSize: 12 }}>Privacy Policy</a>
         </div>
       </div>
 
       <div style={{ width: "min(1200px, 89vw)", margin: "14px auto 0", borderTop: "1px solid rgba(255,255,255,0.06)", paddingTop: 12 }}>
-        <p style={{ margin: 0, color: "rgba(255,255,255,0.35)", fontSize: 12 }}>© 2026 David Cappelletto</p>
+        <p style={{ margin: 0, color: "rgba(255,255,255,0.62)", fontSize: 12 }}>© 2026 David Cappelletto</p>
       </div>
 
       <a
@@ -219,7 +219,7 @@ export function SiteFirstStepSection() {
     <section
       id="mini-audit"
       style={{
-        backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.88)), url(/case-studies/header-case.jpg)`,
+        backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.88)), url(/opt/header-case.webp)`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",
@@ -286,7 +286,7 @@ export function SiteContactSection() {
     <section
       id="contatti"
       style={{
-        backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.78)), url(/contact-bg.jpg)`,
+        backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.78)), url(/opt/contact-bg.webp)`,
         backgroundSize: "cover",
         backgroundPosition: "center",
         backgroundRepeat: "no-repeat",

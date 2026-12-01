@@ -9,7 +9,7 @@ export default function CinematicHero({ t, work = [], onWhatsAppClick }) {
   return (
     <section id="top" aria-labelledby="hero-title" className="hp-hero">
       <div className="hp-photo">
-        <img src="/hero-bg.jpg" alt="David Cappelletto" width="1280" height="720" fetchPriority="high" decoding="async" />
+        <img src="/opt/hero-bg-1280.webp" srcSet="/opt/hero-bg-768.webp 768w, /opt/hero-bg-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 70vw" alt="David Cappelletto" width="1280" height="720" fetchPriority="high" />
       </div>
       <div className="hp-fade" aria-hidden="true" />
 
@@ -46,14 +46,14 @@ export default function CinematicHero({ t, work = [], onWhatsAppClick }) {
       <div className="hp-screens" aria-hidden="true">
         <figure className="hp-maybe">
           <div className="hp-bar"><i /><i /><i /></div>
-          <img src="/projects/maybe-design/carezza-phone.webp" alt="" width="256" height="311" decoding="async" />
+          <img src="/opt/hero-maybe.webp" alt="" width="220" height="267" decoding="async" />
         </figure>
         <figure className="hp-shot hp-shot-diama">
           <div className="hp-bar"><i /><i /><i /></div>
-          <img src="/hero/diama.webp" alt="" width="960" height="600" loading="eager" decoding="async" />
+          <img src="/opt/hero-diama.webp" srcSet="/opt/hero-diama-280.webp 280w, /opt/hero-diama.webp 520w" sizes="(max-width: 820px) 34vw, 340px" alt="" width="520" height="325" decoding="async" />
         </figure>
         <figure className="hp-phone">
-          <img src="/hero/forma.webp" alt="" width="480" height="935" loading="eager" decoding="async" />
+          <img src="/opt/hero-forma.webp" alt="" width="220" height="429" decoding="async" />
         </figure>
       </div>
     </section>

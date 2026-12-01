@@ -17,7 +17,7 @@ const WEB3FORMS_ACCESS_KEY = "a13ea1d8-0f49-4205-82d6-c1edfb444186";
 const copy = {
   it: {
     navLinks: ["Progetti", "Come lavoro", "Servizi"],
-    ctaMini: "Mini Audit Gratuito",
+    ctaMini: "Mini Audit gratuito",
     heroBadge: "Sono David, consulente digitale ad Aviano (PN)",
     heroTitleA: "Il tuo sito non ti porta contatti?",
     heroTitleB: "Trovo il perché, poi lo sistemo",
@@ -86,7 +86,6 @@ const copy = {
       { title: "Attenzione al dettaglio", text: "anche dove non si vede" },
       { title: "Dentro i tuoi vincoli", text: "budget, tempo, strumenti che hai già" },
     ],
-    aboutCta: "Scrivimi su WhatsApp",
     servicesTag: "Cosa Puoi Chiedermi",
     servicesTitle: "Le competenze che porto. Applicate dove servono.",
     serviceAccordions: [
@@ -135,7 +134,7 @@ const copy = {
     priceItems: ["Mini Audit gratuito di 20 minuti", "Preventivo chiaro prima di iniziare", "Parli sempre con me"],
     priceBtn: "Prenota il Mini Audit →",
     firstStep: "Primo Passo",
-    miniTitle: "Inizia dal Mini Audit Gratuito",
+    miniTitle: "Inizia dal Mini Audit gratuito",
     miniText:
       "20 minuti. Nessun impegno. Raccontami la tua situazione: capisco il contesto e ti dico onestamente se e come posso aiutarti.",
     miniBtn2: "Oppure compila il form →",
@@ -231,7 +230,6 @@ const copy = {
       { title: "Attention to detail", text: "even where it doesn't show" },
       { title: "Within your limits", text: "budget, time, tools you already have" },
     ],
-    aboutCta: "Message me on WhatsApp",
     servicesTag: "What You Can Ask For",
     servicesTitle: "The skills I bring. Applied where they matter.",
     serviceAccordions: [
@@ -406,7 +404,7 @@ export default function Home() {
   }, []);
 
   const navLinks = [
-    { href: "#casi-reali", label: t.navLinks[0] },
+    { href: "/progetti", label: t.navLinks[0] },
     { href: "#come-lavoro", label: t.navLinks[1] },
     { href: "#servizi", label: t.navLinks[2] },
   ];
@@ -747,7 +745,6 @@ export default function Home() {
               ))}
             </ul>
             <div className="about-actions">
-              <a href="https://wa.me/393481151160" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("click_whatsapp")} className="about-cta">{t.aboutCta}</a>
               <a href="https://www.linkedin.com/in/david-cappelletto-703832306/" target="_blank" rel="noopener noreferrer" className="about-link">LinkedIn →</a>
             </div>
           </div>
@@ -788,7 +785,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="servizi" style={{ background: "#fff", padding: "96px 0" }}>
+      <section id="servizi" className="services-section" style={{ background: "#fff", padding: "96px 0" }}>
         <div style={{ width: "min(1200px, 89vw)", margin: "0 auto" }}>
           <span style={{ display: "inline-block", background: colors.bg, color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.servicesTag}</span>
           <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15 }}>{t.servicesTitle}</h2>
@@ -1009,7 +1006,8 @@ export default function Home() {
               fontSize: 13,
             }}
           >
-            <a href="#casi-reali" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{t.navLinks[0]}</a>
+            <a href="/progetti" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{t.navLinks[0]}</a>
+            <a href="#chi-sono" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{t.aboutTag}</a>
             <a href="#come-lavoro" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{t.navLinks[1]}</a>
             <a href="#servizi" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{t.navLinks[2]}</a>
             <a href="#contatti" style={{ color: "rgba(255,255,255,0.55)", textDecoration: "none" }}>{t.contacts}</a>
@@ -1076,6 +1074,15 @@ export default function Home() {
         @media (max-width: 767px) {
           #casi-reali {
             padding: 34px 0 !important;
+          }
+          #mini-audit {
+            padding: 44px 0 48px !important;
+          }
+          .services-section {
+            padding: 48px 0 !important;
+          }
+          #contatti {
+            padding: 48px 0 !important;
           }
           .problem-section {
             padding: 40px 0 56px !important;

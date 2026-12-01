@@ -74,7 +74,7 @@ export function SiteHeader() {
   }, []);
 
   const navLinks = [
-    { href: "/#casi-reali", label: t.navLinks[0] },
+    { href: "/progetti", label: t.navLinks[0] },
     { href: "/#come-lavoro", label: t.navLinks[1] },
     { href: "/#servizi", label: t.navLinks[2] },
   ];
@@ -163,7 +163,7 @@ export function SiteFooter() {
         </div>
 
         <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 14, color: "rgba(255,255,255,0.4)", fontSize: 13 }}>
-          <Link href="/#casi-reali" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.navLinks[0]}</Link>
+          <Link href="/progetti" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.navLinks[0]}</Link>
           <Link href="/#come-lavoro" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.navLinks[1]}</Link>
           <Link href="/#servizi" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.navLinks[2]}</Link>
           <Link href="/#contatti" style={{ color: "rgba(255,255,255,0.4)", textDecoration: "none" }}>{t.contacts}</Link>

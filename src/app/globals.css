@@ -167,6 +167,22 @@ body {
 .about-tag{display:inline-block;border-left:3px solid #229C8F;padding-left:10px;color:#1E7E73;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .about-sub{margin:8px 0 0;color:#607084;font-weight:600}
 .about-text{margin:14px 0 0;color:#607084;line-height:1.7;white-space:pre-line}
+.about-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.about-points li{padding:12px 14px;background:linear-gradient(180deg,#EFF8F6 0%,#F8FBFA 100%);border:1px solid #D3E7E3;border-left:3px solid #229C8F;border-radius:10px}
+.about-points strong{display:block;color:#142033;font-size:14.5px;line-height:1.25}
+.about-points span{display:block;margin-top:3px;color:#607084;font-size:13px;line-height:1.35}
+.about-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:24px}
+.about-cta{display:inline-block;padding:12px 22px;border-radius:999px;background:#229C8F;color:#fff;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.about-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(34,156,143,.3)}
+.about-link{color:#1E7E73;font-weight:700;font-size:15px;text-decoration:none}
+.about-anim .about-card{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.about-anim .about-points li{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
+.about-in .about-card{opacity:1;transform:none}
+.about-in .about-points li{opacity:1;transform:none}
+.about-in .about-points li:nth-child(1){transition-delay:.35s}
+.about-in .about-points li:nth-child(2){transition-delay:.45s}
+.about-in .about-points li:nth-child(3){transition-delay:.55s}
+.about-in .about-points li:nth-child(4){transition-delay:.65s}
 
 @media (max-width:767px){
   .work-head{text-align:left}
@@ -196,4 +212,10 @@ body {
   .about-shell{width:92vw;margin-top:-56px}
   .about-card{padding:22px 20px}
   .about-text{font-size:14.5px;line-height:1.65}
+  .about-points{gap:8px;margin-top:16px}
+  .about-points li{padding:10px 11px}
+  .about-points strong{font-size:13px}
+  .about-points span{font-size:11.5px}
+  .about-actions{gap:14px;margin-top:18px}
+  .about-cta{padding:11px 18px;font-size:14px}
 }

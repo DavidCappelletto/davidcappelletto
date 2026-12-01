@@ -23,7 +23,7 @@ export const caseStudies = [
     slug: "azienda-hvac", category: "featured", status: "online", featured: true,
     imageSrc: "/projects/diama/home.webp", link: "https://diamaservice.it",
     it: {
-      card: {tag: "Cliente · Online", place: "Sviluppo web · CMS · tracking", facts: ["Circa 30 pagine responsive", "CMS per blog e landing", "SEO tecnico e tracking"]},
+      card: {tag: "Cliente · Sito web", place: "Sviluppo web · CMS · tracking", facts: ["Circa 30 pagine responsive", "CMS per blog e landing", "SEO tecnico e tracking"]},
       tag: "Cliente · Sviluppo web", shortTitle: "DIAMA Service",
       title: "DIAMA Service: dal sistema progettuale al sito in produzione",
       client: "DIAMA Service", place: "Torino · con Stefania Bertone e Lara Bragagna",
@@ -42,7 +42,7 @@ export const caseStudies = [
       results: ["Circa 30 pagine responsive", "CMS realmente utilizzato", "Blog e landing replicabili", "SEO tecnico e redirect", "Tracking e consenso", "Deploy e migrazione Netlify"],
     },
     en: {
-      card: {tag: "Client · Online", place: "Web development · CMS · tracking", facts: ["About 30 responsive pages", "CMS for blog and landing pages", "Technical SEO and tracking"]},
+      card: {tag: "Client · Website", place: "Web development · CMS · tracking", facts: ["About 30 responsive pages", "CMS for blog and landing pages", "Technical SEO and tracking"]},
       tag: "Client · Web development", shortTitle: "DIAMA Service",
       title: "DIAMA Service: from design system to production website", client: "DIAMA Service",
       place: "Turin · with Stefania Bertone and Lara Bragagna", stack: "HTML · CSS · JavaScript · Decap CMS · Netlify · GA4/GTM",
@@ -65,7 +65,7 @@ export const caseStudies = [
     "featured": true,
     "imageSrc": "/projects/maybe-design/carezza-pair.webp",
     "it": {
-      card: {tag: "Prodotto · Beta privata", place: "UX/UI · AI · web app", facts: ["Re-design da fotografie", "Versioni e confronto", "Stime indicative dei costi"], status: "In fase di test", note: "Beta privata"},
+      card: {tag: "Prodotto · Web app AI", place: "UX/UI · AI · web app", facts: ["Re-design da fotografie", "Versioni e confronto", "Stime indicative dei costi"], status: "In fase di test", note: "Beta privata"},
       "tag": "Prodotto indipendente · Beta privata",
       "shortTitle": "Maybe Design",
       "title": "Maybe Design: dal re-design fotografico a un prodotto digitale",
@@ -111,7 +111,7 @@ export const caseStudies = [
       ]
     },
     "en": {
-      card: {tag: "Product · Private beta", place: "UX/UI · AI · web app", facts: ["Photo-based redesign", "Versions and comparison", "Indicative cost estimates"], status: "In testing", note: "Private beta"},
+      card: {tag: "Product · AI web app", place: "UX/UI · AI · web app", facts: ["Photo-based redesign", "Versions and comparison", "Indicative cost estimates"], status: "In testing", note: "Private beta"},
       "tag": "Independent product · Private beta",
       "shortTitle": "Maybe Design",
       "title": "Maybe Design: from photographic redesign to a digital product",
@@ -162,7 +162,7 @@ export const caseStudies = [
     slug: "infermiera-althea", category: "featured", status: "preview", featured: true,
     imageSrc: "/projects/althea/cover.webp",
     it: {
-      card: {tag: "Cliente · Anteprima", place: "Sito professionale · SEO locale", facts: ["12 pagine in Astro", "Form e WhatsApp", "Testi a norma sanitaria"]},
+      card: {tag: "Cliente · Sito web", place: "Sito professionale · SEO locale", facts: ["12 pagine in Astro", "Form e WhatsApp", "Testi a norma sanitaria"]},
       tag: "Cliente · Sito professionale", shortTitle: "Infermiera Althea",
       title: "Infermiera Althea: il sito di un’infermiera a domicilio, rifatto da zero",
       client: "Dott.ssa Althea Vignando · infermiera libera professionista", place: "Provincia di Pordenone",
@@ -179,7 +179,7 @@ export const caseStudies = [
       results: ["12 pagine statiche in Astro", "Form Netlify e WhatsApp", "Comuni serviti per la SEO locale", "Testi a norma per la pubblicità sanitaria", "Pensato per smartphone", "In anteprima, in attesa del dominio"],
     },
     en: {
-      card: {tag: "Client · Preview", place: "Professional website · local SEO", facts: ["12 pages in Astro", "Forms and WhatsApp", "Healthcare-compliant copy"]},
+      card: {tag: "Client · Website", place: "Professional website · local SEO", facts: ["12 pages in Astro", "Forms and WhatsApp", "Healthcare-compliant copy"]},
       tag: "Client · Professional website", shortTitle: "Infermiera Althea",
       title: "Infermiera Althea: a home-care nurse’s website, rebuilt from scratch",
       client: "Althea Vignando · freelance nurse", place: "Province of Pordenone",
@@ -229,7 +229,7 @@ export const caseStudies = [
     slug: "forma-allenamento", category: "featured", status: "progress", featured: true,
     imageSrc: "/projects/forma-app/card.webp",
     it: {
-      card: {tag: "Prodotto · In uso", place: "Web app · allenamento in palestra", facts: ["60 esercizi illustrati", "Circuiti guidati", "Calendario sessioni"]},
+      card: {tag: "Prodotto · Web app", place: "Web app · allenamento in palestra", facts: ["60 esercizi illustrati", "Circuiti guidati", "Calendario sessioni"]},
       tag: "Prodotto · Prototipo in uso", shortTitle: "FORMA Allenamento",
       title: "FORMA Allenamento: la scheda della palestra, sul telefono",
       client: "Prodotto personale", place: "Web app mobile · usata in palestra",
@@ -246,7 +246,7 @@ export const caseStudies = [
       results: ["60 esercizi illustrati", "Filtri per scheda, muscolo e attrezzo", "Circuiti consecutivi o alternativi", "Calendario e storico sessioni", "Si installa come app dal telefono", "Nessun account, dati in locale"],
     },
     en: {
-      card: {tag: "Product · In use", place: "Web app · gym training", facts: ["60 illustrated exercises", "Guided circuits", "Session calendar"]},
+      card: {tag: "Product · Web app", place: "Web app · gym training", facts: ["60 illustrated exercises", "Guided circuits", "Session calendar"]},
       tag: "Product · Prototype in use", shortTitle: "FORMA Training",
       title: "FORMA Training: the gym workout sheet, on your phone",
       client: "Personal product", place: "Mobile web app · used at the gym",

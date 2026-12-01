@@ -40,7 +40,7 @@ function ProjectPageInner({ cs, next }) {
           <div className="project-meta">
             {[
               { type: "role", label: t.role, value: project.role },
-              { type: "status", label: t.status, value: status.label },
+              { type: "status", label: t.status, value: (project.card && project.card.status) || status.label },
               { type: "stack", label: t.stack, value: project.stack },
             ].map((item) => (
               <div key={item.type}>

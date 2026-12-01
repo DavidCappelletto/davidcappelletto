@@ -999,10 +999,10 @@ export default function Home() {
 
           <div className="footer-right" style={{ justifySelf: "start", textAlign: "left" }}>
             <p style={{ margin: 0, color: "rgba(255,255,255,0.62)", fontSize: 12 }}>
-              Aviano (PN) · Lavoro anche da remoto
+              {lang === "en" ? "Aviano (PN), Italy · Also working remotely" : "Aviano (PN) · Lavoro anche da remoto"}
             </p>
             <p style={{ margin: "4px 0 0", color: "rgba(255,255,255,0.62)", fontSize: 12 }}>
-              UX · SEO Locale · Automazioni AI
+              {lang === "en" ? "UX · Local SEO · AI Automations" : "UX · SEO Locale · Automazioni AI"}
             </p>
             <a
               href="/privacy"

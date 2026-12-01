@@ -19,9 +19,11 @@ export const categoryLabels = {
 
 export const caseStudies = [
   {
+    cardImage: "/projects/diama/card.webp", cardProgress: 100,
     slug: "azienda-hvac", category: "featured", status: "online", featured: true,
     imageSrc: "/projects/diama/home.webp", link: "https://diamaservice.it",
     it: {
+      card: {tag: "Cliente · Online", place: "Sviluppo web · CMS · tracking", facts: ["Circa 30 pagine responsive", "CMS per blog e landing", "SEO tecnico e tracking"]},
       tag: "Cliente · Sviluppo web", shortTitle: "DIAMA Service",
       title: "DIAMA Service: dal sistema progettuale al sito in produzione",
       client: "DIAMA Service", place: "Torino · con Stefania Bertone e Lara Bragagna",
@@ -40,6 +42,7 @@ export const caseStudies = [
       results: ["Circa 30 pagine responsive", "CMS realmente utilizzato", "Blog e landing replicabili", "SEO tecnico e redirect", "Tracking e consenso", "Deploy e migrazione Netlify"],
     },
     en: {
+      card: {tag: "Client · Online", place: "Web development · CMS · tracking", facts: ["About 30 responsive pages", "CMS for blog and landing pages", "Technical SEO and tracking"]},
       tag: "Client · Web development", shortTitle: "DIAMA Service",
       title: "DIAMA Service: from design system to production website", client: "DIAMA Service",
       place: "Turin · with Stefania Bertone and Lara Bragagna", stack: "HTML · CSS · JavaScript · Decap CMS · Netlify · GA4/GTM",
@@ -55,12 +58,14 @@ export const caseStudies = [
     },
   },
   {
+    cardImage: "/projects/maybe-design/cover.webp", cardProgress: 64,
     "slug": "maybe-design",
     "category": "featured",
     "status": "progress",
     "featured": true,
     "imageSrc": "/projects/maybe-design/carezza-pair.webp",
     "it": {
+      card: {tag: "Prodotto · Beta privata", place: "UX/UI · AI · web app", facts: ["Re-design da fotografie", "Versioni e confronto", "Stime indicative dei costi"], status: "In fase di test", note: "Beta privata"},
       "tag": "Prodotto indipendente · Beta privata",
       "shortTitle": "Maybe Design",
       "title": "Maybe Design: dal re-design fotografico a un prodotto digitale",
@@ -106,6 +111,7 @@ export const caseStudies = [
       ]
     },
     "en": {
+      card: {tag: "Product · Private beta", place: "UX/UI · AI · web app", facts: ["Photo-based redesign", "Versions and comparison", "Indicative cost estimates"], status: "In testing", note: "Private beta"},
       "tag": "Independent product · Private beta",
       "shortTitle": "Maybe Design",
       "title": "Maybe Design: from photographic redesign to a digital product",
@@ -152,9 +158,11 @@ export const caseStudies = [
     }
   },
   {
+    cardProgress: 90,
     slug: "infermiera-althea", category: "featured", status: "preview", featured: true,
     imageSrc: "/projects/althea/cover.webp",
     it: {
+      card: {tag: "Cliente · Anteprima", place: "Sito professionale · SEO locale", facts: ["12 pagine in Astro", "Form e WhatsApp", "Testi a norma sanitaria"]},
       tag: "Cliente · Sito professionale", shortTitle: "Infermiera Althea",
       title: "Infermiera Althea: il sito di un’infermiera a domicilio, rifatto da zero",
       client: "Dott.ssa Althea Vignando · infermiera libera professionista", place: "Provincia di Pordenone",
@@ -171,6 +179,7 @@ export const caseStudies = [
       results: ["12 pagine statiche in Astro", "Form Netlify e WhatsApp", "Comuni serviti per la SEO locale", "Testi a norma per la pubblicità sanitaria", "Pensato per smartphone", "In anteprima, in attesa del dominio"],
     },
     en: {
+      card: {tag: "Client · Preview", place: "Professional website · local SEO", facts: ["12 pages in Astro", "Forms and WhatsApp", "Healthcare-compliant copy"]},
       tag: "Client · Professional website", shortTitle: "Infermiera Althea",
       title: "Infermiera Althea: a home-care nurse’s website, rebuilt from scratch",
       client: "Althea Vignando · freelance nurse", place: "Province of Pordenone",
@@ -188,34 +197,39 @@ export const caseStudies = [
     },
   },
   {
-    slug: "dentista-automazione", category: "featured", status: "progress", featured: true, imageSrc: "/projects/dentista/cover.svg",
+    slug: "tre-tasti", category: "featured", status: "progress", featured: true,
+    imageSrc: "/projects/tre-tasti/cover.webp", cardProgress: 75,
     it: {
-      tag: "Automazione · Work in progress", shortTitle: "Studio dentistico", title: "Promemoria WhatsApp per uno studio dentistico",
-      client: "Studio dentistico · caso anonimizzato", place: "In costruzione e validazione", stack: "Workflow automation · WhatsApp · regole e controlli",
-      role: "Analisi, progettazione del flusso e sviluppo", intro: "Un’automazione per rendere tracciabile il percorso fra appuntamento, promemoria e conferma.",
-      cardText: "Un flusso operativo in costruzione e validazione sul campo.", facts: ["Flusso anonimo", "Controlli", "WIP dichiarato"],
+      card: { tag: "Prodotto · Automazione", place: "Promemoria WhatsApp · risposta a un tocco", facts: ["Promemoria automatici", "Confermo, rinvio o disdetta", "Parte dal gestionale esistente"], status: "In collaudo", note: "Demo" },
+      tag: "Prodotto · Automazione WhatsApp", shortTitle: "Tre Tasti", title: "Tre Tasti: promemoria WhatsApp con risposta a un tocco",
+      client: "Prodotto · nato da un caso reale, reso anonimo", place: "Sanità privata · benessere · bellezza", stack: "n8n · WhatsApp Business · integrazione col gestionale",
+      role: "Analisi, progettazione del flusso e sviluppo", intro: "Un promemoria su WhatsApp con tre pulsanti: confermo, devo rinviare, richiedo disdetta. Il cliente risponde con un tocco e la segreteria vede l’esito senza fare telefonate.",
+      cardText: "Promemoria WhatsApp con tre risposte a un tocco, per chi lavora su appuntamento.", facts: ["Tre risposte", "Controllo umano", "Caso anonimo"],
       sections: [
-        { h: "Partire dai dati che esistono davvero", body: "Il lavoro parte dal modo in cui lo studio registra gli appuntamenti e dalle informazioni necessarie. Il caso pubblico non mostra nomi, numeri o dati sanitari.", image: "/projects/dentista/input.svg", mediaLabel: "Appuntamento · input" },
-        { h: "Tradurre il lavoro in regole", body: "Tempi, eccezioni, consensi e casi incompleti diventano un flusso leggibile. L’automazione deve sapere anche quando fermarsi e chiedere controllo umano.", image: "/projects/dentista/flow.svg", mediaLabel: "Regole · verifica" },
-        { h: "Validare prima di chiamarlo risultato", body: "Il progetto è ancora in costruzione. Tempi risparmiati e riduzione delle assenze verranno aggiunti soltanto dopo una verifica sul campo.", image: "/projects/dentista/validation.svg", mediaLabel: "WIP · validazione" },
-      ], results: ["Processo mappato", "Dati pubblici anonimi", "Regole ed eccezioni esplicite", "Controllo umano previsto", "WIP dichiarato", "Risultati da misurare"],
+        { h: "Nato da un caso reale", body: "Il punto di partenza è l’analisi di uno studio dentistico: come vengono registrati gli appuntamenti, chi li ricorda e cosa succede quando un paziente non risponde. Nel caso pubblico nomi, indirizzi e dati sanitari sono sostituiti.", image: "/projects/tre-tasti/whatsapp.webp", mediaLabel: "Messaggio reale · dati anonimizzati" },
+        { h: "Prima le regole, poi il messaggio", body: "Tempi, consenso e completezza dei dati vengono verificati prima di ogni invio. Se manca qualcosa, il promemoria non parte e passa al controllo umano.", image: "/projects/tre-tasti/flow.svg", mediaLabel: "Regole · verifica" },
+        { h: "Tre risposte, nessuna telefonata", body: "Confermo chiude il giro. Devo rinviare e Richiedo disdetta arrivano alla segreteria come attività da gestire. Testi e tempi si adattano a ogni attività che lavora su appuntamento; i risultati su assenze e tempo risparmiato verranno pubblicati solo dopo una verifica sul campo.", image: "/projects/tre-tasti/validation.svg", mediaLabel: "Validazione · esiti" },
+      ], results: ["Processo mappato su un caso reale", "Tre risposte a un tocco", "Regole ed eccezioni esplicite", "Controllo umano previsto", "Adattabile per settore", "Risultati da misurare"],
     },
     en: {
-      tag: "Automation · Work in progress", shortTitle: "Dental practice", title: "WhatsApp reminders for a dental practice",
-      client: "Dental practice · anonymised case", place: "In development and validation", stack: "Workflow automation · WhatsApp · rules and checks",
-      role: "Analysis, workflow design and development", intro: "An automation making the path from appointment to reminder and confirmation traceable.",
-      cardText: "An operational flow under construction and field validation.", facts: ["Anonymous flow", "Checks", "WIP declared"],
+      card: { tag: "Product · Automation", place: "WhatsApp reminders · one-tap replies", facts: ["Automatic reminders", "Confirm, reschedule or cancel", "Built on the existing software"], status: "In testing", note: "Demo" },
+      tag: "Product · WhatsApp automation", shortTitle: "Tre Tasti", title: "Tre Tasti: WhatsApp reminders with one-tap replies",
+      client: "Product · born from a real, anonymised case", place: "Private healthcare · wellness · beauty", stack: "n8n · WhatsApp Business · practice software integration",
+      role: "Analysis, workflow design and development", intro: "A WhatsApp reminder with three buttons: confirm, reschedule, cancel. The client replies with one tap and the front desk sees the outcome without making calls.",
+      cardText: "WhatsApp reminders with three one-tap replies, for businesses that work by appointment.", facts: ["Three replies", "Human review", "Anonymous case"],
       sections: [
-        { h: "Start from real data", body: "The work begins with how appointments are recorded and the minimum required data. The public case never shows names, numbers or health information.", image: "/projects/dentista/input.svg", mediaLabel: "Appointment · input" },
-        { h: "Turn work into rules", body: "Timing, exceptions, consent and incomplete cases become a readable flow. Automation must know when to request human review.", image: "/projects/dentista/flow.svg", mediaLabel: "Rules · checks" },
-        { h: "Validate before claiming results", body: "The project is still being built. Saved time and reduced no-shows will be added only after field verification.", image: "/projects/dentista/validation.svg", mediaLabel: "WIP · validation" },
-      ], results: ["Process mapped", "Public data anonymised", "Rules and exceptions explicit", "Human review included", "WIP declared", "Results to measure"],
+        { h: "Born from a real case", body: "It started from the analysis of a dental practice: how appointments are recorded, who sends reminders and what happens when a patient does not reply. In the public case, names, addresses and health data are replaced.", image: "/projects/tre-tasti/whatsapp.webp", mediaLabel: "Real message · anonymised data" },
+        { h: "Rules first, then the message", body: "Timing, consent and data completeness are checked before every send. If something is missing, the reminder does not go out and moves to human review.", image: "/projects/tre-tasti/flow.svg", mediaLabel: "Rules · checks" },
+        { h: "Three replies, no phone calls", body: "Confirm closes the loop. Reschedule and Cancel reach the front desk as tasks to handle. Copy and timing adapt to any appointment-based business; results on no-shows and saved time will be published only after field verification.", image: "/projects/tre-tasti/validation.svg", mediaLabel: "Validation · outcomes" },
+      ], results: ["Process mapped on a real case", "Three one-tap replies", "Explicit rules and exceptions", "Human review included", "Adaptable by sector", "Results to measure"],
     },
   },
   {
+    cardProgress: 70,
     slug: "forma-allenamento", category: "featured", status: "progress", featured: true,
     imageSrc: "/projects/forma-app/card.webp",
     it: {
+      card: {tag: "Prodotto · In uso", place: "Web app · allenamento in palestra", facts: ["60 esercizi illustrati", "Circuiti guidati", "Calendario sessioni"]},
       tag: "Prodotto · Prototipo in uso", shortTitle: "FORMA Allenamento",
       title: "FORMA Allenamento: la scheda della palestra, sul telefono",
       client: "Prodotto personale", place: "Web app mobile · usata in palestra",
@@ -232,6 +246,7 @@ export const caseStudies = [
       results: ["60 esercizi illustrati", "Filtri per scheda, muscolo e attrezzo", "Circuiti consecutivi o alternativi", "Calendario e storico sessioni", "Si installa come app dal telefono", "Nessun account, dati in locale"],
     },
     en: {
+      card: {tag: "Product · In use", place: "Web app · gym training", facts: ["60 illustrated exercises", "Guided circuits", "Session calendar"]},
       tag: "Product · Prototype in use", shortTitle: "FORMA Training",
       title: "FORMA Training: the gym workout sheet, on your phone",
       client: "Personal product", place: "Mobile web app · used at the gym",

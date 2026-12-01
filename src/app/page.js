@@ -3,6 +3,12 @@
 import { useEffect, useState } from "react";
 import { trackEvent } from "./analytics";
 import CinematicHero from "./CinematicHero";
+import ProjectCard from "./progetti/_project-card";
+import { getCaseStudy } from "./progetti/_data";
+
+// Progetti mostrati in home, nell'ordine. I dati stanno in progetti/_data.js.
+const HOME_PROJECTS = ["azienda-hvac", "maybe-design", "tre-tasti"];
+const homeProjects = HOME_PROJECTS.map(getCaseStudy).filter(Boolean);
 import "./cinematic-hero.css";
 
 const WEB3FORMS_ACCESS_KEY = "a13ea1d8-0f49-4205-82d6-c1edfb444186";
@@ -58,79 +64,9 @@ const copy = {
       ["03", "Lo costruiamo insieme", "Implemento io o ti affianco passo passo, mantenendo il progetto coerente con gli obiettivi."],
     ],
     casesTag: "Progetti",
-    casesTitle: "Cinque progetti. Problemi diversi, stesso metodo.",
+    casesTitle: "Tre progetti. Problemi diversi, stesso metodo.",
     casesReadMore: "Leggi il progetto →",
     casesAllBtn: "Tutti i progetti →",
-    caseCards: [
-      {
-        slug: "azienda-hvac",
-        tag: "Cliente · Online",
-        title: "DIAMA Service",
-        place: "Sviluppo web · CMS · tracking",
-        imageSrc: "/projects/diama/card.webp",
-        status: "Online", statusNote: "Live", statusColor: "#28A978", statusProgress: "100%",
-        results: [
-          "Circa 30 pagine responsive",
-          "CMS per blog e landing",
-          "SEO tecnico e tracking",
-        ],
-      },
-      {
-        "slug": "maybe-design",
-        "tag": "Prodotto · Beta privata",
-        "title": "Maybe Design",
-        "place": "UX/UI · AI · web app",
-        "imageSrc": "/projects/maybe-design/cover.webp",
-        "status": "In fase di test",
-        "statusNote": "Beta privata",
-        "statusColor": "#EFB652",
-        "statusProgress": "64%",
-        "results": [
-          "Re-design da fotografie",
-          "Versioni e confronto",
-          "Stime indicative dei costi"
-        ]
-      },
-      {
-        slug: "infermiera-althea",
-        tag: "Cliente · Anteprima",
-        title: "Infermiera Althea",
-        place: "Sito professionale · SEO locale",
-        imageSrc: "/projects/althea/cover.webp",
-        status: "In anteprima", statusNote: "Pronto", statusColor: "#2BA89A", statusProgress: "90%",
-        results: [
-          "12 pagine in Astro",
-          "Form e WhatsApp",
-          "Testi a norma sanitaria",
-        ],
-      },
-      {
-        slug: "dentista-automazione",
-        tag: "Cliente · In costruzione",
-        title: "Studio dentistico",
-        place: "Automazione · promemoria WhatsApp",
-        imageSrc: "/projects/dentista/cover.svg",
-        status: "In costruzione", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "30%",
-        results: [
-          "Promemoria automatici",
-          "Conferma, annulla, rinvia",
-          "Parte dal gestionale esistente",
-        ],
-      },
-      {
-        slug: "forma-allenamento",
-        tag: "Prodotto · In uso",
-        title: "FORMA Allenamento",
-        place: "Web app · allenamento in palestra",
-        imageSrc: "/projects/forma-app/card.webp",
-        status: "In costruzione", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "70%",
-        results: [
-          "60 esercizi illustrati",
-          "Circuiti guidati",
-          "Calendario sessioni",
-        ],
-      },
-    ],
     aboutTag: "Chi sono",
     aboutTitle: "David Cappelletto",
     aboutSubtitle: "Consulente Digitale Freelance · Friuli-Venezia Giulia",
@@ -259,79 +195,9 @@ const copy = {
       ["03", "We build it together", "I implement directly or support you step by step, keeping the project aligned with your goals."],
     ],
     casesTag: "Projects",
-    casesTitle: "Five projects. Different problems, same method.",
+    casesTitle: "Three projects. Different problems, same method.",
     casesReadMore: "Read the case study →",
     casesAllBtn: "All case studies →",
-    caseCards: [
-      {
-        slug: "azienda-hvac",
-        tag: "Client · Online",
-        title: "DIAMA Service",
-        place: "Web development · CMS · tracking",
-        imageSrc: "/projects/diama/card.webp",
-        status: "Online", statusNote: "Live", statusColor: "#28A978", statusProgress: "100%",
-        results: [
-          "About 30 responsive pages",
-          "CMS for blog and landing pages",
-          "Technical SEO and tracking",
-        ],
-      },
-      {
-        "slug": "maybe-design",
-        "tag": "Product · Private beta",
-        "title": "Maybe Design",
-        "place": "UX/UI · AI · web app",
-        "imageSrc": "/projects/maybe-design/cover.webp",
-        "status": "In testing",
-        "statusNote": "Private beta",
-        "statusColor": "#EFB652",
-        "statusProgress": "64%",
-        "results": [
-          "Photo-based redesign",
-          "Versions and comparison",
-          "Indicative cost estimates"
-        ]
-      },
-      {
-        slug: "infermiera-althea",
-        tag: "Client · Preview",
-        title: "Infermiera Althea",
-        place: "Professional website · local SEO",
-        imageSrc: "/projects/althea/cover.webp",
-        status: "In preview", statusNote: "Ready", statusColor: "#2BA89A", statusProgress: "90%",
-        results: [
-          "12 pages in Astro",
-          "Forms and WhatsApp",
-          "Healthcare-compliant copy",
-        ],
-      },
-      {
-        slug: "dentista-automazione",
-        tag: "Client · In progress",
-        title: "Dental practice",
-        place: "Automation · WhatsApp reminders",
-        imageSrc: "/projects/dentista/cover.svg",
-        status: "In progress", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "30%",
-        results: [
-          "Automatic reminders",
-          "Confirm, cancel, reschedule",
-          "Built on the existing software",
-        ],
-      },
-      {
-        slug: "forma-allenamento",
-        tag: "Product · In use",
-        title: "FORMA Training",
-        place: "Web app · gym training",
-        imageSrc: "/projects/forma-app/card.webp",
-        status: "In progress", statusNote: "WIP", statusColor: "#EFB652", statusProgress: "70%",
-        results: [
-          "60 illustrated exercises",
-          "Guided circuits",
-          "Session calendar",
-        ],
-      },
-    ],
     aboutTag: "About",
     aboutTitle: "David Cappelletto",
     aboutSubtitle: "Freelance Digital Consultant · Friuli-Venezia Giulia",
@@ -680,6 +546,7 @@ export default function Home() {
       <CinematicHero
         t={t}
         lang={lang}
+        work={homeProjects.map((project) => ({ slug: project.slug, title: (project[lang] || project.it).shortTitle }))}
         onWhatsAppClick={() => {
           trackEvent("click_whatsapp");
           trackEvent("click_audit_gratuito");
@@ -736,109 +603,8 @@ export default function Home() {
           <span style={{ display: "inline-block", background: "#fff", color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.casesTag}</span>
           <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.15 }}>{t.casesTitle}</h2>
           <div className="cases-grid" style={{ marginTop: 40, display: "grid", gap: 20, gridTemplateColumns: "1fr" }}>
-            {t.caseCards.map((card, cardIdx) => (
-              <article
-                key={card.slug}
-                className="case-card"
-                style={{
-                  position: "relative",
-                  borderRadius: 12,
-                  border: `1px solid ${colors.line}`,
-                  background: "#fff",
-                  overflow: "hidden",
-                  height: "100%",
-                  display: "flex",
-                  flexDirection: "column",
-                }}
-              >
-                <a
-                  href={`/progetti/${card.slug}`}
-                  aria-label={card.title}
-                  style={{ position: "absolute", inset: 0, zIndex: 1 }}
-                />
-
-                <div
-                  className="case-card-image"
-                  style={{
-                    position: "relative",
-                    minHeight: 180,
-                    background: `linear-gradient(135deg, ${colors.navy}, ${colors.teal})`,
-                    flexShrink: 0,
-                  }}
-                >
-                  <img
-                    src={card.imageSrc}
-                    alt={card.title}
-                    width={1200}
-                    height={800}
-                    loading="lazy"
-                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none";
-                      const ph = e.currentTarget.nextSibling;
-                      if (ph) ph.style.display = "flex";
-                    }}
-                  />
-                  <div
-                    style={{
-                      display: "none",
-                      position: "absolute",
-                      inset: 0,
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexDirection: "column",
-                      gap: 6,
-                      color: "rgba(255,255,255,.85)",
-                      textAlign: "center",
-                      padding: 16,
-                    }}
-                  >
-                    <span style={{ fontSize: 32, fontWeight: 800, opacity: 0.5 }}>{String(cardIdx + 1).padStart(2, "0")}</span>
-                    <span style={{ fontSize: 12, textTransform: "uppercase", letterSpacing: ".06em" }}>{card.place}</span>
-                  </div>
-                </div>
-
-                <div className="case-card-body" style={{ padding: 24, display: "flex", flexDirection: "column", flex: 1 }}>
-                  <div className="home-project-status" style={{ "--home-status": card.statusColor, "--home-progress": card.statusProgress }}>
-                    <div><span>{card.status}</span><span>{card.statusNote}</span></div>
-                    <i />
-                  </div>
-                  <p className="case-card-tag" style={{ margin: 0, color: colors.inkMuted, fontSize: 12, letterSpacing: ".04em", textTransform: "uppercase", fontWeight: 700 }}>
-                    {card.tag}
-                  </p>
-                  <h3 className="case-card-title" style={{ margin: "10px 0 0", fontSize: 24, lineHeight: 1.25 }}>{card.title}</h3>
-                  <p className="case-card-place" style={{ margin: "6px 0 0", color: colors.inkMuted }}>{card.place}</p>
-                  <ul className="case-card-facts" style={{ margin: "16px 0 0", paddingLeft: 0, listStyle: "none", display: "grid", gap: 8 }}>
-                    {card.results.slice(0, 3).map((result) => (
-                      <li key={result} style={{ fontSize: 14 }}><span style={{ color: colors.tealText, marginRight: 8 }}>✓</span>{result}</li>
-                    ))}
-                  </ul>
-
-                  <div className="case-card-actions" style={{ marginTop: 18, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 14 }}>
-                    <span style={{ color: colors.tealText, fontWeight: 700 }}>{t.casesReadMore}</span>
-                    {card.appLink && (
-                      <a
-                        href={card.appLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          position: "relative",
-                          zIndex: 2,
-                          background: colors.navy,
-                          color: "#fff",
-                          borderRadius: 999,
-                          textDecoration: "none",
-                          padding: "8px 16px",
-                          fontSize: 13,
-                          fontWeight: 700,
-                        }}
-                      >
-                        {card.appLinkLabel}
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
+            {homeProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} lang={lang} readMore={t.casesReadMore} />
             ))}
           </div>
           <div style={{ marginTop: 32, textAlign: "center" }}>
@@ -1286,51 +1052,6 @@ export default function Home() {
           transform: translateY(-3px);
           box-shadow: 0 10px 20px rgba(17, 30, 48, 0.18);
         }
-        .case-card-image {
-          aspect-ratio: 16 / 10;
-          min-height: 0 !important;
-        }
-        .case-card {
-          transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .case-card:hover,
-        .case-card:focus-within {
-          transform: translateY(-4px);
-          box-shadow: 0 12px 28px rgba(17, 30, 48, 0.12);
-        }
-        .case-card a[aria-label]:focus-visible {
-          outline: 2px solid ${colors.teal};
-          outline-offset: 2px;
-        }
-        .home-project-status {
-          margin-bottom: 16px;
-          color: var(--home-status);
-        }
-        .home-project-status > div {
-          display: flex;
-          justify-content: space-between;
-          margin-bottom: 6px;
-          font-size: 9px;
-          font-weight: 800;
-          letter-spacing: .09em;
-          text-transform: uppercase;
-        }
-        .home-project-status i {
-          display: block;
-          height: 4px;
-          overflow: hidden;
-          border-radius: 999px;
-          background: #e5e9ea;
-        }
-        .home-project-status i::after {
-          content: "";
-          display: block;
-          width: var(--home-progress);
-          height: 100%;
-          border-radius: inherit;
-          background: var(--home-status);
-        }
-
         @media (max-width: 767px) {
           #casi-reali {
             padding: 34px 0 !important;
@@ -1340,68 +1061,8 @@ export default function Home() {
             font-size: 25px !important;
           }
           .cases-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            gap: 9px !important;
+            gap: 12px !important;
             margin-top: 16px !important;
-          }
-          .case-card {
-            border-radius: 9px !important;
-          }
-          .case-card-image {
-            aspect-ratio: 2 / 1 !important;
-          }
-          .case-card-body {
-            padding: 9px 10px 10px !important;
-          }
-          .home-project-status {
-            margin-bottom: 7px;
-          }
-          .home-project-status > div {
-            margin-bottom: 3px;
-            font-size: 6.5px;
-          }
-          .home-project-status i {
-            height: 3px;
-          }
-          .case-card-tag,
-          .case-card-place {
-            display: none;
-          }
-          .case-card-title {
-            margin-top: 3px !important;
-            font-size: 17px !important;
-          }
-          .case-card-facts {
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-            gap: 3px !important;
-            margin-top: 7px !important;
-          }
-          .case-card-facts li {
-            min-height: 43px;
-            padding: 4px 2px 3px;
-            border: 1px solid ${colors.line};
-            border-radius: 7px;
-            font-size: 6.5px !important;
-            line-height: 1.2;
-            overflow-wrap: anywhere;
-          }
-          .case-card-facts li span {
-            display: grid;
-            place-items: center;
-            width: 14px;
-            height: 14px;
-            margin: 0 0 3px !important;
-            border-radius: 50%;
-            background: rgba(43,168,154,.12);
-            font-size: 8px;
-          }
-          .case-card-actions {
-            margin-top: 6px !important;
-            gap: 5px !important;
-            font-size: 8px;
-          }
-          .case-card-actions a {
-            display: none;
           }
         }
 
@@ -1459,8 +1120,8 @@ export default function Home() {
             display: block;
           }
           .cases-grid {
-            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-            max-width: 1000px !important;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            max-width: 1200px !important;
             margin-left: auto !important;
             margin-right: auto !important;
           }

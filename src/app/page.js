@@ -616,12 +616,12 @@ export default function Home() {
         }}
       />
 
-      <section className="problem-section" style={{ background: colors.navyDeep, color: "#fff", padding: "96px 0" }}>
+      <section className="problem-section" style={{ color: colors.ink, padding: "96px 0" }}>
         <div className="problem-grid" style={{ width: "min(1200px, 89vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr", gap: 36 }}>
           <div>
-            <span style={{ display: "inline-block", background: "rgba(43,168,154,.2)", color: colors.tealLight, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.problemTag}</span>
+            <span style={{ display: "inline-block", background: "#fff", color: colors.tealText, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase", boxShadow: "0 2px 8px rgba(20,37,60,.06)" }}>{t.problemTag}</span>
             <h2 className="section-title" style={{ margin: "20px 0 0", fontSize: 34, lineHeight: 1.1 }}>{t.problemTitle}</h2>
-            <p style={{ marginTop: 24, lineHeight: 1.65, color: "rgba(255,255,255,.9)" }}>
+            <p style={{ marginTop: 24, lineHeight: 1.65, color: colors.inkMuted }}>
               {t.problemText}
             </p>
           </div>
@@ -630,7 +630,7 @@ export default function Home() {
             {t.accordion.map((item, idx) => {
               const isOpen = openAccordion === idx;
               return (
-                <div key={item.q} style={{ overflow: "hidden", borderRadius: 12, border: "1px solid rgba(255,255,255,.15)", background: "rgba(255,255,255,.05)" }}>
+                <div key={item.q} className={`problem-item${isOpen ? " is-open" : ""}`}>
                   <button
                     style={{
                       width: "100%",
@@ -642,16 +642,16 @@ export default function Home() {
                       justifyContent: "space-between",
                       alignItems: "center",
                       padding: "16px 20px",
-                      color: "#fff",
+                      color: colors.ink,
                       cursor: "pointer",
                     }}
                     onClick={() => setOpenAccordion(isOpen ? -1 : idx)}
                   >
                     <span style={{ fontWeight: 700 }}>{item.q}</span>
-                    <span style={{ fontSize: 28, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s ease" }}>+</span>
+                    <span style={{ fontSize: 28, color: colors.tealText, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s ease" }}>+</span>
                   </button>
                   <div style={{ display: isOpen ? "block" : "none" }}>
-                    <p style={{ margin: 0, padding: "0 20px 20px", fontSize: 14, lineHeight: 1.6, color: "rgba(255,255,255,.88)" }}>{item.a}</p>
+                    <p style={{ margin: 0, padding: "0 20px 20px 24px", fontSize: 14, lineHeight: 1.6, color: colors.inkMuted }}>{item.a}</p>
                   </div>
                 </div>
               );
@@ -791,7 +791,7 @@ export default function Home() {
                       <img src={item.iconSrc} width="40" height="40" alt={item.title} style={{ filter: isOpen ? "invert(1)" : "none", transition: "filter .2s ease" }} />
                       <span style={{ fontWeight: 700 }}>{item.title}</span>
                     </span>
-                    <span style={{ fontSize: 28, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s ease" }}>+</span>
+                    <span style={{ fontSize: 28, color: colors.tealText, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s ease" }}>+</span>
                   </button>
                   <div style={{ display: isOpen ? "block" : "none" }}>
                     <p style={{ margin: 0, padding: "0 20px 20px", fontSize: 14, lineHeight: 1.6, color: isOpen ? "rgba(255,255,255,.85)" : colors.inkMuted }}>
@@ -1066,8 +1066,7 @@ export default function Home() {
             padding: 48px 0 !important;
           }
           .problem-section {
-            padding: 40px 0 56px !important;
-            border-top: 1px solid rgba(255,255,255,.08);
+            padding: 40px 0 48px !important;
           }
           #casi-reali .section-title {
             margin-top: 10px !important;

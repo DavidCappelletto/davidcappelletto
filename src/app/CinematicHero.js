@@ -47,7 +47,6 @@ export default function CinematicHero({ t, work = [], onWhatsAppClick }) {
         <figure className="hp-maybe">
           <div className="hp-bar"><i /><i /><i /></div>
           <img src="/projects/maybe-design/carezza-phone.webp" alt="" width="256" height="311" decoding="async" />
-          <figcaption>Maybe Design</figcaption>
         </figure>
         <figure className="hp-shot hp-shot-diama">
           <div className="hp-bar"><i /><i /><i /></div>

@@ -7,7 +7,7 @@ import ProjectCard from "./progetti/_project-card";
 import { getCaseStudy } from "./progetti/_data";
 
 // Progetti mostrati in home, nell'ordine. I dati stanno in progetti/_data.js.
-const HOME_PROJECTS = ["azienda-hvac", "maybe-design", "tre-tasti"];
+const HOME_PROJECTS = ["azienda-hvac", "maybe-design", "tre-tasti", "forma-allenamento"];
 const homeProjects = HOME_PROJECTS.map(getCaseStudy).filter(Boolean);
 
 import "./cinematic-hero.css";
@@ -72,7 +72,7 @@ const copy = {
     ],
     workCta: "Parliamo del tuo progetto →",
     casesTag: "Progetti",
-    casesTitle: "Tre progetti. Problemi diversi, stesso metodo.",
+    casesTitle: "Quattro progetti. Problemi diversi, stesso metodo.",
     casesReadMore: "Leggi il progetto →",
     casesAllBtn: "Tutti i progetti →",
     aboutTag: "Chi sono",
@@ -210,7 +210,7 @@ const copy = {
     ],
     workCta: "Let's talk about your project →",
     casesTag: "Projects",
-    casesTitle: "Three projects. Different problems, same method.",
+    casesTitle: "Four projects. Different problems, same method.",
     casesReadMore: "Read the case study →",
     casesAllBtn: "All case studies →",
     aboutTag: "About",
@@ -560,7 +560,7 @@ export default function Home() {
       <CinematicHero
         t={t}
         lang={lang}
-        work={homeProjects.map((project) => ({ slug: project.slug, title: (project[lang] || project.it).shortTitle }))}
+        work={homeProjects.slice(0, 3).map((project) => ({ slug: project.slug, title: (project[lang] || project.it).shortTitle }))}
         onWhatsAppClick={() => {
           trackEvent("click_whatsapp");
           trackEvent("click_audit_gratuito");
@@ -1094,7 +1094,7 @@ export default function Home() {
             display: block;
           }
           .cases-grid {
-            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
             max-width: 1200px !important;
             margin-left: auto !important;
             margin-right: auto !important;
@@ -1124,6 +1124,11 @@ export default function Home() {
           .footer-right {
             justify-self: end !important;
             text-align: right !important;
+          }
+        }
+        @media (min-width: 1100px) {
+          .cases-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
           }
         }
         @media (min-width: 1024px) {

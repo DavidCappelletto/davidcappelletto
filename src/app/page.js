@@ -554,7 +554,7 @@ export default function Home() {
         }}
       />
 
-      <section style={{ background: colors.navyDeep, color: "#fff", padding: "96px 0" }}>
+      <section className="problem-section" style={{ background: colors.navyDeep, color: "#fff", padding: "96px 0" }}>
         <div className="problem-grid" style={{ width: "min(1200px, 89vw)", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr", gap: 36 }}>
           <div>
             <span style={{ display: "inline-block", background: "rgba(43,168,154,.2)", color: colors.tealLight, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.problemTag}</span>
@@ -1055,6 +1055,10 @@ export default function Home() {
         @media (max-width: 767px) {
           #casi-reali {
             padding: 34px 0 !important;
+          }
+          .problem-section {
+            padding: 40px 0 56px !important;
+            border-top: 1px solid rgba(255,255,255,.08);
           }
           #casi-reali .section-title {
             margin-top: 10px !important;

@@ -7,8 +7,8 @@ import ProjectCard from "./_project-card";
 const ui = {
   it: {
     tag: "Portfolio",
-    title: "Progetti diversi, stati leggibili.",
-    intro: "Clienti, prodotti, soluzioni replicabili e prototipi sono presentati per ciò che sono davvero.",
+    title: "Ogni progetto, con il suo stato reale.",
+    intro: "Lavori per clienti, prodotti miei, soluzioni riutilizzabili e prototipi: per ognuno trovi a che punto è.",
     readMore: "Leggi il progetto →",
     counts: (n) => `${n} ${n === 1 ? "progetto" : "progetti"}`,
   },

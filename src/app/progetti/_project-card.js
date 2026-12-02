@@ -4,9 +4,9 @@ import Link from "next/link";
 import { getStatus, localizeCaseStudy } from "./_data";
 
 const statusNotes = {
-  online: { it: "Live", en: "Live" },
+  online: { it: "Attivo", en: "Live" },
   done: { it: "Caso pronto", en: "Case ready" },
-  progress: { it: "WIP", en: "WIP" },
+  progress: { it: "In corso", en: "WIP" },
   preview: { it: "Pronto", en: "Ready" },
   idea: { it: "Prototipo", en: "Prototype" },
 };

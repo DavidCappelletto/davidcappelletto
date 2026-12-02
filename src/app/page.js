@@ -22,7 +22,7 @@ const copy = {
     heroTitleA: "Il tuo sito non ti porta contatti?",
     heroTitleB: "Trovo il perché, poi lo sistemo",
     heroSubtitle:
-      "Siti, SEO locale e automazioni AI per professionisti e piccole imprese. Prima la diagnosi, poi solo gli interventi che servono davvero.",
+      "Siti, SEO locale e automazioni con l'AI per professionisti e piccole imprese. Prima capisco cosa non va, poi faccio solo gli interventi che servono.",
     heroBtn1: "Scrivimi su WhatsApp",
     heroBtn2: "Come lavoro →",
     heroNote: "Primo confronto gratuito: 20 minuti, senza impegno.",
@@ -33,26 +33,26 @@ const copy = {
     stat1Value: "20 min",
     stat1: "Mini Audit gratuito, senza impegno.",
     stat2: "Parli sempre con me, mai con un account manager.",
-    problemTag: "Il Problema",
+    problemTag: "Il problema",
     problemTitle: "Hai risposto a queste domande prima di investire nel tuo digitale?",
     problemText:
-      "Spesso i clienti giusti non arrivano nonostante sito, annunci o social siano già attivi. Il punto è che non è quanto hai investito, ma dove e come hai costruito la tua presenza. Io parto da lì: contesto, obiettivi, risorse e chi devi raggiungere.",
+      "Capita spesso: il sito c'è, gli annunci girano, i social sono attivi, eppure i clienti giusti non arrivano. Di solito dipende da come è costruita la tua presenza online. Io parto da lì: chi vuoi raggiungere, con quali obiettivi e con quali risorse.",
     accordion: [
       {
-        q: "Chi stai cercando di raggiungere davvero? E dove si trova online?",
-        a: "Se non definisci con precisione persone, bisogno e canale, finisci per parlare a tutti e convincere nessuno. Prima chiarisco chi vuoi raggiungere, poi allineo contenuti, tono e presenza nei punti digitali dove quelle persone cercano davvero.",
+        q: "Chi vuoi raggiungere, esattamente? E dove lo trovi online?",
+        a: "Se non è chiaro a chi ti rivolgi, cosa gli serve e dove cerca, finisci per parlare a tutti senza convincere nessuno. Prima definiamo il tuo cliente tipo, poi adatto contenuti, tono e canali ai posti dove quella persona cerca.",
       },
       {
         q: "Cosa convince una persona a scegliere te invece di un altro?",
-        a: "Le persone non scelgono il sito più bello, scelgono il professionista che capiscono e di cui si fidano. Lavoro su proposta di valore, prove concrete e percorso decisionale: cosa deve leggere, in che ordine, e con quale chiarezza.",
+        a: "Si sceglie chi si capisce e di cui ci si fida. Per questo lavoro su cosa ti distingue, su quali prove puoi mostrare e sull'ordine in cui il cliente le trova.",
       },
       {
         q: "Il tuo sito risponde alle domande giuste, nel momento giusto?",
-        a: "Un sito efficace accompagna la persona dal dubbio alla richiesta di contatto. Organizzo architettura, pagine e call to action in modo che ogni fase abbia una risposta utile, senza attrito e senza passaggi inutili.",
+        a: "Chi arriva sul tuo sito ha delle domande: quanto costa, come funziona, perché proprio tu. Organizzo pagine e pulsanti in modo che trovi le risposte nell'ordine giusto e arrivi al contatto senza fatica.",
       },
       {
-        q: "Sai davvero cosa funziona nel tuo digitale, o vai a intuito?",
-        a: "Senza dati chiari su cosa genera contatti reali, ogni decisione è una scommessa. Imposto un tracciamento essenziale, senza dashboard inutili, per capire cosa portare avanti e cosa tagliare.",
+        q: "Sai cosa funziona nel tuo digitale, o vai a intuito?",
+        a: "Se non sai da dove arrivano i contatti, ogni decisione è un tentativo. Imposto un tracciamento semplice, con i soli dati che servono, per capire cosa tenere e cosa tagliare.",
       },
     ],
     workTag: "Come lavoro",
@@ -72,58 +72,58 @@ const copy = {
     ],
     workCta: "Parliamo del tuo progetto →",
     casesTag: "Progetti",
-    casesTitle: "Quattro progetti. Problemi diversi, stesso metodo.",
+    casesTitle: "Quattro progetti diversi, un solo metodo.",
     casesReadMore: "Leggi il progetto →",
     casesAllBtn: "Tutti i progetti →",
     aboutTag: "Chi sono",
     aboutTitle: "David Cappelletto",
     aboutSubtitle: "Consulente digitale · Aviano (PN)",
     aboutText:
-      "Prima di toccare qualsiasi strumento faccio domande, tante. Mi interessa capire come lavori davvero, non come dovresti lavorare in teoria. Solo dopo propongo cosa fare, e a volte la risposta è \"per ora niente\".\n\nLavoro con pochi clienti alla volta e parli sempre con me.",
+      "Prima di toccare qualsiasi strumento faccio domande, tante. Voglio capire come lavori ogni giorno, con le persone e gli strumenti che hai. Solo dopo propongo cosa fare, e a volte la risposta è \"per ora niente\".\n\nLavoro con pochi clienti alla volta e parli sempre con me.",
     aboutPoints: [
       { title: "Prima il problema", text: "poi lo strumento" },
       { title: "Domande precise", text: "risposte utili" },
       { title: "Attenzione al dettaglio", text: "anche dove non si vede" },
       { title: "Dentro i tuoi vincoli", text: "budget, tempo, strumenti che hai già" },
     ],
-    servicesTag: "Cosa Puoi Chiedermi",
-    servicesTitle: "Le competenze che porto. Applicate dove servono.",
+    servicesTag: "Cosa puoi chiedermi",
+    servicesTitle: "Le mie competenze",
     serviceAccordions: [
       {
         iconSrc: "/icon-audit.svg",
-        title: "Audit e Diagnosi",
+        title: "Audit e diagnosi",
         description:
-          "Analizzo quello che hai e ti dico cosa non funziona, perché, e cosa ha più senso fare prima. Risultato: un documento con priorità chiare, non un'opinione.",
+          "Analizzo quello che hai, ti dico cosa non funziona e perché, e da dove conviene partire. Alla fine ricevi un documento con le priorità messe in ordine.",
       },
       {
         iconSrc: "/icon-siti.svg",
-        title: "Progettazione Siti",
+        title: "Progettazione di siti",
         description:
-          "Struttura, UX, contenuti, conversioni: in questo ordine, non al contrario. L'architettura viene prima del design, il design prima del codice.",
+          "Prima la struttura e i contenuti, poi la grafica, infine il codice. Così il sito nasce per far capire cosa offri e per farti contattare.",
       },
       {
         iconSrc: "/icon-seo.svg",
-        title: "SEO Locale",
+        title: "SEO locale",
         description:
-          "Farti trovare da chi è già vicino a te e sta cercando quello che fai. Zero budget ads, solo struttura fatta bene.",
+          "Farti trovare da chi cerca quello che fai nella tua zona, senza pagare pubblicità: con scheda Google, pagine e contenuti fatti bene.",
       },
       {
         iconSrc: "/icon-ai.svg",
-        title: "Automazioni AI",
+        title: "Automazioni con l'AI",
         description:
-          "Elimino i processi manuali ripetitivi (preventivi, follow-up, reportistica) con n8n e AI applicati al tuo caso reale, non a un caso da tutorial.",
+          "Tolgo i lavori ripetitivi, come preventivi, solleciti e report, con n8n e l'AI, costruendo tutto sul modo in cui lavori tu.",
       },
       {
         iconSrc: "/icon-strategia.svg",
-        title: "Strategia Digitale",
+        title: "Strategia digitale",
         description:
-          "Non ti vendo un piano a 90 giorni fatto di slide. Ti dico, con numeri veri, se conviene investire ora o aspettare, e su cosa esattamente.",
+          "Ti aiuto a decidere se conviene investire adesso o aspettare, e su cosa, partendo dai numeri della tua attività.",
       },
       {
         iconSrc: "/icon-affiancamento.svg",
         title: "Affiancamento",
         description:
-          "Ti insegno a usare da solo quello che ti ho costruito (CMS, tracking, automazioni), così non mi richiami per cambiare un titolo o aggiungere una pagina.",
+          "Ti insegno a gestire da solo quello che ho costruito (sito, statistiche, automazioni), così per cambiare un titolo o aggiungere una pagina non devi chiamarmi.",
       },
     ],
     priceTag: "Investimento",
@@ -136,12 +136,12 @@ const copy = {
     firstStep: "Primo passo",
     auditSteps: [
       { title: "Mini Audit gratuito", text: "20 minuti, senza impegno. Capisco il problema e ti dico se e come posso aiutarti." },
-      { title: "Preventivo chiaro", text: "Su misura, basato su quello che serve davvero. Lo vedi prima di iniziare." },
+      { title: "Preventivo chiaro", text: "Su misura, con solo quello che serve. Lo vedi prima di iniziare." },
       { title: "Interventi da €250", text: "Scegli tu la strada: lo faccio io, lo facciamo insieme o ti insegno." },
     ],
     miniTitle: "Inizia dal Mini Audit gratuito",
     miniText:
-      "20 minuti. Nessun impegno. Raccontami la tua situazione: capisco il contesto e ti dico onestamente se e come posso aiutarti.",
+      "Venti minuti, senza impegno: mi racconti la tua situazione e ti dico se e come posso aiutarti.",
     miniBtn2: "Oppure compila il form →",
     contacts: "Contatti",
     talk: "Parliamoci.",
@@ -164,7 +164,7 @@ const copy = {
       error: "Qualcosa è andato storto. Riprova o scrivimi su WhatsApp.",
     },
     footerRight:
-      "Aviano (PN) · Lavoro anche da remoto / UX · SEO Locale · Automazioni AI / Privacy Policy",
+      "Aviano (PN) · Lavoro anche da remoto / UX · SEO locale · Automazioni con l'AI / Privacy Policy",
     cookie:
       "Questo sito utilizza cookie tecnici per migliorare l'esperienza di navigazione.",
     accept: "Accetta",
@@ -858,7 +858,7 @@ export default function Home() {
               {lang === "en" ? "Aviano (PN), Italy · Also working remotely" : "Aviano (PN) · Lavoro anche da remoto"}
             </p>
             <p style={{ margin: "4px 0 0", color: "rgba(255,255,255,0.62)", fontSize: 12 }}>
-              {lang === "en" ? "UX · Local SEO · AI Automations" : "UX · SEO Locale · Automazioni AI"}
+              {lang === "en" ? "UX · Local SEO · AI Automations" : "UX · SEO locale · Automazioni con l'AI"}
             </p>
             <a
               href="/privacy"

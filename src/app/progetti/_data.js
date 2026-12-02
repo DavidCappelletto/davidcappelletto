@@ -227,6 +227,7 @@ export const caseStudies = [
   {
     cardProgress: 70,
     slug: "forma-allenamento", category: "featured", status: "progress", featured: true,
+    link: "/forma",
     imageSrc: "/projects/forma-app/card.webp",
     it: {
       card: {tag: "Prodotto · Web app", place: "Web app · allenamento in palestra", facts: ["60 esercizi illustrati", "Circuiti guidati", "Calendario sessioni"]},

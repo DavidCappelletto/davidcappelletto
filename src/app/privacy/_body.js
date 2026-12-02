@@ -11,14 +11,14 @@ const ui = {
     tag: "Privacy e cookie",
     title: "Cosa faccio con i tuoi dati.",
     intro:
-      "Questa pagina spiega quali dati raccoglie davidcappelletto.it, perché, con quali servizi e per quanto tempo. Vale per tutto il sito, compresa la pagina di pre-registrazione a Mappa Ikigai.",
-    updated: "Ultimo aggiornamento: 17 novembre 2026",
+      "Questa pagina spiega quali dati raccoglie davidcappelletto.it, perché, con quali servizi e per quanto tempo. Vale per tutto il sito, comprese le pagine di pre-registrazione a Mappa Ikigai e alla beta di FORMA.",
+    updated: "Ultimo aggiornamento: 2 dicembre 2026",
     summaryTitle: "In breve",
     summaryHead: ["Quando", "Quali dati", "Perché", "Base giuridica", "Per quanto"],
     summary: [
       ["Visiti il sito", "IP, browser, pagine richieste", "Far funzionare e proteggere il sito", "Legittimo interesse", "Log tecnici di breve durata"],
-      ["Scrivi dal modulo contatti", "Nome, email, attività, budget, messaggio", "Risponderti", "Tua richiesta (misure precontrattuali)", "Fino a 24 mesi dall'ultimo contatto"],
-      ["Ti pre-registri a Mappa Ikigai", "Email, nome (facoltativo), canale di provenienza", "Avvisarti quando l'app è disponibile", "Consenso", "Fino a 12 mesi dopo il lancio o fino alla revoca"],
+      ["Scrivi dal modulo contatti", "Nome, email, attività, budget, messaggio, pagina da cui scrivi", "Risponderti", "Tua richiesta (misure precontrattuali)", "Fino a 24 mesi dall'ultimo contatto"],
+      ["Ti pre-registri a Mappa Ikigai o alla beta di FORMA", "Email, nome (facoltativo), canale di provenienza", "Avvisarti quando l'app è disponibile", "Consenso", "Fino a 12 mesi dopo il lancio o fino alla revoca"],
       ["Accetti le statistiche", "Pagine viste, clic, scroll, dispositivo", "Capire come viene usato il sito", "Consenso", "Fino a 14 mesi"],
     ],
     sections: [
@@ -40,15 +40,15 @@ const ui = {
       {
         h: "Modulo contatti",
         p: [
-          "Se mi scrivi dal modulo contatti raccolgo i dati che inserisci: nome e cognome, email, tipo di attività, budget indicativo e messaggio. Il modulo è gestito da Web3Forms, che inoltra il messaggio alla mia casella email (Gmail, di Google).",
+          "Se mi scrivi dal modulo contatti raccolgo i dati che inserisci: nome e cognome, email, tipo di attività, budget indicativo e messaggio, insieme alla pagina del sito da cui scrivi. Il modulo è gestito da Web3Forms, che inoltra il messaggio alla mia casella email (Gmail, di Google).",
           "Uso questi dati solo per risponderti ed eventualmente preparare una proposta. Base giuridica: la tua richiesta, cioè misure precontrattuali (art. 6.1.b GDPR).",
           "Li conservo per il tempo necessario a gestire la conversazione e al massimo per 24 mesi dall'ultimo contatto. Se nasce una collaborazione, i documenti fiscali collegati vanno conservati per i tempi previsti dalla legge.",
         ],
       },
       {
-        h: "Pre-registrazione a Mappa Ikigai",
+        h: "Pre-registrazione a Mappa Ikigai e alla beta di FORMA",
         p: [
-          "Nella pagina /ikigai puoi lasciare la tua email, e se vuoi il tuo nome, per sapere quando Mappa Ikigai sarà disponibile. Registro anche il canale da cui arrivi (per esempio Instagram o LinkedIn, se il link lo indica) e il fatto che hai dato il consenso. I dati sono raccolti con Netlify Forms.",
+          "Nelle pagine /ikigai e /forma puoi lasciare la tua email, e se vuoi il tuo nome, per sapere quando Mappa Ikigai o la beta di FORMA saranno disponibili. Registro anche il canale da cui arrivi (per esempio Instagram o LinkedIn, se il link lo indica) e il fatto che hai dato il consenso. I dati sono raccolti con Netlify Forms.",
           "Li uso solo per scriverti quando l'app apre e per invitarti a provarla. Non è una newsletter, non mando pubblicità di terzi e non cedo la lista a nessuno.",
           "Base giuridica: il tuo consenso, che dai spuntando la casella del modulo. Puoi revocarlo quando vuoi rispondendo a una mia email o scrivendomi: cancello i tuoi dati. Altrimenti li cancello al più tardi 12 mesi dopo il lancio.",
         ],
@@ -109,14 +109,14 @@ const ui = {
     tag: "Privacy and cookies",
     title: "What I do with your data.",
     intro:
-      "This page explains which data davidcappelletto.it collects, why, with which services and for how long. It covers the whole site, including the Mappa Ikigai pre-registration page.",
-    updated: "Last updated: 17 November 2026",
+      "This page explains which data davidcappelletto.it collects, why, with which services and for how long. It covers the whole site, including the Mappa Ikigai and FORMA beta pre-registration pages.",
+    updated: "Last updated: 2 December 2026",
     summaryTitle: "At a glance",
     summaryHead: ["When", "Which data", "Why", "Legal basis", "How long"],
     summary: [
       ["You visit the site", "IP, browser, requested pages", "Run and protect the site", "Legitimate interest", "Short-lived technical logs"],
-      ["You use the contact form", "Name, email, business, budget, message", "Reply to you", "Your request (pre-contract steps)", "Up to 24 months after last contact"],
-      ["You pre-register for Mappa Ikigai", "Email, name (optional), source channel", "Tell you when the app is available", "Consent", "Up to 12 months after launch or until you withdraw"],
+      ["You use the contact form", "Name, email, business, budget, message, page you write from", "Reply to you", "Your request (pre-contract steps)", "Up to 24 months after last contact"],
+      ["You pre-register for Mappa Ikigai or the FORMA beta", "Email, name (optional), source channel", "Tell you when the app is available", "Consent", "Up to 12 months after launch or until you withdraw"],
       ["You accept analytics", "Page views, clicks, scroll, device", "Understand how the site is used", "Consent", "Up to 14 months"],
     ],
     sections: [
@@ -138,15 +138,15 @@ const ui = {
       {
         h: "Contact form",
         p: [
-          "If you write to me through the contact form, I collect what you enter: full name, email, type of business, indicative budget and message. The form is handled by Web3Forms, which forwards the message to my mailbox (Gmail, by Google).",
+          "If you write to me through the contact form, I collect what you enter: full name, email, type of business, indicative budget and message, together with the page of the site you write from. The form is handled by Web3Forms, which forwards the message to my mailbox (Gmail, by Google).",
           "I use this data only to reply and, if relevant, prepare a proposal. Legal basis: your request, i.e. pre-contractual steps (Art. 6(1)(b) GDPR).",
           "I keep it as long as the conversation needs and no longer than 24 months after the last contact. If we start working together, related tax documents are kept for the periods required by law.",
         ],
       },
       {
-        h: "Mappa Ikigai pre-registration",
+        h: "Mappa Ikigai and FORMA beta pre-registration",
         p: [
-          "On the /ikigai page you can leave your email, and your name if you like, to hear when Mappa Ikigai is available. I also record the channel you came from (for example Instagram or LinkedIn, when the link says so) and the fact that you gave consent. The data is collected with Netlify Forms.",
+          "On the /ikigai and /forma pages you can leave your email, and your name if you like, to hear when Mappa Ikigai or the FORMA beta are available. I also record the channel you came from (for example Instagram or LinkedIn, when the link says so) and the fact that you gave consent. The data is collected with Netlify Forms.",
           "I use it only to email you when the app opens and invite you to try it. It is not a newsletter, I send no third-party advertising and I never share the list.",
           "Legal basis: your consent, given by ticking the box in the form. You can withdraw it at any time by replying to one of my emails or writing to me, and I will delete your data. Otherwise I delete it at the latest 12 months after launch.",
         ],

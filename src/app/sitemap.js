@@ -29,6 +29,12 @@ export default function sitemap() {
       priority: 0.8,
     },
     {
+      url: `${base}/forma`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${base}/privacy`,
       lastModified: new Date(),
       changeFrequency: "yearly",

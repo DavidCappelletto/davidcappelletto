@@ -227,9 +227,11 @@ export const caseStudies = [
   {
     cardProgress: 70,
     slug: "forma-allenamento", category: "featured", status: "progress", featured: true,
+    link: "/forma",
     imageSrc: "/projects/forma-app/card.webp",
     it: {
       card: {tag: "Prodotto · Web app", place: "Web app · allenamento in palestra", facts: ["60 esercizi illustrati", "Circuiti guidati", "Calendario sessioni"]},
+      appLinkLabel: "Entra nella beta →",
       tag: "Prodotto · Prototipo in uso", shortTitle: "FORMA Allenamento",
       title: "FORMA Allenamento: la scheda della palestra, sul telefono",
       client: "Prodotto personale", place: "Web app mobile · usata in palestra",
@@ -246,6 +248,7 @@ export const caseStudies = [
       results: ["60 esercizi illustrati", "Filtri per scheda, muscolo e attrezzo", "Circuiti consecutivi o alternativi", "Calendario e storico sessioni", "Si installa come app dal telefono", "Nessun account, dati in locale"],
     },
     en: {
+      appLinkLabel: "Join the beta →",
       card: {tag: "Product · Web app", place: "Web app · gym training", facts: ["60 illustrated exercises", "Guided circuits", "Session calendar"]},
       tag: "Product · Prototype in use", shortTitle: "FORMA Training",
       title: "FORMA Training: the gym workout sheet, on your phone",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { colors } from "./_data";
 import { trackEvent } from "../analytics";
+import ContactSection from "../_contact-section";
 
 const LangContext = createContext({ lang: "it", setLang: () => {} });
 
@@ -52,7 +53,6 @@ const nav = {
   },
 };
 
-const WEB3FORMS_ACCESS_KEY = "a13ea1d8-0f49-4205-82d6-c1edfb444186";
 
 export function SiteHeader() {
   const { lang, setLang } = useLang();
@@ -253,88 +253,8 @@ export function SiteFirstStepSection() {
 }
 
 export function SiteContactSection() {
-  const [formState, setFormState] = useState({ succeeded: false, submitting: false, error: false });
   const { lang } = useLang();
-  const t = nav[lang];
-
-  const handleTrackedFormSubmit = async (event) => {
-    event.preventDefault();
-    setFormState({ succeeded: false, submitting: true, error: false });
-
-    const formData = new FormData(event.currentTarget);
-    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
-    formData.append("subject", "Nuova richiesta da davidcappelletto.it");
-    formData.append("from_name", "davidcappelletto.it");
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
-      const result = await response.json();
-
-      if (!response.ok || !result.success) throw new Error("Invio non riuscito");
-
-      setFormState({ succeeded: true, submitting: false, error: false });
-      trackEvent("form_inviato");
-    } catch {
-      setFormState({ succeeded: false, submitting: false, error: true });
-    }
-  };
-
-  return (
-    <section
-      id="contatti"
-      style={{
-        backgroundImage: `linear-gradient(rgba(17,30,48,0.78), rgba(17,30,48,0.78)), url(/opt/contact-bg.webp)`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      padding: "96px 0",
-    }}
-  >
-    <div style={{ width: "min(1200px, 89vw)", margin: "0 auto" }}>
-      <div style={{ maxWidth: 640, margin: "0 auto", background: "#fff", border: `1px solid ${colors.line}`, borderRadius: 18, padding: 28 }}>
-        <span style={{ display: "inline-block", background: "#fff", color: colors.inkMuted, padding: "6px 12px", borderRadius: 999, fontSize: 12, fontWeight: 700, letterSpacing: ".08em", textTransform: "uppercase" }}>{t.contacts}</span>
-        <h2 style={{ margin: "20px 0 0", fontSize: 34, fontWeight: 800 }}>{t.talk}</h2>
-          <p style={{ marginTop: 10, color: colors.inkMuted }}>{t.talkSub}</p>
-
-          <div style={{ display: "flex", marginTop: 24, justifyContent: "center", gap: 32, paddingBottom: 22, marginBottom: 22, borderBottom: `1px solid ${colors.line}` }}>
-            <a href="https://wa.me/393481151160" onClick={() => trackEvent("click_whatsapp")} aria-label="WhatsApp" style={{ color: "#25D366", display: "inline-flex", opacity: 0.85, transition: "opacity .2s ease" }} onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")} onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.85")}>
-              <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.528 5.845L.057 23.886a.5.5 0 0 0 .619.608l6.188-1.615A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.52-5.17-1.428l-.36-.214-3.733.974.999-3.648-.235-.374A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-            </a>
-            <a href="mailto:contact@davidcappelletto.it" aria-label="Email" style={{ color: colors.navy, display: "inline-flex", opacity: 0.85, transition: "opacity .2s ease" }} onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")} onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.85")}>
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/david-cappelletto-703832306/" aria-label="LinkedIn" style={{ color: "#0A66C2", display: "inline-flex", opacity: 0.85, transition: "opacity .2s ease" }} onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")} onMouseLeave={(e) => (e.currentTarget.style.opacity = "0.85")}>
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.446-2.136 2.94v5.666H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-          </div>
-
-          <form onSubmit={handleTrackedFormSubmit}>
-            {formState.succeeded ? (
-              <p style={{ margin: 0, color: colors.tealText, fontSize: 16, fontWeight: 600, lineHeight: 1.5 }}>{t.form.success}</p>
-            ) : (
-              <>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 14 }}>
-                  <input name="nome" type="text" required style={{ border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box" }} placeholder={t.form.name} />
-                  <input name="email" type="email" required style={{ border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box" }} placeholder={t.form.email} />
-                  <input name="tipo_attivita" type="text" style={{ border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box" }} placeholder={t.form.activity} />
-                  <textarea name="messaggio" required style={{ minHeight: 144, border: `1px solid ${colors.line}`, borderRadius: 8, padding: "12px 14px", fontSize: 15, width: "100%", boxSizing: "border-box" }} placeholder={t.form.msg} />
-                </div>
-                {formState.error && (
-                  <p style={{ margin: "14px 0 0", color: "#c0392b", fontSize: 14, lineHeight: 1.5 }}>{t.form.error}</p>
-                )}
-                <button type="submit" disabled={formState.submitting} style={{ marginTop: 16, border: "none", borderRadius: 999, background: colors.navy, color: "#fff", padding: "12px 24px", fontWeight: 700, cursor: formState.submitting ? "not-allowed" : "pointer", opacity: formState.submitting ? 0.65 : 1 }}>
-                  {t.form.submit}
-                </button>
-              </>
-            )}
-          </form>
-        </div>
-      </div>
-    </section>
-  );
+  return <ContactSection lang={lang} />;
 }
 
 export function ImageWithFallback({ src, alt, style, width = 1200, height = 800 }) {

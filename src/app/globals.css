@@ -136,10 +136,12 @@ body {
 .work-in .work-path:hover .work-path-badge{transform:translateY(-3px) rotate(-6deg);transition-delay:0s}
 
 /* Home · Chi sono */
-.about-section{position:relative;overflow:hidden;background:#0f1d30;padding:96px 0}
-.about-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,29,48,.05) 0%,rgba(15,29,48,.15) 45%,rgba(15,29,48,.55) 100%),url(/opt/chi-sono-bg.webp) 40% center/cover no-repeat}
-.about-shell{position:relative;width:min(1200px,89vw);margin:0 auto;display:flex;justify-content:flex-end}
-.about-card{width:min(500px,100%);padding:34px 34px 32px;background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(8,18,31,.28)}
+.about-section{position:relative;overflow:hidden;padding:96px 0;background:radial-gradient(circle at 18% 30%,rgba(43,168,154,.22) 0,rgba(43,168,154,0) 42%),#0f1d30}
+.about-shell{position:relative;width:min(1100px,89vw);margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.about-photo{position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:900/985;box-shadow:0 30px 70px rgba(5,12,22,.45);transform:rotate(-1.5deg)}
+.about-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.about-photo:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.about-card{width:100%;padding:34px 34px 32px;background:#fff;border-radius:16px;box-shadow:0 18px 40px rgba(8,18,31,.28)}
 .about-tag{display:inline-block;border-left:3px solid #229C8F;padding-left:10px;color:#1E7E73;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .about-sub{margin:8px 0 0;color:#607084;font-weight:600}
 .about-text{margin:14px 0 0;color:#607084;line-height:1.7;white-space:pre-line}
@@ -153,6 +155,8 @@ body {
 .about-link{color:#1E7E73;font-weight:700;font-size:15px;text-decoration:none}
 .about-anim .about-card{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
 .about-anim .about-points li{opacity:0;transform:translateY(10px);transition:opacity .4s ease,transform .4s ease}
+.about-anim .about-photo{opacity:0;transform:translateX(-24px) rotate(-1.5deg);transition:opacity .6s ease,transform .6s ease}
+.about-in .about-photo{opacity:1;transform:rotate(-1.5deg)}
 .about-in .about-card{opacity:1;transform:none}
 .about-in .about-points li{opacity:1;transform:none}
 .about-in .about-points li:nth-child(1){transition-delay:.35s}
@@ -183,9 +187,11 @@ body {
   .work-path p:nth-of-type(1){display:none}
   .work-path .work-path-for{margin-top:8px;padding-top:8px;font-size:11.5px;line-height:1.35}
   .work-path-for strong{font-size:8.5px;margin-bottom:2px}
-  .about-section{padding:0 0 44px}
-  .about-bg{position:relative;inset:auto;height:280px;background:linear-gradient(180deg,rgba(15,29,48,0) 55%,#0f1d30 100%),url(/opt/chi-sono-bg-800.webp) 42% center/cover no-repeat}
-  .about-shell{width:92vw;margin-top:-56px}
+  .about-section{padding:40px 0 44px}
+  .about-shell{width:92vw;grid-template-columns:1fr;gap:0}
+  .about-photo,.about-in .about-photo{aspect-ratio:1/1;transform:none;border-radius:16px 16px 0 0;box-shadow:none}
+  .about-photo img{object-position:50% 20%}
+  .about-card{border-radius:0 0 16px 16px;margin-top:-1px}
   .about-card{padding:22px 20px}
   .about-text{font-size:14.5px;line-height:1.65}
   .about-points{gap:8px;margin-top:16px}

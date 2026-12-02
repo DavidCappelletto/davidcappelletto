@@ -9,7 +9,7 @@ export default function CinematicHero({ t, work = [], onWhatsAppClick }) {
   return (
     <section id="top" aria-labelledby="hero-title" className="hp-hero">
       <div className="hp-photo">
-        <img src="/opt/hero-bg-1280.webp" srcSet="/opt/hero-bg-768.webp 768w, /opt/hero-bg-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 70vw" alt="David Cappelletto" width="1280" height="720" fetchPriority="high" />
+        <img src="/opt/hero-david-1280.webp" srcSet="/opt/hero-david-768.webp 768w, /opt/hero-david-1280.webp 1280w" sizes="(max-width: 820px) 100vw, 70vw" alt="David Cappelletto" width="1280" height="720" fetchPriority="high" />
       </div>
       <div className="hp-fade" aria-hidden="true" />
 

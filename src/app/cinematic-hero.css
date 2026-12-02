@@ -4,7 +4,7 @@
 
 /* Foto: luminosa, a destra, sfumata solo verso il testo */
 .hp-photo{position:absolute;z-index:-2;top:0;right:0;bottom:0;width:62%}
-.hp-photo img{width:100%;height:100%;object-fit:cover;object-position:42% 30%;display:block}
+.hp-photo img{width:100%;height:100%;object-fit:cover;object-position:82% 30%;display:block}
 .hp-fade{position:absolute;z-index:-1;inset:0;pointer-events:none;background:
   linear-gradient(90deg,#0f1d30 0%,#0f1d30 38%,rgba(15,29,48,.86) 46%,rgba(15,29,48,.25) 60%,rgba(15,29,48,0) 72%),
   linear-gradient(0deg,rgba(15,29,48,.85) 0%,rgba(15,29,48,0) 26%),
@@ -50,7 +50,7 @@
 @media(max-width:820px){
   .hp-hero{min-height:0}
   .hp-photo{position:relative;width:100%;height:clamp(320px,72vw,460px);z-index:0}
-  .hp-photo img{object-position:46% 18%}
+  .hp-photo img{object-position:92% 22%}
   .hp-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,29,48,.78) 0%,rgba(15,29,48,0) 26%,rgba(15,29,48,0) 58%,rgba(15,29,48,.85) 86%,#0f1d30 100%)}
   .hp-fade{display:none}
   .hp-shell{display:block;padding:0 22px;min-height:0;margin-top:-12px;position:relative;z-index:3}

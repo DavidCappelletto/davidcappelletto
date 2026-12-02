@@ -728,8 +728,10 @@ export default function Home() {
       </section>
 
       <section id="chi-sono" className="about-section">
-        <div className="about-bg" aria-hidden="true" />
         <div className="about-shell">
+          <figure className="about-photo">
+            <img src="/opt/chi-sono-david-900.webp" srcSet="/opt/chi-sono-david-560.webp 560w, /opt/chi-sono-david-900.webp 900w" sizes="(max-width: 767px) 92vw, 460px" alt="David Cappelletto alla sua scrivania" width="900" height="985" loading="lazy" />
+          </figure>
           <div className="about-card">
             <span className="about-tag">{t.aboutTag}</span>
             <h2 className="section-title" style={{ margin: "14px 0 0", fontSize: 30, lineHeight: 1.2 }}>{t.aboutTitle}</h2>

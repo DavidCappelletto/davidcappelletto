@@ -2,11 +2,11 @@ import Link from "next/link";
 import "./landing.css";
 
 export const metadata = {
-  title: "Maybe Design — La tua casa, come non l'hai ancora immaginata",
-  description: "Parti da una foto e scopri idee di re-design, versioni successive e stime orientative dei costi. Beta privata su invito.",
+  title: "Maybe Design: la tua casa, come non l'hai ancora immaginata",
+  description: "Parti da una foto e scopri nuove idee per i tuoi spazi, versioni a confronto e stime orientative dei costi. Beta privata su invito.",
   alternates: { canonical: "/maybe-design" },
   openGraph: {
-    title: "Maybe Design — Re-design fotografico AI",
+    title: "Maybe Design: nuove idee per casa, da una foto",
     description: "Una foto, nuove possibilità. Trasformazioni, versioni e stime orientative. Beta privata su invito.",
     url: "https://davidcappelletto.it/maybe-design",
     siteName: "David Cappelletto", locale: "it_IT", type: "website",
@@ -21,7 +21,7 @@ export default function MaybeDesignLanding() {
   return (
     <main className="mdm">
       <header className="mdm-nav">
-        <Link href="/maybe-design" className="mdm-brand" aria-label="Maybe Design, inizio pagina"><img src="/projects/maybe-design/maybe-logo-original.png" alt="" width="48" height="48"/><span><strong>Maybe Design</strong><small>Re-design fotografico AI</small></span></Link>
+        <Link href="/maybe-design" className="mdm-brand" aria-label="Maybe Design, inizio pagina"><img src="/projects/maybe-design/maybe-logo-original.png" alt="" width="48" height="48"/><span><strong>Maybe Design</strong><small>Nuove idee da una foto</small></span></Link>
         <nav aria-label="Navigazione Maybe Design"><a href="#come-funziona">Come funziona</a><a href="#stima">Stima dei costi</a><Link href="/progetti/maybe-design">Il progetto</Link></nav>
         <a className="mdm-nav-cta" href={invite}>Accesso beta ↗</a>
       </header>
@@ -44,13 +44,13 @@ export default function MaybeDesignLanding() {
         <div className="mdm-shell">
           <p className="mdm-kicker">DALLA FOTO A UNA SCELTA PIÙ CONSAPEVOLE</p>
           <div className="mdm-heading-grid">
-            <h2>Non solo un&apos;immagine bella. <em>Un&apos;idea da esplorare.</em></h2>
-            <p>Prima di cambiare qualcosa in casa, puoi provare a vedere come potrebbe diventare. E poi continuare a lavorarci, senza fermarti alla prima proposta.</p>
+            <h2>Un&apos;idea da esplorare, <em>prima di cambiare casa.</em></h2>
+            <p>Prima di cambiare qualcosa in casa, puoi vedere come potrebbe diventare e continuare a lavorarci finché la proposta ti convince.</p>
           </div>
           <div className="mdm-benefits">
-            <article><span>01 / VISUALIZZA</span><h3>Vedi il cambiamento.</h3><p>Parti dalla foto di una stanza e prova nuove idee per arredi, colori e finiture.</p></article>
-            <article><span>02 / CONFRONTA</span><h3>Non fermarti al primo risultato.</h3><p>Confronta con l&apos;originale, esplora più versioni e perfeziona i dettagli.</p></article>
-            <article><span>03 / VALUTA</span><h3>Considera anche i costi.</h3><p>Quando l&apos;analisi è disponibile, ottieni una prima indicazione economica per orientarti.</p></article>
+            <article><span>01 / VISUALIZZA</span><h3>Guarda come cambia</h3><p>Parti dalla foto di una stanza e prova nuove idee per arredi, colori e finiture.</p></article>
+            <article><span>02 / CONFRONTA</span><h3>Prova più versioni</h3><p>Confronta con l&apos;originale, esplora più versioni e perfeziona i dettagli.</p></article>
+            <article><span>03 / VALUTA</span><h3>Fatti un&apos;idea dei costi</h3><p>Quando l&apos;analisi è disponibile, ottieni una prima indicazione economica per orientarti.</p></article>
           </div>
         </div>
       </section>
@@ -58,18 +58,18 @@ export default function MaybeDesignLanding() {
       <section className="mdm-showcase mdm-shell">
         <div className="mdm-heading">
           <p className="mdm-kicker">DENTRO MAYBE DESIGN</p>
-          <h2>La fotografia è il punto di partenza. <em>Le scelte sono tue.</em></h2>
+          <h2>Si parte dalla tua foto, <em>e decidi tu.</em></h2>
           <p>L&apos;esperienza parte dall&apos;ambiente e dalle tue indicazioni. Puoi cambiare direzione, confrontare più versioni e proseguire su quella che preferisci.</p>
         </div>
         <div className="mdm-mobile-detail">
           <figure><img src="/projects/maybe-design/carezza-slider.webp" alt="Controlli Slider, Affiancate e Zoom sopra il risultato V1" width="640" height="778"/></figure>
-          <div><h3>Guarda cosa cambia, anche dal telefono.</h3><p>Scorri il confronto con Slider, oppure scegli Affiancate per tenere entrambe le foto in vista. Ingrandisci i dettagli e scegli cosa perfezionare nella prossima versione.</p></div>
+          <div><h3>Il confronto funziona anche dal telefono</h3><p>Scorri il confronto con Slider, oppure scegli Affiancate per tenere entrambe le foto in vista. Ingrandisci i dettagli e scegli cosa perfezionare nella prossima versione.</p></div>
         </div>
       </section>
 
       <section className="mdm-estimate" id="stima">
         <div className="mdm-shell mdm-estimate-grid">
-          <div><p className="mdm-kicker">OLTRE LA VISUALIZZAZIONE</p><h2>Come potrebbe diventare. <em>E quanto potrebbe costare.</em></h2><p>Maybe Design può affiancare alla trasformazione una <strong>stima economica indicativa</strong>, quando i dati e l&apos;analisi lo permettono. È un primo riferimento per valutare un&apos;idea, non una cifra definitiva.</p><p className="mdm-legal">La stima non è un preventivo. Misure, materiali, manodopera, vincoli e fattibilità richiedono verifiche professionali.</p></div>
+          <div><p className="mdm-kicker">OLTRE LA VISUALIZZAZIONE</p><h2>Come potrebbe diventare, <em>e quanto potrebbe costare.</em></h2><p>Maybe Design può affiancare alla trasformazione una <strong>stima economica indicativa</strong>, quando i dati e l&apos;analisi lo permettono. È un primo riferimento per valutare un&apos;idea: la cifra definitiva arriva da un preventivo.</p><p className="mdm-legal">La stima non è un preventivo. Misure, materiali, manodopera, vincoli e fattibilità richiedono verifiche professionali.</p></div>
           <figure className="mdm-real-estimate"><img src="/projects/maybe-design/carezza-estimate.webp" alt="Stima V1 da 0 a 0 euro con affidabilità bassa" width="640" height="312"/><figcaption>Nel test outdoor le superfici non sono misurate. Lo 0–0 € segnala che da questa foto non si ricava un costo utilizzabile.</figcaption></figure>
         </div>
       </section>
@@ -77,8 +77,8 @@ export default function MaybeDesignLanding() {
       <section className="mdm-paths mdm-shell">
         <p className="mdm-kicker">PER CHI È PENSATO</p>
         <div className="mdm-path-grid">
-          <article><span>01 / PRIVATI</span><h2>La tua casa. <em>Più possibilità.</em></h2><p>Se vuoi cambiare un ambiente, ripensare l&apos;arredo o confrontare idee prima di acquistare.</p><a href={invite}>Richiedi accesso anticipato ↗</a></article>
-          <article><span>02 / PROFESSIONISTI</span><h2>Fai vedere <em>l&apos;idea.</em></h2><p>Se lavori con immobili o progetti di interni e vuoi valutare una demo per i tuoi clienti.</p><a href={demo}>Richiedi una demo ↗</a></article>
+          <article><span>01 / PRIVATI</span><h2>Per la tua casa</h2><p>Se vuoi cambiare un ambiente, ripensare l&apos;arredo o confrontare idee prima di acquistare.</p><a href={invite}>Richiedi accesso anticipato ↗</a></article>
+          <article><span>02 / PROFESSIONISTI</span><h2>Per mostrare un&apos;idea <em>ai tuoi clienti</em></h2><p>Se lavori con immobili o progetti di interni e vuoi valutare una demo per i tuoi clienti.</p><a href={demo}>Richiedi una demo ↗</a></article>
         </div>
       </section>
 

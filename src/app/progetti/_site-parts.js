@@ -21,7 +21,7 @@ export function useLang() {
 const nav = {
   it: {
     navLinks: ["Progetti", "Come lavoro", "Servizi"],
-    ctaMini: "Mini Audit Gratuito",
+    ctaMini: "Mini Audit gratuito",
     contacts: "Contatti",
     talk: "Parliamoci.",
     talkSub: "Raccontami obiettivo, contesto e priorità.",
@@ -195,7 +195,7 @@ export function SiteFooter() {
 const firstStepCopy = {
   it: {
     firstStep: "Primo Passo",
-    miniTitle: "Inizia dal Mini Audit Gratuito",
+    miniTitle: "Inizia dal Mini Audit gratuito",
     miniText:
       "20 minuti, nessun impegno. Raccontami la tua situazione. Capisco il contesto e ti dico onestamente se e come posso aiutarti.",
     heroBtn1: "Scrivimi su WhatsApp",

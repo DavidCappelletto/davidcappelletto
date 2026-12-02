@@ -162,8 +162,8 @@ export default function FormaLanding() {
           <p className="fm-eyebrow">FORMA ALLENAMENTO · BETA</p>
           <h1>La scheda della palestra, finalmente sul telefono.</h1>
           <p className="fm-lead">
-            Circuiti guidati, 60 esercizi illustrati e un calendario che si ricorda cosa hai fatto. Niente fotocopia
-            in mano, niente account da creare.
+            Circuiti guidati, 60 esercizi illustrati e un calendario che si ricorda cosa hai fatto. Senza la
+            fotocopia in mano e senza creare un account.
           </p>
           <BetaForm id="beta" />
         </div>
@@ -173,7 +173,7 @@ export default function FormaLanding() {
 
       <section className="fm-section">
         <p className="fm-eyebrow fm-eyebrow-dark">COME FUNZIONA</p>
-        <h2>Apri, scegli, allenati</h2>
+        <h2>Come si usa</h2>
         <div className="fm-steps">
           {steps.map((s) => (
             <article key={s.n} className="fm-step">
@@ -191,9 +191,8 @@ export default function FormaLanding() {
           <p className="fm-eyebrow fm-eyebrow-dark">COSA TROVI</p>
           <h2>Tutto quello che serve tra una serie e l&apos;altra</h2>
           <p>
-            FORMA è nata per allenarsi senza la scheda di carta in mano. È una web app: la apri dal browser, la
-            aggiungi alla schermata Home e la usi come un&apos;app. La beta serve a rifinirla con chi si allena
-            davvero.
+            FORMA è nata per allenarsi senza la scheda di carta in mano. È un&apos;app web: la apri dal browser, la
+            aggiungi alla schermata Home e la usi come un&apos;app. La beta serve a rifinirla con chi si allena ogni settimana.
           </p>
         </div>
         <ul className="fm-list">

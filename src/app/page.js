@@ -446,7 +446,7 @@ export default function Home() {
               gap: 10,
             }}
           >
-            <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={34} height={34} style={{ height: 34, width: "auto", filter: "invert(1)", transform: `rotate(${logoRotation}deg)`, transition: "transform 0.05s linear" }} />
+            <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={34} height={34} style={{ height: 34, width: "auto", filter: "brightness(0) invert(1)", transform: `rotate(${logoRotation}deg)`, transition: "transform 0.05s linear" }} />
             <span>David Cappelletto</span>
           </a>
 
@@ -728,8 +728,10 @@ export default function Home() {
       </section>
 
       <section id="chi-sono" className="about-section">
-        <div className="about-bg" aria-hidden="true" />
         <div className="about-shell">
+          <figure className="about-photo">
+            <img src="/opt/chi-sono-david-900.webp" srcSet="/opt/chi-sono-david-560.webp 560w, /opt/chi-sono-david-900.webp 900w" sizes="(max-width: 767px) 92vw, 460px" alt="David Cappelletto alla sua scrivania" width="900" height="985" loading="lazy" />
+          </figure>
           <div className="about-card">
             <span className="about-tag">{t.aboutTag}</span>
             <h2 className="section-title" style={{ margin: "14px 0 0", fontSize: 30, lineHeight: 1.2 }}>{t.aboutTitle}</h2>
@@ -774,7 +776,7 @@ export default function Home() {
                     onClick={() => setOpenServiceAccordion(isOpen ? -1 : idx)}
                   >
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
-                      <img src={item.iconSrc} width="40" height="40" alt={item.title} style={{ filter: isOpen ? "invert(1)" : "none", transition: "filter .2s ease" }} />
+                      <img src={item.iconSrc} width="40" height="40" alt={item.title} style={{ filter: isOpen ? "brightness(0) invert(1)" : "none", transition: "filter .2s ease" }} />
                       <span style={{ fontWeight: 700 }}>{item.title}</span>
                     </span>
                     <span style={{ fontSize: 28, color: colors.tealText, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s ease" }}>+</span>
@@ -832,7 +834,7 @@ export default function Home() {
           }}
         >
           <div style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-            <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={28} height={28} style={{ height: 28, width: "auto", filter: "invert(1)" }} />
+            <img src="/opt/logo-72.png" alt="Logo David Cappelletto" width={28} height={28} style={{ height: 28, width: "auto", filter: "brightness(0) invert(1)" }} />
             <span style={{ color: "#fff", fontWeight: 700 }}>David Cappelletto</span>
           </div>
 

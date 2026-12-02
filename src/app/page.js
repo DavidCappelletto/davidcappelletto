@@ -776,7 +776,10 @@ export default function Home() {
                     onClick={() => setOpenServiceAccordion(isOpen ? -1 : idx)}
                   >
                     <span style={{ display: "inline-flex", alignItems: "center", gap: 12 }}>
-                      <img src={item.iconSrc} width="40" height="40" alt={item.title} style={{ filter: isOpen ? "brightness(0) invert(1)" : "none", transition: "filter .2s ease" }} />
+                      <span style={{ position: "relative", display: "inline-block", width: 40, height: 40, flexShrink: 0 }}>
+                        <img src={item.iconSrc} width="40" height="40" alt={item.title} style={{ display: "block", opacity: isOpen ? 0 : 1, transition: "opacity .25s ease" }} />
+                        <img src={item.iconSrc.replace(".svg", "-light.svg")} width="40" height="40" alt="" aria-hidden="true" style={{ position: "absolute", inset: 0, opacity: isOpen ? 1 : 0, transition: "opacity .25s ease" }} />
+                      </span>
                       <span style={{ fontWeight: 700 }}>{item.title}</span>
                     </span>
                     <span style={{ fontSize: 28, color: colors.tealText, transform: isOpen ? "rotate(45deg)" : "rotate(0deg)", transition: "transform .25s ease" }}>+</span>

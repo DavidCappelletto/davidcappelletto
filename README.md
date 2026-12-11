@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# David Cappelletto
 
-## Getting Started
+**Technical Product Designer · UX/UI · AI-native product prototyping**
 
-First, run the development server:
+I design digital products and turn ideas into functional prototypes, working at the intersection of interaction design, web development and applied AI.
+
+[Portfolio — davidcappelletto.it](https://davidcappelletto.it)
+
+## Selected work
+
+| Project | Focus |
+| --- | --- |
+| [Maybe Design](https://davidcappelletto.it/progetti/maybe-design) | AI-powered interior redesign: image-led workflows, onboarding, generation states and iterative prototyping. |
+| FORMA Allenamento | Workout planning and tracking: personalised flows, exercise interactions and mobile-first interface design. |
+| Agent Foundry | Exploration of AI agents and practical automation workflows. |
+| DIAMA Service | Customer-facing web experience, lead generation and local SEO. |
+
+Explore the portfolio for project context and visual examples. Some source repositories are private.
+
+## How I work
+
+- **Product design:** user flows, information architecture, wireframes, interaction states, accessibility and responsive UI.
+- **Technical prototyping:** Figma, React, Next.js, TypeScript, HTML/CSS and JavaScript.
+- **Applied AI:** AI-assisted development, AI product workflows, API integrations and automation.
+- **Delivery:** GitHub, pull requests, staging environments, iterative testing and deployment.
+
+I use AI to accelerate exploration and implementation while keeping product decisions, usability and validation at the centre of the process.
+
+## About this repository
+
+This repository contains my personal portfolio website, built with Next.js, React and Tailwind CSS.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000) to view the local development site.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Based in Italy · [Portfolio and contact](https://davidcappelletto.it)**

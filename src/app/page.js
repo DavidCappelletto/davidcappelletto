@@ -88,6 +88,7 @@ const copy = {
     ],
     servicesTag: "Cosa puoi chiedermi",
     servicesTitle: "Le mie competenze",
+    localWebsiteLink: "Siti web e restyling ad Aviano e Pordenone",
     serviceAccordions: [
       {
         iconSrc: "/icon-audit.svg",
@@ -243,6 +244,7 @@ const copy = {
     ],
     servicesTag: "What You Can Ask For",
     servicesTitle: "The skills I bring. Applied where they matter.",
+    localWebsiteLink: "Web design around Aviano and Pordenone (in Italian)",
     serviceAccordions: [
       {
         iconSrc: "/icon-audit.svg",
@@ -793,6 +795,11 @@ export default function Home() {
               );
             })}
           </div>
+          <p style={{ margin: "22px 0 0" }}>
+            <a href="/siti-web-aviano-pordenone" style={{ color: colors.tealText, fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>
+              {t.localWebsiteLink}
+            </a>
+          </p>
 
         </div>
       </section>

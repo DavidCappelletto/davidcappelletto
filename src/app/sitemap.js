@@ -11,6 +11,9 @@ export default function sitemap() {
       priority: 1,
     },
     {
+      url: `${base}/siti-web-aviano-pordenone`,
+    },
+    {
       url: `${base}/progetti`,
       lastModified: new Date(),
       changeFrequency: "monthly",

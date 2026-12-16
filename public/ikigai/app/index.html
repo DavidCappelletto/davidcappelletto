@@ -1282,7 +1282,7 @@ async function askClaude(){
   }catch(e){
     await dismiss(t);iki(null);busy=false;
     var c=e&&e.code;turns.pop();persist();
-    if(HARD_STOP.indexOf(c)>=0){sampleFn=null;return false;}
+    if(HARD_STOP.indexOf(c)>=0){sampleFn=null;if(c==="no_credit")await say("Oggi ho chiacchierato con un sacco di gente e ho finito le energie. La chat torna presto: il tuo cristallo e le missioni restano qui.",{keep:true});return false;}
     await say(c==="rate_limited"?"Per oggi abbiamo chiacchierato parecchio. Riprova domani, oppure scrivi a David da davidcappelletto.it se vuoi continuare.":c==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non sono riuscito a rispondere. Riprova a scrivermi.",{keep:true});
     return false;
   }

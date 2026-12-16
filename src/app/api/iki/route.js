@@ -145,7 +145,11 @@ async function claude({ messages, system = PERSONA, maxTokens = 400, temperature
       continue; // modello non disponibile: si prova il successivo
     }
     if (res.status === 401 || res.status === 403) throw Object.assign(new Error("chiave"), { code: "not_configured" });
-    if (/credit balance/i.test(detail)) throw Object.assign(new Error("credito"), { code: "no_credit" });
+    // credito finito o limite di spesa della console raggiunto: Iki smette di usare Claude fino a nuovo limite
+    if (/credit balance|usage limits|spend limit|enforced_spend_limit_reached/i.test(detail)) {
+      console.error("[iki] LIMITE DI SPESA O CREDITO ESAURITO");
+      throw Object.assign(new Error("credito"), { code: "no_credit" });
+    }
     if (res.status === 429) throw Object.assign(new Error("limite"), { code: "rate_limited" });
     throw Object.assign(new Error("errore"), { code: "busy" });
   }

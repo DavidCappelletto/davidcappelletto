@@ -8,7 +8,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const API_URL = process.env.IKIGAI_API_URL || "https://api.anthropic.com/v1/messages";
-const MODELS = [process.env.IKIGAI_MODEL, "claude-haiku-4-5", "claude-haiku-5-5"].filter(Boolean);
+// Haiku 5.5 per primo: costa un decimo di Haiku 4.5, che resta come riserva
+const MODELS = [process.env.IKIGAI_MODEL, "claude-haiku-5-5", "claude-haiku-4-5"].filter(Boolean);
 let workingModel = null;
 let lastProblem = null;
 

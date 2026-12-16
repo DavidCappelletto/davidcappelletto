@@ -103,6 +103,14 @@ function today() {
 }
 
 /* ---------- Claude ---------- */
+// I modelli della generazione 5 rifiutano temperature e pensano per impostazione:
+// per Iki il ragionamento esteso non serve e consumerebbe max_tokens, quindi lo si spegne.
+function requestBody(model, { maxTokens, temperature, system, messages }) {
+  const body = { model, max_tokens: maxTokens, system, messages };
+  if (/^claude-[a-z]+-[5-9]/.test(model)) body.thinking = { type: "disabled" };
+  else body.temperature = temperature;
+  return body;
+}
 async function claude({ messages, system = PERSONA, maxTokens = 400, temperature = 0.7 }) {
   const key = process.env.IKIGAI_ANTHROPIC_KEY;
   if (!key) throw Object.assign(new Error("chiave assente"), { code: "not_configured" });
@@ -118,7 +126,7 @@ async function claude({ messages, system = PERSONA, maxTokens = 400, temperature
         method: "POST",
         signal: ctrl.signal,
         headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: maxTokens, temperature, system, messages }),
+        body: JSON.stringify(requestBody(model, { maxTokens, temperature, system, messages })),
       });
     } catch (e) {
       clearTimeout(timer);

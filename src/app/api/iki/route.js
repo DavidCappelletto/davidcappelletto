@@ -49,7 +49,7 @@ function validCodes() {
     .map(normCode)
     .filter(Boolean);
 }
-// Accesso: serve la parola d'accesso (una o più, separate da virgola, in IKIGAI_INVITE_CODES).
+// Accesso: serve la parola d'ordine (una o più, separate da virgola, in IKIGAI_INVITE_CODES).
 // Con IKIGAI_OPEN=1 l'app si apre a tutti senza parola.
 function isOpen() {
   return /^(1|true|si|sì|yes)$/i.test(String(process.env.IKIGAI_OPEN || "").trim());

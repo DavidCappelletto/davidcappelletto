@@ -60,7 +60,7 @@ function TryBox({ id, posizione }) {
     <div className="mk-form mk-try" id={id}>
       <p className="mk-form-title">Provala adesso</p>
       <p className="mk-try-text">
-        È gratis e non serve un account. Per entrare ti serve la parola d&apos;accesso: la trovi nei commenti
+        È gratis e non serve un account. Per entrare ti serve la parola d&apos;ordine: la trovi nei commenti
         dei post di Mappa Ikigai sui miei social.
       </p>
       <a className="mk-btn" href={APP} onClick={(e) => openApp(e, posizione)}>

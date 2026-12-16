@@ -1861,12 +1861,12 @@ function askCode(){
     clearAnswers();
     var n=chip("Non ce l'ho","ghost");n.onclick=function(){clearAnswers();hideComposer();meSay("Non ce l'ho");res(null);};
     answers.appendChild(n);
-    showComposer("Parola d'accesso…");input.oninput=null;input.setAttribute("autocapitalize","none");input.setAttribute("autocorrect","off");input.setAttribute("spellcheck","false");input.setAttribute("autocomplete","off");
+    showComposer("Parola d'ordine…");input.oninput=null;input.setAttribute("autocapitalize","none");input.setAttribute("autocorrect","off");input.setAttribute("spellcheck","false");input.setAttribute("autocomplete","off");
     setTimeout(function(){try{input.focus({preventScroll:true});}catch(_){}},60);
     pendingText=function(v){clearAnswers();hideComposer();input.removeAttribute("autocapitalize");input.removeAttribute("autocorrect");input.removeAttribute("spellcheck");meSay(v);res(v.trim());};
   });
 }
-/* Accesso: si entra con la parola d'accesso pubblicata nei commenti dei post. Se il server è aperto a tutti non la chiede */
+/* Accesso: si entra con la parola d'ordine pubblicata nei commenti dei post. Se il server è aperto a tutti non la chiede */
 var gateSpoke=false;
 async function gate(){
   var saved=null;try{saved=localStorage.getItem(INV_KEY);}catch(e){}
@@ -1876,7 +1876,7 @@ async function gate(){
     if(saved){try{localStorage.removeItem(INV_KEY);}catch(_){}}
   }
   gateSpoke=true;
-  await say("Ciao! Sono Iki. Per entrare mi serve la parola d'accesso. La trovi nei commenti dei post di Mappa Ikigai.",{keep:true,gesture:"wave"});
+  await say("Ciao! Sono Iki. Prima di entrare: qual è la parola d'ordine? La trovi nei commenti dei post di Mappa Ikigai.",{keep:true,gesture:"wave"});
   while(true){
     var v=await askCode();
     if(v===null){
@@ -1894,7 +1894,7 @@ async function gate(){
       return true;
     }catch(e){
       await dismiss(t);iki(null);
-      await say(e.code==="invite_invalid"?"Mmm, questa parola non la riconosco. Controllala e riprova.":e.code==="rate_limited"?"Troppi tentativi per oggi. Riprova domani.":e.code==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non riesco a controllare la parola adesso. Riprova tra poco.",{keep:true});
+      await say(e.code==="invite_invalid"?"Mmm, non è questa la parola d'ordine. Controllala e riprova.":e.code==="rate_limited"?"Troppi tentativi per oggi. Riprova domani.":e.code==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non riesco a controllare la parola adesso. Riprova tra poco.",{keep:true});
     }
   }
 }

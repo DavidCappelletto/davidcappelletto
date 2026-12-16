@@ -8,7 +8,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const API_URL = process.env.IKIGAI_API_URL || "https://api.anthropic.com/v1/messages";
-const MODELS = [process.env.IKIGAI_MODEL, "claude-haiku-4-5", "claude-haiku-5-5"].filter(Boolean);
+// Haiku 5.5 per primo: costa un decimo di Haiku 4.5, che resta come riserva
+const MODELS = [process.env.IKIGAI_MODEL, "claude-haiku-5-5", "claude-haiku-4-5"].filter(Boolean);
 let workingModel = null;
 let lastProblem = null;
 
@@ -35,13 +36,31 @@ function strList(v, maxItems, maxLen) {
   return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, maxItems).map((x) => x.slice(0, maxLen)) : [];
 }
 function normCode(c) {
-  return String(c || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 40);
+  // maiuscole e minuscole, accenti e spazi non contano: "Cristallo", "cristallo " e "CRISTALLÒ" valgono uguale
+  return String(c || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9-]/g, "")
+    .slice(0, 40);
 }
 function validCodes() {
   return (process.env.IKIGAI_INVITE_CODES || "")
     .split(",")
     .map(normCode)
     .filter(Boolean);
+}
+// Accesso: serve la parola d'ordine (una o più, separate da virgola, in IKIGAI_INVITE_CODES).
+// Con IKIGAI_OPEN=1 l'app si apre a tutti senza parola.
+function isOpen() {
+  return /^(1|true|si|sì|yes)$/i.test(String(process.env.IKIGAI_OPEN || "").trim());
+}
+// Ritorna il codice d'errore se la richiesta non può entrare, altrimenti null.
+function accessProblem(code) {
+  if (isOpen()) return null;
+  const codes = validCodes();
+  if (!codes.length) return "not_configured";
+  return codes.includes(code) ? null : "invite_invalid";
 }
 function clientId(req) {
   const ip =
@@ -84,6 +103,14 @@ function today() {
 }
 
 /* ---------- Claude ---------- */
+// I modelli della generazione 5 rifiutano temperature e pensano per impostazione:
+// per Iki il ragionamento esteso non serve e consumerebbe max_tokens, quindi lo si spegne.
+function requestBody(model, { maxTokens, temperature, system, messages }) {
+  const body = { model, max_tokens: maxTokens, system, messages };
+  if (/^claude-[a-z]+-[5-9]/.test(model)) body.thinking = { type: "disabled" };
+  else body.temperature = temperature;
+  return body;
+}
 async function claude({ messages, system = PERSONA, maxTokens = 400, temperature = 0.7 }) {
   const key = process.env.IKIGAI_ANTHROPIC_KEY;
   if (!key) throw Object.assign(new Error("chiave assente"), { code: "not_configured" });
@@ -99,7 +126,7 @@ async function claude({ messages, system = PERSONA, maxTokens = 400, temperature
         method: "POST",
         signal: ctrl.signal,
         headers: { "content-type": "application/json", "x-api-key": key, "anthropic-version": "2023-06-01" },
-        body: JSON.stringify({ model, max_tokens: maxTokens, temperature, system, messages }),
+        body: JSON.stringify(requestBody(model, { maxTokens, temperature, system, messages })),
       });
     } catch (e) {
       clearTimeout(timer);
@@ -126,7 +153,11 @@ async function claude({ messages, system = PERSONA, maxTokens = 400, temperature
       continue; // modello non disponibile: si prova il successivo
     }
     if (res.status === 401 || res.status === 403) throw Object.assign(new Error("chiave"), { code: "not_configured" });
-    if (/credit balance/i.test(detail)) throw Object.assign(new Error("credito"), { code: "no_credit" });
+    // credito finito o limite di spesa della console raggiunto: Iki smette di usare Claude fino a nuovo limite
+    if (/credit balance|usage limits|spend limit|enforced_spend_limit_reached/i.test(detail)) {
+      console.error("[iki] LIMITE DI SPESA O CREDITO ESAURITO");
+      throw Object.assign(new Error("credito"), { code: "no_credit" });
+    }
     if (res.status === 429) throw Object.assign(new Error("limite"), { code: "rate_limited" });
     throw Object.assign(new Error("errore"), { code: "busy" });
   }
@@ -241,15 +272,14 @@ export async function POST(req) {
 
   if (task === "check") {
     if (!(bump(`${day}:check:${who}`, LIMITS.checksPerDay))) return bad("rate_limited", 429);
-    const codes = validCodes();
-    if (!codes.length) return bad("not_configured", 503);
-    return codes.includes(code) ? Response.json({ result: { ok: true } }) : bad("invite_invalid", 403);
+    const problem = accessProblem(code);
+    if (problem) return bad(problem, problem === "invite_invalid" ? 403 : 503);
+    return Response.json({ result: { ok: true, aperto: isOpen() } }, { headers: { "Cache-Control": "no-store" } });
   }
 
   if (!Object.hasOwn(TASKS, task)) return bad("bad_request");
-  const codes = validCodes();
-  if (!codes.length) return bad("not_configured", 503);
-  if (!codes.includes(code)) return bad("invite_invalid", 403);
+  const problem = accessProblem(code);
+  if (problem) return bad(problem, problem === "invite_invalid" ? 403 : 503);
   if (!(bump(`${day}:ip:${who}`, LIMITS.ipPerDay))) return bad("rate_limited", 429);
   if (!(bump(`${day}:tutti`, LIMITS.allPerDay))) return bad("rate_limited", 429);
 
@@ -269,7 +299,8 @@ export async function POST(req) {
 export async function GET(req) {
   const h = { "Cache-Control": "no-store" };
   const code = normCode(new URL(req.url).searchParams.get("prova"));
-  if (!code) return Response.json({ ok: true, servizio: "Iki · Mappa Ikigai" }, { headers: h });
+  if (!code) return Response.json({ ok: true, servizio: "Iki · Mappa Ikigai", aperto: isOpen() }, { headers: h });
+  // la prova diagnostica richiede sempre un codice valido, anche ad accesso aperto
   const codes = validCodes();
   if (!codes.length) return bad("not_configured", 503);
   if (!codes.includes(code)) return bad("invite_invalid", 403);

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import { trackEvent } from "../analytics";
 
 const PRIVACY = "/privacy";
 
@@ -33,87 +33,44 @@ const circles = [
   { c: "#FFB02E", t: "Quello per cui puoi essere pagato" },
 ];
 
-function encode(data) {
-  return Object.keys(data).map((k) => encodeURIComponent(k) + "=" + encodeURIComponent(data[k])).join("&");
+const APP = "/ikigai/app";
+
+function appUrl() {
+  // porta nell'app la provenienza del reel (utm_source o ?da=) per leggerla nelle statistiche
+  try {
+    const u = new URL(window.location.href);
+    const fonte = (u.searchParams.get("utm_source") || u.searchParams.get("da") || "").slice(0, 40);
+    return fonte ? `${APP}?da=${encodeURIComponent(fonte)}` : APP;
+  } catch {
+    return APP;
+  }
 }
 
-function PreForm({ id }) {
-  const [state, setState] = useState("idle");
-
-  function fonteVisita() {
-    try {
-      const u = new URL(window.location.href);
-      return (u.searchParams.get("utm_source") || u.searchParams.get("da") || "diretto").slice(0, 40);
-    } catch {
-      return "diretto";
-    }
-  }
-
-  async function onSubmit(e) {
+function openApp(e, posizione) {
+  trackEvent("click_prova_ikigai", { posizione });
+  const url = appUrl();
+  if (url !== APP) {
     e.preventDefault();
-    const f = e.currentTarget;
-    const data = {
-      "form-name": "preregistrazione-ikigai",
-      "bot-field": f["bot-field"].value,
-      nome: f.nome.value.trim(),
-      email: f.email.value.trim(),
-      consenso: f.consenso.checked ? "sì" : "",
-      fonte: fonteVisita(),
-    };
-    if (!data.email || !data.consenso) return;
-    setState("sending");
-    try {
-      const res = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: encode(data),
-      });
-      setState(res.ok ? "ok" : "error");
-    } catch {
-      setState("error");
-    }
+    window.location.href = url;
   }
+}
 
-  if (state === "ok") {
-    return (
-      <div className="mk-form mk-done" id={id}>
-        <img src="/ikigai/iki.png" alt="" width="88" height="96" />
-        <div>
-          <strong>Ci sei!</strong>
-          <p>Ti scrivo appena Mappa Ikigai è pronta da provare. Nel frattempo Iki lucida i cristalli.</p>
-        </div>
-      </div>
-    );
-  }
-
+function TryBox({ id, posizione }) {
   return (
-    <form className="mk-form" id={id} onSubmit={onSubmit} name="preregistrazione-ikigai">
-      <p className="mk-form-title">Pre-registrati e provala tra i primi</p>
-      <input type="hidden" name="form-name" value="preregistrazione-ikigai" />
-      <p className="mk-hp" aria-hidden="true">
-        <label>Non compilare<input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+    <div className="mk-form mk-try" id={id}>
+      <p className="mk-form-title">Provala adesso</p>
+      <p className="mk-try-text">
+        È gratis e non serve un account. Per entrare ti serve la parola d&apos;ordine: la trovi nei commenti
+        dei post di Mappa Ikigai sui miei social.
       </p>
-      <label className="mk-field">
-        <span>Nome</span>
-        <input name="nome" type="text" autoComplete="given-name" placeholder="Come ti chiami?" maxLength={60} />
-      </label>
-      <label className="mk-field">
-        <span>Email *</span>
-        <input name="email" type="email" required autoComplete="email" placeholder="nome@email.it" maxLength={120} />
-      </label>
-      <label className="mk-check">
-        <input name="consenso" type="checkbox" required />
-        <span>
-          Accetto di ricevere un&apos;email quando Mappa Ikigai sarà disponibile e ho letto la{" "}
-          <a href={PRIVACY} target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
-        </span>
-      </label>
-      <button type="submit" disabled={state === "sending"}>
-        {state === "sending" ? "Invio…" : "Pre-registrati"}
-      </button>
-      {state === "error" && <p className="mk-err">Qualcosa non è andato. Riprova tra poco.</p>}
-      <p className="mk-note">Niente spam: solo l&apos;avviso di apertura. Puoi cancellarti quando vuoi.</p>
-    </form>
+      <a className="mk-btn" href={APP} onClick={(e) => openApp(e, posizione)}>
+        Inizia con Iki
+      </a>
+      <p className="mk-note">
+        Le risposte restano salvate nel tuo browser. Per capirti e rispondere, Iki usa Claude di Anthropic.{" "}
+        <a href={PRIVACY} target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+      </p>
+    </div>
   );
 }
 
@@ -123,18 +80,18 @@ export default function IkigaiLanding() {
       <div className="mk-stars" aria-hidden="true" />
       <header className="mk-top">
         <a href="#top" className="mk-home" aria-label="Mappa Ikigai"><img src="/ikigai/iki.png" alt="" width="40" height="44" /><span>Mappa <b>Ikigai</b></span></a>
-        <a href="#pre" className="mk-top-cta">Pre-registrati</a>
+        <a href={APP} className="mk-top-cta" onClick={(e) => openApp(e, "header")}>Prova ora</a>
       </header>
 
       <section className="mk-hero">
         <div className="mk-hero-copy">
-          <p className="mk-eyebrow">MAPPA IKIGAI · IN ARRIVO</p>
+          <p className="mk-eyebrow">MAPPA IKIGAI · GRATIS, SENZA ACCOUNT</p>
           <h1>Le tue energie vanno nel posto giusto?</h1>
           <p className="mk-lead">
             Otto domande, quattro cristalli e Iki che ti accompagna. Vedi subito cosa manca nel tuo ikigai e
             ricevi missioni concrete per colmarlo.
           </p>
-          <PreForm id="pre" />
+          <TryBox id="prova" posizione="hero" />
         </div>
         <div className="mk-phone" aria-label="Video di presentazione di Mappa Ikigai">
           <video src="/ikigai/reel.mp4" poster="/ikigai/poster.jpg" controls playsInline preload="metadata" />
@@ -185,15 +142,15 @@ export default function IkigaiLanding() {
       </section>
 
       <section className="mk-section mk-final">
-        <h2>Vuoi provarla tra i primi?</h2>
-        <PreForm id="pre-2" />
+        <h2>Pronto a vedere il tuo cristallo?</h2>
+        <TryBox id="prova-2" posizione="fondo" />
       </section>
 
       <footer className="mk-foot">
         <p>
           Mappa Ikigai è ideata e sviluppata da <Link href="/">David Cappelletto</Link> ·{" "}
           <Link href="/progetti/mappa-ikigai">Il progetto</Link> ·{" "}
-          <a href="/ikigai/app">Hai un codice d&apos;invito? Entra</a> ·{" "}
+          <a href={APP}>Apri l&apos;app</a> ·{" "}
           <a href={PRIVACY} target="_blank" rel="noopener noreferrer">Privacy Policy</a>
         </p>
       </footer>
@@ -215,22 +172,13 @@ export default function IkigaiLanding() {
         .mk-phone video{width:100%;height:100%;object-fit:cover;border-radius:33px;background:#000;display:block}
         .mk-form{display:grid;gap:12px;max-width:520px;padding:22px;border:1px solid var(--line);border-radius:20px;background:rgba(20,22,40,.72);backdrop-filter:blur(8px)}
         .mk-form-title{margin:0 0 2px;font-weight:800;font-size:18px}
-        .mk-field{display:grid;gap:6px}
-        .mk-field span{font-size:12px;font-weight:700;color:var(--muted)}
-        .mk-field input{font:inherit;font-size:16px;color:var(--fg);background:rgba(5,6,12,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
-        .mk-field input:focus{border-color:var(--lilac);box-shadow:0 0 0 3px rgba(185,194,255,.2)}
-        .mk-check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--muted)}
-        .mk-check input{margin-top:3px;width:17px;height:17px;accent-color:var(--cta);flex:none}
-        .mk-check a,.mk-foot a{color:var(--lilac)}
-        .mk-form button{font:inherit;font-weight:800;font-size:16px;color:#14131C;background:var(--cta);border:0;border-radius:12px;padding:14px 18px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
-        .mk-form button:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,225,77,.25)}
-        .mk-form button:disabled{opacity:.6;cursor:default;transform:none}
-        .mk-note{margin:0;font-size:12px;color:var(--muted)}
-        .mk-err{margin:0;font-size:13px;color:#FF8DB3}
-        .mk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-        .mk-done{display:flex;gap:16px;align-items:center}
-        .mk-done strong{font-size:20px}
-        .mk-done p{margin:4px 0 0;color:var(--muted);line-height:1.5}
+        .mk-foot a{color:var(--lilac)}
+        .mk-btn{display:block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;color:#14131C;background:var(--cta);border-radius:12px;padding:15px 18px;transition:transform .15s ease,box-shadow .15s ease}
+        .mk-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(255,225,77,.25)}
+        .mk-btn:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+        .mk-try-text{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+        .mk-note{margin:0;font-size:12px;line-height:1.5;color:var(--muted)}
+        .mk-note a{color:var(--lilac)}
         .mk-section{width:min(1160px,92vw);margin:0 auto;padding:64px 0;border-top:1px solid var(--line)}
         .mk h2{font-size:clamp(28px,3.4vw,42px);line-height:1.1;letter-spacing:-.035em;margin:0 0 28px}
         .mk-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}

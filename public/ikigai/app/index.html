@@ -355,7 +355,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
         <h3>Parlare con Iki</h3>
         <p>Iki usa Claude, un modello di intelligenza artificiale di Anthropic, per leggere le risposte scritte con parole tue, preparare le missioni e chiacchierare con te. Se il collegamento non è disponibile, il test funziona lo stesso con consigli già pronti. Se vuoi parlargli a voce, usa il microfono della tastiera del telefono.</p>
         <h3>I tuoi dati</h3>
-        <p>Risposte, missioni e opzioni restano salvate solo in questo browser. Per l'analisi e la chat il testo che serve passa dal server di Mappa Ikigai a Claude (Anthropic) e non viene conservato. Non scrivere dati sensibili. Puoi cancellare tutto dal menu Opzioni. <a href="/privacy" target="_blank" rel="noopener" style="color:#B9C2FF">Privacy Policy</a></p>
+        <p>Risposte, missioni e opzioni restano salvate solo in questo browser. Per l'analisi e la chat il testo che serve passa dal server di Mappa Ikigai a Claude (Anthropic) e non viene conservato. Non scrivere dati sensibili. Puoi cancellare tutto dal menu Opzioni. L'app conta in forma anonima solo quante volte succedono alcune cose, come un test completato, senza sapere chi sei né cosa scrivi. <a href="/privacy" target="_blank" rel="noopener" style="color:#B9C2FF">Privacy Policy</a></p>
       </div>
     </div>
   </section>
@@ -955,6 +955,23 @@ function restore(){
 }
 function wipe(){try{localStorage.removeItem(KEY);}catch(e){}}
 
+/* ===================== contatori anonimi ===================== */
+/* Solo quante volte succede qualcosa (app aperta, test completato, missione fatta...), mai cosa scrivi:
+   niente cookie, niente identificativi. Si inviano a pacchetti quando lasci la pagina o a fine test. */
+var Stats=(function(){
+  var q={},da="diretto";
+  try{var u=new URL(location.href);da=(u.searchParams.get("da")||u.searchParams.get("utm_source")||"diretto").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,30)||"diretto";}catch(e){}
+  function flush(){
+    var k=Object.keys(q);if(!k.length)return;
+    var body=JSON.stringify({app:"mappa-ikigai",eventi:q,da:da});q={};
+    try{if(navigator.sendBeacon&&navigator.sendBeacon("/api/eventi",new Blob([body],{type:"application/json"})))return;}catch(e){}
+    try{fetch("/api/eventi",{method:"POST",headers:{"Content-Type":"application/json"},body:body,keepalive:true}).catch(function(){});}catch(e){}
+  }
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")flush();});
+  addEventListener("pagehide",flush);
+  return {add:function(ev,n){q[ev]=(q[ev]||0)+(n||1);},flush:flush};
+})();
+
 /* ===================== capacità della pagina ===================== */
 var sampleFn=null,downloadsApi=null,samplePromise=Promise.resolve(null);
 var INV_KEY="mappa-ikigai-invito",API_URL="/api/iki";
@@ -1284,6 +1301,7 @@ async function askClaude(){
   }catch(e){
     await dismiss(t);iki(null);busy=false;
     var c=e&&e.code;turns.pop();persist();
+    if(c==="rate_limited"||c==="no_credit")Stats.add("limite");
     if(HARD_STOP.indexOf(c)>=0){sampleFn=null;if(c==="no_credit")await say("Oggi ho chiacchierato con un sacco di gente e ho finito le energie. La chat torna presto: il tuo cristallo e le missioni restano qui.",{keep:true});return false;}
     await say(c==="rate_limited"?"Per oggi abbiamo chiacchierato parecchio. Riprova domani, oppure scrivi a David da davidcappelletto.it se vuoi continuare.":c==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non sono riuscito a rispondere. Riprova a scrivermi.",{keep:true});
     return false;
@@ -1299,6 +1317,7 @@ function missionNote(){
   return notes.length?"("+notes.join(" ")+")":"";
 }
 async function talk(v,prefix){
+  Stats.add("chat");
   if(!turns.length)turns=[{role:"user",content:RULES+context(results())+"\n\nLa persona ha già visto il suo risultato. Rispondi al messaggio che segue."}];
   var note=missionNote();
   turns.push({role:"user",content:(prefix?prefix+" ":"")+v+(note?"\n\n"+note:"")});
@@ -1345,6 +1364,7 @@ async function makeMissions(more){
   await dismiss(t);iki(null);
   if(!list||!list.length)list=staticMissions();
   missions=more?missions.filter(function(m){return m.done;}).concat(list):list;
+  Stats.add("missione_creata",list.length);
   persist();applyShards();
   pathBtn.hidden=false;
   var nw=["","una missione","due missioni","tre missioni"][Math.min(3,list.length)];
@@ -1366,7 +1386,7 @@ async function missionFor(zoneKs,label){
     var sm=STATIC_MISSIONS[fallback];
     if(!missions.some(function(x){return !x.done&&x.titolo===sm.titolo;}))m=fromStatic(fallback,0);
   }
-  if(m){missions.push(m);persist();pathBtn.hidden=false;Sound.chime(GEM_INDEX[ZONES[zoneIdx(m.zona)].a]);var tt=m.titolo.replace(/[.!]+$/,"");await say("Nuova missione: "+tt.charAt(0).toLowerCase()+tt.slice(1)+". La trovi in Percorso.",{keep:true,mood:"happy"});}
+  if(m){missions.push(m);Stats.add("missione_creata");persist();pathBtn.hidden=false;Sound.chime(GEM_INDEX[ZONES[zoneIdx(m.zona)].a]);var tt=m.titolo.replace(/[.!]+$/,"");await say("Nuova missione: "+tt.charAt(0).toLowerCase()+tt.slice(1)+". La trovi in Percorso.",{keep:true,mood:"happy"});}
   else await say("Hai già una missione aperta per "+label+". Completala in Percorso e poi te ne preparo un'altra.",{keep:true});
   busy=false;
 }
@@ -1504,7 +1524,7 @@ function renderPath(){
     tick.onclick=function(){
       m.done=!m.done;
       var before=avg(Scene3D.shard);
-      if(m.done){m.fatta=Date.now();newlyDone++;Sound.fit();}else{m.fatta=null;newlyDone=Math.max(0,newlyDone-1);Sound.tap();}
+      if(m.done){m.fatta=Date.now();newlyDone++;Sound.fit();Stats.add("missione_fatta");}else{m.fatta=null;newlyDone=Math.max(0,newlyDone-1);Sound.tap();}
       applyShards();persist();
       pathMsg=m.done?(avg(Scene3D.shard)>=.75&&before<.75?"Il pianeta di cristallo si è formato! ":"Il frammento "+z.nome+" si è avvicinato al centro. ")+"Com'è andata?":"Missione riaperta.";
       renderPath();
@@ -1650,6 +1670,7 @@ function picksText(c){
   return items.length===1?items[0]:items.slice(0,-1).join(", ")+" e "+items[items.length-1];
 }
 async function explore(p){
+  Stats.add("cristallo");
   busy=true;mode="explore";clearAnswers();hideComposer();Sound.whoosh();
   setFocus(p);
   if(p.type==="gem"){
@@ -1776,7 +1797,7 @@ async function explain(){
   await say("Ora spengo tutto: il tuo cristallo lo costruiamo insieme, da zero.");
 }
 async function newTest(){
-  mode="test";hideLogo();
+  mode="test";hideLogo();Stats.add("test_iniziato");
   sel={};free={};follow={};turns=[];missions=[];analysis="";finished=false;baseRs=null;lastSig="";pendingUpdate="";created=new Date().toISOString();
   Scene3D.gem=[0,0,0,0];Scene3D.shard=[0,0,0,0];Scene3D.polish=[0,0,0,0];updateStageLabel();
   await say("Se leggi in fretta, tocca il fumetto e vado avanti. Le opzioni per audio e lettura sono nel menu in alto.");
@@ -1811,7 +1832,7 @@ async function showResultCard(){
   await wait(prefs.auto?5500*SPEED[prefs.speed].read:Infinity);await dismiss(card);
 }
 async function finishTest(){
-  mode="wait";baseRs=results();finished=true;
+  mode="wait";baseRs=results();finished=true;Stats.add("test_completato");Stats.flush();
   applyShards();
   setTimeout(function(){prog.hidden=true;},1500);
   var al=avg(Scene3D.shard);
@@ -1833,7 +1854,7 @@ async function finishTest(){
   chatMode();
 }
 async function resume(){
-  mode="wait";hideLogo();restore();baseRs=results();pathBtn.hidden=false;
+  mode="wait";hideLogo();restore();Stats.add("ripresa");baseRs=results();pathBtn.hidden=false;
   Scene3D.gem=[1,1,1,1];applyShards();
   var open=missions.filter(function(m){return !m.done;}).length;
   await say("Ecco il tuo cristallo, come l'avevi lasciato.",{gesture:"point"});
@@ -1843,7 +1864,7 @@ async function resume(){
     await say("La missione «"+due.titolo.replace(/[.!]+$/,"")+"» "+(n===0?"era per oggi":n===-1?"era per ieri":"è scaduta da "+(-n)+" giorni")+". Com'è andata?",{keep:true});
     var c=await choose(["Fatta!","Non ancora","Cambiala"]);
     if(c==="Fatta!"){
-      due.done=true;due.fatta=Date.now();applyShards();persist();Sound.fit();
+      due.done=true;due.fatta=Date.now();applyShards();persist();Sound.fit();Stats.add("missione_fatta");
       await say("Grande! Raccontamela in una riga: cosa hai fatto, cosa hai scoperto?",{keep:true,mood:"happy"});
       var nota=await askText();
       if(nota){due.nota=nota.slice(0,300);persist();if(sampleFn){await talk("Ho completato la missione «"+due.titolo+"». Com'è andata: "+due.nota+". Rispondimi in breve e dimmi cosa ne ricavi per il prossimo passo.","");}}
@@ -1879,9 +1900,9 @@ function askCode(){
 var gateSpoke=false;
 async function gate(){
   var saved=null;try{saved=localStorage.getItem(INV_KEY);}catch(e){}
-  try{await apiCall("check",saved||"");sampleFn=makeAI(saved||"");return true;}
+  try{await apiCall("check",saved||"");sampleFn=makeAI(saved||"");Stats.add("accesso");return true;}
   catch(e){
-    if(e.code==="network"||e.code==="rate_limited"||/^http_5/.test(e.code)){sampleFn=makeAI(saved||"");return true;}
+    if(e.code==="network"||e.code==="rate_limited"||/^http_5/.test(e.code)){sampleFn=makeAI(saved||"");Stats.add("accesso");return true;}
     if(saved){try{localStorage.removeItem(INV_KEY);}catch(_){}}
   }
   gateSpoke=true;
@@ -1898,16 +1919,18 @@ async function gate(){
     try{
       await apiCall("check",v);await dismiss(t);
       try{localStorage.setItem(INV_KEY,v);}catch(e){}
-      sampleFn=makeAI(v);
+      sampleFn=makeAI(v);Stats.add("accesso");Stats.flush();
       await say("Parola giusta, sei dentro!",{mood:"happy"});
       return true;
     }catch(e){
       await dismiss(t);iki(null);
+      if(e.code==="invite_invalid")Stats.add("parola_ko");
       await say(e.code==="invite_invalid"?"Mmm, non è questa la parola d'ordine. Controllala e riprova.":e.code==="rate_limited"?"Troppi tentativi per oggi. Riprova domani.":e.code==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non riesco a controllare la parola adesso. Riprova tra poco.",{keep:true});
     }
   }
 }
 async function boot(){
+  Stats.add("aperta");
   mode="title";applyPrefs();
   Scene3D.gem=[.5,.5,.5,.5];Scene3D.shard=[0,0,0,0];updateStageLabel();
   iki(null,"wave");

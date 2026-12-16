@@ -35,7 +35,13 @@ function strList(v, maxItems, maxLen) {
   return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, maxItems).map((x) => x.slice(0, maxLen)) : [];
 }
 function normCode(c) {
-  return String(c || "").toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 40);
+  // maiuscole e minuscole, accenti e spazi non contano: "Cristallo", "cristallo " e "CRISTALLÒ" valgono uguale
+  return String(c || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9-]/g, "")
+    .slice(0, 40);
 }
 function validCodes() {
   return (process.env.IKIGAI_INVITE_CODES || "")
@@ -43,9 +49,10 @@ function validCodes() {
     .map(normCode)
     .filter(Boolean);
 }
-// Accesso: aperto a tutti per impostazione. Con IKIGAI_INVITE_ONLY=1 torna l'anteprima a inviti.
+// Accesso: serve la parola d'accesso (una o più, separate da virgola, in IKIGAI_INVITE_CODES).
+// Con IKIGAI_OPEN=1 l'app si apre a tutti senza parola.
 function isOpen() {
-  return !/^(1|true|si|sì|yes)$/i.test(String(process.env.IKIGAI_INVITE_ONLY || "").trim());
+  return /^(1|true|si|sì|yes)$/i.test(String(process.env.IKIGAI_OPEN || "").trim());
 }
 // Ritorna il codice d'errore se la richiesta non può entrare, altrimenti null.
 function accessProblem(code) {

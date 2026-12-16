@@ -1859,14 +1859,14 @@ async function resume(){
 function askCode(){
   return new Promise(function(res){
     clearAnswers();
-    var n=chip("Non ho un codice","ghost");n.onclick=function(){clearAnswers();hideComposer();meSay("Non ho un codice");res(null);};
+    var n=chip("Non ce l'ho","ghost");n.onclick=function(){clearAnswers();hideComposer();meSay("Non ce l'ho");res(null);};
     answers.appendChild(n);
-    showComposer("Codice d'invito…");input.oninput=null;input.setAttribute("autocapitalize","characters");input.setAttribute("autocomplete","off");
+    showComposer("Parola d'accesso…");input.oninput=null;input.setAttribute("autocapitalize","none");input.setAttribute("autocorrect","off");input.setAttribute("spellcheck","false");input.setAttribute("autocomplete","off");
     setTimeout(function(){try{input.focus({preventScroll:true});}catch(_){}},60);
-    pendingText=function(v){clearAnswers();hideComposer();input.removeAttribute("autocapitalize");meSay(v.toUpperCase());res(v.trim());};
+    pendingText=function(v){clearAnswers();hideComposer();input.removeAttribute("autocapitalize");input.removeAttribute("autocorrect");input.removeAttribute("spellcheck");meSay(v);res(v.trim());};
   });
 }
-/* Accesso: aperto a tutti. Se il server torna in modalità anteprima chiede il codice d'invito */
+/* Accesso: si entra con la parola d'accesso pubblicata nei commenti dei post. Se il server è aperto a tutti non la chiede */
 var gateSpoke=false;
 async function gate(){
   var saved=null;try{saved=localStorage.getItem(INV_KEY);}catch(e){}
@@ -1876,12 +1876,12 @@ async function gate(){
     if(saved){try{localStorage.removeItem(INV_KEY);}catch(_){}}
   }
   gateSpoke=true;
-  await say("Ciao! Sono Iki. Mappa Ikigai è in anteprima: per entrare serve il codice d'invito che hai ricevuto via email.",{keep:true,gesture:"wave"});
+  await say("Ciao! Sono Iki. Per entrare mi serve la parola d'accesso. La trovi nei commenti dei post di Mappa Ikigai.",{keep:true,gesture:"wave"});
   while(true){
     var v=await askCode();
     if(v===null){
-      await say("Nessun problema: per ora l'accesso è chiuso. Ripassa tra qualche giorno, oppure scrivi a David da davidcappelletto.it.",{keep:true});
-      var c=await choose(["Torna alla pagina di Mappa Ikigai","Ho trovato il codice"]);
+      await say("Nessun problema: cercala nei commenti dei post di Mappa Ikigai sui social di David, poi torna qui.",{keep:true});
+      var c=await choose(["Torna alla pagina di Mappa Ikigai","L'ho trovata"]);
       if(c==="Torna alla pagina di Mappa Ikigai"){location.href="/ikigai?da=app";return false;}
       continue;
     }
@@ -1890,11 +1890,11 @@ async function gate(){
       await apiCall("check",v);await dismiss(t);
       try{localStorage.setItem(INV_KEY,v);}catch(e){}
       sampleFn=makeAI(v);
-      await say("Perfetto, sei dentro!",{mood:"happy"});
+      await say("Parola giusta, sei dentro!",{mood:"happy"});
       return true;
     }catch(e){
       await dismiss(t);iki(null);
-      await say(e.code==="invite_invalid"?"Mmm, questo codice non lo riconosco. Controllalo e riprova.":e.code==="rate_limited"?"Troppi tentativi per oggi. Riprova domani.":e.code==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non riesco a controllare il codice adesso. Riprova tra poco.",{keep:true});
+      await say(e.code==="invite_invalid"?"Mmm, questa parola non la riconosco. Controllala e riprova.":e.code==="rate_limited"?"Troppi tentativi per oggi. Riprova domani.":e.code==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non riesco a controllare la parola adesso. Riprova tra poco.",{keep:true});
     }
   }
 }

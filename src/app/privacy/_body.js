@@ -80,7 +80,7 @@ const ui = {
         h: "Cookie e archiviazione nel browser",
         list: [
           "dc_analytics_consent (memoria locale del browser, tecnico): ricorda se hai accettato o rifiutato le statistiche. Resta finché non lo cancelli.",
-          "mappa-ikigai-v1, mappa-ikigai-prefs (memoria locale del browser, tecnici): salvano il tuo percorso e le preferenze nell'app Mappa Ikigai. Restano finché non li cancelli dall'app o dal browser.",
+          "mappa-ikigai-v1, mappa-ikigai-prefs, mappa-ikigai-invito (memoria locale del browser, tecnici): salvano il tuo percorso, le preferenze e la parola d'accesso nell'app Mappa Ikigai. Restano finché non li cancelli dall'app o dal browser.",
           "_ga, _ga_* (Google Analytics, solo con consenso): distinguono le visite. Durata fino a 2 anni.",
           "_clck, _clsk e simili (Microsoft Clarity, solo con consenso): collegano le pagine di una stessa visita. Durata da 1 giorno a 1 anno.",
         ],
@@ -187,7 +187,7 @@ const ui = {
         h: "Cookies and browser storage",
         list: [
           "dc_analytics_consent (browser local storage, technical): remembers whether you accepted or declined analytics. It stays until you clear it.",
-          "mappa-ikigai-v1, mappa-ikigai-prefs (browser local storage, technical): save your progress and preferences in the Mappa Ikigai app. They stay until you delete them from the app or the browser.",
+          "mappa-ikigai-v1, mappa-ikigai-prefs, mappa-ikigai-invito (browser local storage, technical): save your progress, preferences and access word in the Mappa Ikigai app. They stay until you delete them from the app or the browser.",
           "_ga, _ga_* (Google Analytics, consent only): tell visits apart. Up to 2 years.",
           "_clck, _clsk and similar (Microsoft Clarity, consent only): link the pages of the same visit. From 1 day to 1 year.",
         ],

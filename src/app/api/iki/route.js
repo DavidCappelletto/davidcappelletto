@@ -43,6 +43,17 @@ function validCodes() {
     .map(normCode)
     .filter(Boolean);
 }
+// Accesso: aperto a tutti per impostazione. Con IKIGAI_INVITE_ONLY=1 torna l'anteprima a inviti.
+function isOpen() {
+  return !/^(1|true|si|sì|yes)$/i.test(String(process.env.IKIGAI_INVITE_ONLY || "").trim());
+}
+// Ritorna il codice d'errore se la richiesta non può entrare, altrimenti null.
+function accessProblem(code) {
+  if (isOpen()) return null;
+  const codes = validCodes();
+  if (!codes.length) return "not_configured";
+  return codes.includes(code) ? null : "invite_invalid";
+}
 function clientId(req) {
   const ip =
     req.headers.get("x-nf-client-connection-ip") ||
@@ -241,15 +252,14 @@ export async function POST(req) {
 
   if (task === "check") {
     if (!(bump(`${day}:check:${who}`, LIMITS.checksPerDay))) return bad("rate_limited", 429);
-    const codes = validCodes();
-    if (!codes.length) return bad("not_configured", 503);
-    return codes.includes(code) ? Response.json({ result: { ok: true } }) : bad("invite_invalid", 403);
+    const problem = accessProblem(code);
+    if (problem) return bad(problem, problem === "invite_invalid" ? 403 : 503);
+    return Response.json({ result: { ok: true, aperto: isOpen() } }, { headers: { "Cache-Control": "no-store" } });
   }
 
   if (!Object.hasOwn(TASKS, task)) return bad("bad_request");
-  const codes = validCodes();
-  if (!codes.length) return bad("not_configured", 503);
-  if (!codes.includes(code)) return bad("invite_invalid", 403);
+  const problem = accessProblem(code);
+  if (problem) return bad(problem, problem === "invite_invalid" ? 403 : 503);
   if (!(bump(`${day}:ip:${who}`, LIMITS.ipPerDay))) return bad("rate_limited", 429);
   if (!(bump(`${day}:tutti`, LIMITS.allPerDay))) return bad("rate_limited", 429);
 
@@ -269,7 +279,8 @@ export async function POST(req) {
 export async function GET(req) {
   const h = { "Cache-Control": "no-store" };
   const code = normCode(new URL(req.url).searchParams.get("prova"));
-  if (!code) return Response.json({ ok: true, servizio: "Iki · Mappa Ikigai" }, { headers: h });
+  if (!code) return Response.json({ ok: true, servizio: "Iki · Mappa Ikigai", aperto: isOpen() }, { headers: h });
+  // la prova diagnostica richiede sempre un codice valido, anche ad accesso aperto
   const codes = validCodes();
   if (!codes.length) return bad("not_configured", 503);
   if (!codes.includes(code)) return bad("invite_invalid", 403);

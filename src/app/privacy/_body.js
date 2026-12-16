@@ -11,14 +11,15 @@ const ui = {
     tag: "Privacy e cookie",
     title: "Cosa faccio con i tuoi dati.",
     intro:
-      "Questa pagina spiega quali dati raccoglie davidcappelletto.it, perché, con quali servizi e per quanto tempo. Vale per tutto il sito, comprese le pagine di pre-registrazione a Mappa Ikigai e alla beta di FORMA.",
-    updated: "Ultimo aggiornamento: 2 dicembre 2026",
+      "Questa pagina spiega quali dati raccoglie davidcappelletto.it, perché, con quali servizi e per quanto tempo. Vale per tutto il sito, compresa l'app Mappa Ikigai e la pagina di pre-registrazione alla beta di FORMA.",
+    updated: "Ultimo aggiornamento: 16 dicembre 2026",
     summaryTitle: "In breve",
     summaryHead: ["Quando", "Quali dati", "Perché", "Base giuridica", "Per quanto"],
     summary: [
       ["Visiti il sito", "IP, browser, pagine richieste", "Far funzionare e proteggere il sito", "Legittimo interesse", "Log tecnici di breve durata"],
       ["Scrivi dal modulo contatti", "Nome, email, attività, budget, messaggio, pagina da cui scrivi", "Risponderti", "Tua richiesta (misure precontrattuali)", "Fino a 24 mesi dall'ultimo contatto"],
       ["Ti pre-registri a Mappa Ikigai o alla beta di FORMA", "Email, nome (facoltativo), canale di provenienza", "Avvisarti quando l'app è disponibile", "Consenso", "Fino a 12 mesi dopo il lancio o fino alla revoca"],
+      ["Usi l'app Mappa Ikigai", "Risposte e messaggi a Iki (salvati nel tuo browser)", "Far funzionare il test, la chat e le missioni", "Servizio che richiedi", "Nel browser finché non li cancelli; sul server nulla"],
       ["Accetti le statistiche", "Pagine viste, clic, scroll, dispositivo", "Capire come viene usato il sito", "Consenso", "Fino a 14 mesi"],
     ],
     sections: [
@@ -48,9 +49,18 @@ const ui = {
       {
         h: "Pre-registrazione a Mappa Ikigai e alla beta di FORMA",
         p: [
-          "Nelle pagine /ikigai e /forma puoi lasciare la tua email, e se vuoi il tuo nome, per sapere quando Mappa Ikigai o la beta di FORMA saranno disponibili. Registro anche il canale da cui arrivi (per esempio Instagram o LinkedIn, se il link lo indica) e il fatto che hai dato il consenso. I dati sono raccolti con Netlify Forms.",
+          "Nella pagina /forma (e, prima dell'apertura dell'app, nella pagina /ikigai) puoi lasciare la tua email, e se vuoi il tuo nome, per sapere quando la beta di FORMA o Mappa Ikigai sono disponibili. Registro anche il canale da cui arrivi (per esempio Instagram o LinkedIn, se il link lo indica) e il fatto che hai dato il consenso. I dati sono raccolti con Netlify Forms.",
           "Li uso solo per scriverti quando l'app apre e per invitarti a provarla. Non è una newsletter, non mando pubblicità di terzi e non cedo la lista a nessuno.",
           "Base giuridica: il tuo consenso, che dai spuntando la casella del modulo. Puoi revocarlo quando vuoi rispondendo a una mia email o scrivendomi: cancello i tuoi dati. Altrimenti li cancello al più tardi 12 mesi dopo il lancio.",
+        ],
+      },
+      {
+        h: "App Mappa Ikigai",
+        p: [
+          "Mappa Ikigai, all'indirizzo /ikigai/app, si usa senza account. Le risposte al test, la chat con Iki, le missioni e le preferenze restano salvate nella memoria locale del tuo browser. Puoi cancellarle quando vuoi dal menu Opzioni dell'app.",
+          "Per interpretare le risposte libere, chattare e proporre le missioni, l'app invia il testo che serve a una funzione di questo sito, che lo inoltra a Claude di Anthropic e ti restituisce la risposta. Il server non salva il contenuto delle conversazioni e i log registrano solo esiti e codici di errore. Anthropic tratta questi testi per generare la risposta, secondo le sue condizioni per l'uso via API.",
+          "Per evitare abusi il server conta quante richieste arrivano da ogni connessione nell'arco della giornata. Usa un'impronta cifrata dell'indirizzo IP, mai l'indirizzo in chiaro, e tiene i contatori solo in memoria fino a fine giornata.",
+          "Base giuridica: il servizio che richiedi usando l'app (art. 6.1.b GDPR). Ti chiedo di non scrivere dati sensibili, per esempio sulla salute, nelle risposte o nella chat.",
         ],
       },
       {
@@ -70,6 +80,7 @@ const ui = {
         h: "Cookie e archiviazione nel browser",
         list: [
           "dc_analytics_consent (memoria locale del browser, tecnico): ricorda se hai accettato o rifiutato le statistiche. Resta finché non lo cancelli.",
+          "mappa-ikigai-v1, mappa-ikigai-prefs (memoria locale del browser, tecnici): salvano il tuo percorso e le preferenze nell'app Mappa Ikigai. Restano finché non li cancelli dall'app o dal browser.",
           "_ga, _ga_* (Google Analytics, solo con consenso): distinguono le visite. Durata fino a 2 anni.",
           "_clck, _clsk e simili (Microsoft Clarity, solo con consenso): collegano le pagine di una stessa visita. Durata da 1 giorno a 1 anno.",
         ],
@@ -78,12 +89,12 @@ const ui = {
       },
       {
         h: "Font",
-        p: ["Il carattere del sito (DM Sans) è servito direttamente da davidcappelletto.it: il tuo browser non si collega a Google Fonts."],
+        p: ["I caratteri del sito (DM Sans) e dell'app Mappa Ikigai sono serviti direttamente da davidcappelletto.it: il tuo browser non si collega a Google Fonts."],
       },
       {
         h: "Chi riceve i dati",
         p: [
-          "I dati sono trattati da me e dai fornitori che ho citato: Netlify, Cloudflare, Web3Forms, Google (Gmail e Analytics), Microsoft (Clarity) e Meta (WhatsApp). Agiscono come responsabili del trattamento o come titolari autonomi secondo le loro condizioni. Non vendo né cedo i tuoi dati.",
+          "I dati sono trattati da me e dai fornitori che ho citato: Netlify, Cloudflare, Web3Forms, Anthropic (Claude, per l'app Mappa Ikigai), Google (Gmail e Analytics), Microsoft (Clarity) e Meta (WhatsApp). Agiscono come responsabili del trattamento o come titolari autonomi secondo le loro condizioni. Non vendo né cedo i tuoi dati.",
           "Alcuni di questi fornitori hanno sede negli Stati Uniti. Il trasferimento avviene sulla base dell'EU-US Data Privacy Framework, per i fornitori che vi aderiscono, o delle clausole contrattuali standard approvate dalla Commissione europea.",
         ],
       },
@@ -109,14 +120,15 @@ const ui = {
     tag: "Privacy and cookies",
     title: "What I do with your data.",
     intro:
-      "This page explains which data davidcappelletto.it collects, why, with which services and for how long. It covers the whole site, including the Mappa Ikigai and FORMA beta pre-registration pages.",
-    updated: "Last updated: 2 December 2026",
+      "This page explains which data davidcappelletto.it collects, why, with which services and for how long. It covers the whole site, including the Mappa Ikigai app and the FORMA beta pre-registration page.",
+    updated: "Last updated: 16 December 2026",
     summaryTitle: "At a glance",
     summaryHead: ["When", "Which data", "Why", "Legal basis", "How long"],
     summary: [
       ["You visit the site", "IP, browser, requested pages", "Run and protect the site", "Legitimate interest", "Short-lived technical logs"],
       ["You use the contact form", "Name, email, business, budget, message, page you write from", "Reply to you", "Your request (pre-contract steps)", "Up to 24 months after last contact"],
       ["You pre-register for Mappa Ikigai or the FORMA beta", "Email, name (optional), source channel", "Tell you when the app is available", "Consent", "Up to 12 months after launch or until you withdraw"],
+      ["You use the Mappa Ikigai app", "Answers and messages to Iki (saved in your browser)", "Run the test, the chat and the missions", "Service you request", "In your browser until you delete them; nothing on the server"],
       ["You accept analytics", "Page views, clicks, scroll, device", "Understand how the site is used", "Consent", "Up to 14 months"],
     ],
     sections: [
@@ -146,9 +158,18 @@ const ui = {
       {
         h: "Mappa Ikigai and FORMA beta pre-registration",
         p: [
-          "On the /ikigai and /forma pages you can leave your email, and your name if you like, to hear when Mappa Ikigai or the FORMA beta are available. I also record the channel you came from (for example Instagram or LinkedIn, when the link says so) and the fact that you gave consent. The data is collected with Netlify Forms.",
+          "On the /forma page (and, before the app opened, on the /ikigai page) you can leave your email, and your name if you like, to hear when the FORMA beta or Mappa Ikigai are available. I also record the channel you came from (for example Instagram or LinkedIn, when the link says so) and the fact that you gave consent. The data is collected with Netlify Forms.",
           "I use it only to email you when the app opens and invite you to try it. It is not a newsletter, I send no third-party advertising and I never share the list.",
           "Legal basis: your consent, given by ticking the box in the form. You can withdraw it at any time by replying to one of my emails or writing to me, and I will delete your data. Otherwise I delete it at the latest 12 months after launch.",
+        ],
+      },
+      {
+        h: "Mappa Ikigai app",
+        p: [
+          "Mappa Ikigai, at /ikigai/app, works without an account. Your test answers, the chat with Iki, missions and preferences are saved in your browser's local storage. You can delete them at any time from the app's Options menu.",
+          "To read free-text answers, chat and suggest missions, the app sends the text it needs to a function on this site, which forwards it to Claude by Anthropic and returns the reply. The server does not store the content of conversations and logs only outcomes and error codes. Anthropic processes this text to generate the reply, under its terms for API use.",
+          "To prevent abuse the server counts how many requests come from each connection during the day. It uses a hashed fingerprint of the IP address, never the address itself, and keeps the counters in memory only until the end of the day.",
+          "Legal basis: the service you request by using the app (Art. 6.1.b GDPR). Please do not write sensitive data, for example about health, in your answers or in the chat.",
         ],
       },
       {
@@ -166,6 +187,7 @@ const ui = {
         h: "Cookies and browser storage",
         list: [
           "dc_analytics_consent (browser local storage, technical): remembers whether you accepted or declined analytics. It stays until you clear it.",
+          "mappa-ikigai-v1, mappa-ikigai-prefs (browser local storage, technical): save your progress and preferences in the Mappa Ikigai app. They stay until you delete them from the app or the browser.",
           "_ga, _ga_* (Google Analytics, consent only): tell visits apart. Up to 2 years.",
           "_clck, _clsk and similar (Microsoft Clarity, consent only): link the pages of the same visit. From 1 day to 1 year.",
         ],
@@ -174,12 +196,12 @@ const ui = {
       },
       {
         h: "Fonts",
-        p: ["The site's typeface (DM Sans) is served by davidcappelletto.it itself: your browser does not connect to Google Fonts."],
+        p: ["The typefaces of the site (DM Sans) and of the Mappa Ikigai app are served by davidcappelletto.it itself: your browser does not connect to Google Fonts."],
       },
       {
         h: "Who receives the data",
         p: [
-          "The data is processed by me and by the providers listed above: Netlify, Cloudflare, Web3Forms, Google (Gmail and Analytics), Microsoft (Clarity) and Meta (WhatsApp). They act as processors or as independent controllers under their own terms. I never sell or share your data.",
+          "The data is processed by me and by the providers listed above: Netlify, Cloudflare, Web3Forms, Anthropic (Claude, for the Mappa Ikigai app), Google (Gmail and Analytics), Microsoft (Clarity) and Meta (WhatsApp). They act as processors or as independent controllers under their own terms. I never sell or share your data.",
           "Some of these providers are based in the United States. Transfers rely on the EU-US Data Privacy Framework, for providers certified under it, or on the standard contractual clauses approved by the European Commission.",
         ],
       },

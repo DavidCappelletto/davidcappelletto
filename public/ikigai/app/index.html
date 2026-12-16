@@ -3,15 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>Mappa Ikigai · anteprima</title>
+<title>Mappa Ikigai</title>
 <meta name="description" content="Mappa Ikigai: otto domande, quattro cristalli e Iki che ti accompagna.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#05060C">
 <link rel="icon" href="/ikigai/iki.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Bangers&family=Shippori+Mincho:wght@600;800&display=swap">
+<link rel="preload" href="/ikigai/app/fonts/baloo-2-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Font serviti dal sito (licenza SIL OFL, file in /ikigai/app/fonts): il browser non si collega a Google Fonts */
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:500;font-display:swap;src:url(/ikigai/app/fonts/baloo-2-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:600;font-display:swap;src:url(/ikigai/app/fonts/baloo-2-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:700;font-display:swap;src:url(/ikigai/app/fonts/baloo-2-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Baloo 2";font-style:normal;font-weight:800;font-display:swap;src:url(/ikigai/app/fonts/baloo-2-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Bangers";font-style:normal;font-weight:400;font-display:swap;src:url(/ikigai/app/fonts/bangers-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:600;font-display:swap;src:url(/ikigai/app/fonts/shippori-mincho-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:800;font-display:swap;src:url(/ikigai/app/fonts/shippori-mincho-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:600;font-display:swap;src:url(/ikigai/app/fonts/shippori-mincho-ikigai-600.woff2) format("woff2");unicode-range:U+304D,U+751F,U+7532,U+6590}
+@font-face{font-family:"Shippori Mincho";font-style:normal;font-weight:800;font-display:swap;src:url(/ikigai/app/fonts/shippori-mincho-ikigai-800.woff2) format("woff2");unicode-range:U+304D,U+751F,U+7532,U+6590}
 [hidden]{display:none!important}
 /* Layout: scena cosmica 3D a tutto schermo con i cristalli in alto; in basso Iki parla a fumetti che spuntano e volano via;
    pannelli "a cassetto" dal basso per percorso e storia. Tema unico scuro, scelto di proposito */
@@ -345,7 +353,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
         <h3>Parlare con Iki</h3>
         <p>Iki usa Claude, un modello di intelligenza artificiale di Anthropic, per leggere le risposte scritte con parole tue, preparare le missioni e chiacchierare con te. Se il collegamento non è disponibile, il test funziona lo stesso con consigli già pronti. Se vuoi parlargli a voce, usa il microfono della tastiera del telefono.</p>
         <h3>I tuoi dati</h3>
-        <p>Risposte, missioni e opzioni restano salvate solo in questo browser. Per l'analisi e la chat il testo che serve passa dal server di Mappa Ikigai a Claude (Anthropic) e non viene conservato. Non scrivere dati sensibili. Puoi cancellare tutto dal menu Opzioni. <a href="https://www.iubenda.com/privacy-policy/65493035" target="_blank" rel="noopener" style="color:#B9C2FF">Privacy Policy</a></p>
+        <p>Risposte, missioni e opzioni restano salvate solo in questo browser. Per l'analisi e la chat il testo che serve passa dal server di Mappa Ikigai a Claude (Anthropic) e non viene conservato. Non scrivere dati sensibili. Puoi cancellare tutto dal menu Opzioni. <a href="/privacy" target="_blank" rel="noopener" style="color:#B9C2FF">Privacy Policy</a></p>
       </div>
     </div>
   </section>
@@ -1275,7 +1283,7 @@ async function askClaude(){
     await dismiss(t);iki(null);busy=false;
     var c=e&&e.code;turns.pop();persist();
     if(HARD_STOP.indexOf(c)>=0){sampleFn=null;return false;}
-    await say(c==="rate_limited"?"Per oggi abbiamo chiacchierato parecchio. Riprova più tardi.":c==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non sono riuscito a rispondere. Riprova a scrivermi.",{keep:true});
+    await say(c==="rate_limited"?"Per oggi abbiamo chiacchierato parecchio. Riprova domani, oppure scrivi a David da davidcappelletto.it se vuoi continuare.":c==="network"?"Sembra che manchi la connessione. Riprova tra poco.":"Non sono riuscito a rispondere. Riprova a scrivermi.",{keep:true});
     return false;
   }
 }
@@ -1858,20 +1866,23 @@ function askCode(){
     pendingText=function(v){clearAnswers();hideComposer();input.removeAttribute("autocapitalize");meSay(v.toUpperCase());res(v.trim());};
   });
 }
-/* L'anteprima è per chi si è pre-registrato: il codice arriva con l'email d'invito */
+/* Accesso: aperto a tutti. Se il server torna in modalità anteprima chiede il codice d'invito */
+var gateSpoke=false;
 async function gate(){
   var saved=null;try{saved=localStorage.getItem(INV_KEY);}catch(e){}
-  if(saved){
-    try{await apiCall("check",saved);sampleFn=makeAI(saved);return true;}
-    catch(e){if(e.code==="network"||e.code==="rate_limited"||/^http_5/.test(e.code)){sampleFn=makeAI(saved);return true;}try{localStorage.removeItem(INV_KEY);}catch(_){}}
+  try{await apiCall("check",saved||"");sampleFn=makeAI(saved||"");return true;}
+  catch(e){
+    if(e.code==="network"||e.code==="rate_limited"||/^http_5/.test(e.code)){sampleFn=makeAI(saved||"");return true;}
+    if(saved){try{localStorage.removeItem(INV_KEY);}catch(_){}}
   }
+  gateSpoke=true;
   await say("Ciao! Sono Iki. Mappa Ikigai è in anteprima: per entrare serve il codice d'invito che hai ricevuto via email.",{keep:true,gesture:"wave"});
   while(true){
     var v=await askCode();
     if(v===null){
-      await say("Nessun problema: pre-registrati e ti mando il codice appena apriamo le porte.",{keep:true});
-      var c=await choose(["Vai alla pre-registrazione","Ho trovato il codice"]);
-      if(c==="Vai alla pre-registrazione"){location.href="/ikigai?da=app";return false;}
+      await say("Nessun problema: per ora l'accesso è chiuso. Ripassa tra qualche giorno, oppure scrivi a David da davidcappelletto.it.",{keep:true});
+      var c=await choose(["Torna alla pagina di Mappa Ikigai","Ho trovato il codice"]);
+      if(c==="Torna alla pagina di Mappa Ikigai"){location.href="/ikigai?da=app";return false;}
       continue;
     }
     var t=thinking();
@@ -1892,10 +1903,9 @@ async function boot(){
   Scene3D.gem=[.5,.5,.5,.5];Scene3D.shard=[0,0,0,0];updateStageLabel();
   iki(null,"wave");
   await sleep(700);
-  var hadCode=false;try{hadCode=!!localStorage.getItem(INV_KEY);}catch(e){}
   if(!(await gate()))return;
   var saved=!!readSaved();
-  await say(saved?"Bentornato! Il tuo cristallo ti aspetta.":hadCode?"Ciao! Sono Iki. Ti accompagno a scoprire dove si incontrano le cose che contano per te.":"Ti accompagno a scoprire dove si incontrano le cose che contano per te.",{keep:true,gesture:"wave",hold:true});
+  await say(saved?"Bentornato! Il tuo cristallo ti aspetta.":gateSpoke?"Ti accompagno a scoprire dove si incontrano le cose che contano per te.":"Ciao! Sono Iki. Ti accompagno a scoprire dove si incontrano le cose che contano per te.",{keep:true,gesture:"wave",hold:true});
   while(true){
     var c=await choose(saved?["Riprendi il mio cristallo","Ricomincia da capo","Come funziona"]:["Iniziamo","Come funziona"]);
     if(c==="Come funziona"){openSheet("helpSheet");continue;}

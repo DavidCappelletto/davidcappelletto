@@ -25,5 +25,5 @@
 - [Landing per palestre](https://davidcappelletto.it/progetti/palestra-white-label)
 - [Maybe's Shop](https://davidcappelletto.it/progetti/maybes-shop)
 - [Geo·FIRE](https://davidcappelletto.it/progetti/geofire): calcolatore di libertà finanziaria con globo 3D
-- [Mappa Ikigai](https://davidcappelletto.it/ikigai)
+- [Mappa Ikigai](https://davidcappelletto.it/ikigai): test ikigai in chat con la mascotte Iki e cristalli 3D, gratis e senza account
 - [FORMA Gyms](https://davidcappelletto.it/progetti/forma)
